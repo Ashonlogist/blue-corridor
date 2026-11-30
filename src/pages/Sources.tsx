@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { VerificationBadge } from '@/components/Badges';
+import { MistakeReportForm } from '@/components/MistakeReportForm';
 import { PageHeader } from '@/components/PageHeader';
 import { SourceLink } from '@/components/SourceLink';
 import { sources } from '@/lib/data';
@@ -82,9 +83,10 @@ export default function Sources() {
       <section id="mistake-report-form" className="card mt-6">
         <h2 className="text-lg font-semibold text-ink">Report a mistake</h2>
         <p className="mt-2 text-sm leading-6 text-muted">
-          The private mistake-report form is being added in the forms milestone. Submissions will go to the maintainer
-          only and will not appear on the site automatically.
+          Corrections go to the maintainer only and never appear on the site automatically. Every sourced claim has a
+          shortcut here with its source preselected.
         </p>
+        <MistakeReportForm />
       </section>
     </>
   );

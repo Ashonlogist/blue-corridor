@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import type { Source, VerificationStatus } from '@/types';
 import { SourceLink } from '@/components/SourceLink';
 import { VerificationBadge } from '@/components/Badges';
@@ -15,6 +16,12 @@ export function ClaimMeta({ source, status, date, sourceLabel }: ClaimMetaProps)
       <VerificationBadge status={status} />
       {date ? <span>Date: {date}</span> : null}
       <SourceLink href={source.url}>{sourceLabel ?? `${source.publisher} source`}</SourceLink>
+      <Link
+        className="font-medium text-teal underline"
+        to={`/sources?report=${encodeURIComponent(source.id)}&claim=${encodeURIComponent(sourceLabel ?? source.title)}#mistake-report-form`}
+      >
+        Report a mistake
+      </Link>
     </div>
   );
 }
