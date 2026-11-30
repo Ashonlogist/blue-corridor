@@ -7,6 +7,8 @@ import Home from '@/pages/Home';
 import Dashboard from '@/pages/Dashboard';
 import Sources from '@/pages/Sources';
 import Explorer from '@/pages/Explorer';
+import Phase0 from '@/pages/Phase0';
+import Learn from '@/pages/Learn';
 
 function renderPage(page: ReactNode) {
   return render(
@@ -47,5 +49,20 @@ describe('public evidence pages', () => {
     expect(screen.getAllByText(/ILLUSTRATIVE – not real measurements/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/correct result is to stop or redirect/i)).toBeInTheDocument();
     expect(screen.getByText(/Weights are set by an expert panel in the real project/i)).toBeInTheDocument();
+  });
+
+  it('renders nine research packages and four decision gates', () => {
+    renderPage(<Phase0 />);
+    expect(screen.getByRole('heading', { name: /Research first. Gates before any pilot./i })).toBeInTheDocument();
+    expect(screen.getAllByText(/^Package [1-9]$/)).toHaveLength(9);
+    expect(screen.getByText('After survey')).toBeInTheDocument();
+    expect(screen.getByText('After pilot')).toBeInTheDocument();
+  });
+
+  it('renders Learn explainers and glossary terms', () => {
+    renderPage(<Learn />);
+    expect(screen.getByRole('heading', { name: /Understand the problem and the proposal/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /DPSIR applied to galamsey/i })).toBeInTheDocument();
+    expect(screen.getByText('NTU')).toBeInTheDocument();
   });
 });
