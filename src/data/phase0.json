@@ -1,0 +1,140 @@
+[
+  {
+    "id": "p01-hydrology",
+    "order": 1,
+    "title": "Hydrology and navigability",
+    "question": "Which reaches are navigable across dry and wet seasons, and how reliable are depths?",
+    "decision": "Gate 1: proceed to survey-based site selection, or stop and redirect.",
+    "status": "planning",
+    "summary": "Repeat cross-sections, turbidity and depth logging; distinguish anecdote from measured navigability.",
+    "open_questions": [
+      "Where are the shallow bars and seasonal barriers?",
+      "How often can a standard boat pass with a safe draught?",
+      "Who will maintain an open data log?"
+    ],
+    "output_links": [
+      { "label": "Indicator definitions", "url": "/sources" },
+      { "label": "Illustrative site model", "url": "/explorer" }
+    ]
+  },
+  {
+    "id": "p02-sediment-mercury-health",
+    "order": 2,
+    "title": "Sediment, mercury and health baseline",
+    "question": "What is the current sediment and mercury burden, and what health risks are measurable?",
+    "decision": "Gate 1: set baseline thresholds and monitoring duties before any route work.",
+    "status": "planning",
+    "summary": "Baseline sampling withchain-of-custody, laboratory methods and community health protocols.",
+    "open_questions": [
+      "Which sampling points are representative?",
+      "How are results communicated without exposing individual participants?",
+      "What thresholds trigger a stop or redirect?"
+    ],
+    "output_links": [{ "label": "Source ledger", "url": "/sources" }]
+  },
+  {
+    "id": "p03-habitat-baseline",
+    "order": 3,
+    "title": "Habitat baseline",
+    "question": "Which habitats and species need protection or restoration around candidate docks?",
+    "decision": "Gate 1: exclude segments with unacceptable habitat sensitivity.",
+    "status": "not started",
+    "summary": "Document forest, wetland and riparian condition before choosing any dock location.",
+    "open_questions": [
+      "What counts as critical habitat locally?",
+      "Which seasons matter for breeding and migration?",
+      "Who verifies restoration claims?"
+    ],
+    "output_links": [{ "label": "DPSIR explainer", "url": "/learn" }]
+  },
+  {
+    "id": "p04-mining-pressure",
+    "order": 4,
+    "title": "Mining-pressure mapping",
+    "question": "Where is active and abandoned mining pressure highest, using verifiable methods?",
+    "decision": "Gate 1: identify where enforcement and restoration must precede any corridor work.",
+    "status": "planning",
+    "summary": "Combine public reporting, satellite evidence and field checks without naming individuals.",
+    "open_questions": [
+      "How do we avoid exposing community members?",
+      "How do we separate licensed mining from galamsey?",
+      "What is the repeatable mapping protocol?"
+    ],
+    "output_links": [{ "label": "Source ledger", "url": "/sources" }]
+  },
+  {
+    "id": "p05-economics",
+    "order": 5,
+    "title": "Cargo and cost economics",
+    "question": "Is there enough legal cargo and passenger demand to fund docks, guards and upkeep?",
+    "decision": "Gate 2: continue only if conservative fee revenue covers recurring costs.",
+    "status": "not started",
+    "summary": "Map cocoa, food and passenger flows; test fees against dredging, staffing and safety costs.",
+    "open_questions": [
+      "What cargo actually moves by river today?",
+      "Who pays and who benefits?",
+      "What happens if cocoa volumes fall?"
+    ],
+    "output_links": [{ "label": "Illustrative scoring model", "url": "/explorer" }]
+  },
+  {
+    "id": "p06-law-governance",
+    "order": 6,
+    "title": "Law and governance",
+    "question": "Can a licensed route, shared docks and ring-fenced fees operate within Ghanaian law?",
+    "decision": "Gate 3: stop or redesign if legal authority, fee rules or oversight are unclear.",
+    "status": "planning",
+    "summary": "Review licensing, navigation, land access, procurement and oversight before a pilot.",
+    "open_questions": [
+      "Which agency licenses river transport?",
+      "How are dock fees regulated and audited?",
+      "What are the data protection duties?"
+    ],
+    "output_links": [{ "label": "Privacy commitments", "url": "/privacy" }]
+  },
+  {
+    "id": "p07-livelihoods-trust",
+    "order": 7,
+    "title": "Livelihoods and trust",
+    "question": "What would make a legal job better than galamsey, and who is trusted to govern the corridor?",
+    "decision": "Gate 2: redesign livelihood offers if income, security, conditions or career path are unacceptable.",
+    "status": "planning",
+    "summary": "Interview former miners, farmers, fishers, women and youth; measure trust in stakeholders, local authorities and security forces.",
+    "open_questions": [
+      "What income is comparable and reliable?",
+      "What safety, contractual conditions and career path would make work dignified?",
+      "Where is trust lowest, and what would rebuild it?"
+    ],
+    "output_links": [{ "label": "Voices and dialogue", "url": "/voices" }]
+  },
+  {
+    "id": "p08-boat-safety",
+    "order": 8,
+    "title": "Boat and safety engineering",
+    "question": "Can Ghanaian builders produce standard boats with factory GPS, geofencing and safe capacity?",
+    "decision": "Gate 4: pilot only after independent safety and maintenance review.",
+    "status": "not started",
+    "summary": "Co-design standard hulls, communications, geofence rules and maintenance training with local builders.",
+    "open_questions": [
+      "What draught and load suit surveyed conditions?",
+      "How are GPS and geofence data governed?",
+      "Who certifies and maintains boats?"
+    ],
+    "output_links": [{ "label": "Five layers", "url": "/learn" }]
+  },
+  {
+    "id": "p09-mercury-free",
+    "order": 9,
+    "title": "Mercury-free processing trials",
+    "question": "Can mercury-free processing provide comparable recovery without unacceptable trade-offs?",
+    "decision": "Gate 4: adopt only after controlled trials and health review; otherwise redirect support.",
+    "status": "not started",
+    "summary": "Review borax and other methods under controlled conditions; never substitute a press report for a trial protocol.",
+    "open_questions": [
+      "What are the recovery and time trade-offs?",
+      "What happens to tailings and water?",
+      "Who bears the cost of transition?"
+    ],
+    "output_links": [{ "label": "Lessons and glossary", "url": "/learn" }]
+  }
+]

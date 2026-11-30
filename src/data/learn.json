@@ -1,0 +1,159 @@
+[
+  {
+    "id": "learn-dpsir",
+    "title": "DPSIR applied to galamsey",
+    "summary": "A causal chain from drivers to policy responses. It helps separate symptoms from causes and consequences.",
+    "kind": "dpsir",
+    "items": [
+      {
+        "title": "Driving forces",
+        "body": "Gold demand, limited legal income, weak enforcement and the low perceived risk of illegal mining.",
+        "items": [
+          { "title": "Gold demand", "body": "High value relative to local income makes mining attractive." },
+          { "title": "Livelihood gap", "body": "Young people need comparable legal work, not only enforcement threats." }
+        ]
+      },
+      {
+        "title": "Pressures",
+        "body": "Excavation, river siltation, mercury use, vegetation clearing and abandoned pits.",
+        "items": [
+          { "title": "River pressure", "body": "Silt raises turbidity and can damage aquatic habitat." },
+          { "title": "Land pressure", "body": "Cocoa farms and forest reserves are cleared or degraded." }
+        ]
+      },
+      {
+        "title": "State",
+        "body": "Measured water quality, land cover, navigability, crop loss and public trust at a point in time.",
+        "items": [
+          { "title": "Measured turbidity", "body": "Comparable NTU readings are needed; press reports alone are not a monitoring system." },
+          { "title": "Land condition", "body": "Baseline maps must precede claims of recovery." }
+        ]
+      },
+      {
+        "title": "Impacts",
+        "body": "Health risk, reduced cocoa income, damaged fisheries, unsafe water and eroded trust.",
+        "items": [
+          { "title": "Health and water", "body": "Mercury and sediment exposure require public health investigation." },
+          { "title": "Livelihoods", "body": "Farmers, fishers and boat users bear costs they did not choose." }
+        ]
+      },
+      {
+        "title": "Responses",
+        "body": "Enforcement by state actors, community dialogue, licensed river transport, open monitoring and restoration.",
+        "items": [
+          { "title": "Enforcement", "body": "Security forces handle enforcement; communities lead monitoring, restoration and fee-use decisions." },
+          { "title": "Corridor proposal", "body": "A possible response only if Phase 0 evidence and decision gates support it." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "learn-problem-tree",
+    "title": "Problem tree",
+    "summary": "Expand each branch to see how the proposed project frames causes and effects. This is a hypothesis, not a finding.",
+    "kind": "problem_tree",
+    "items": [
+      {
+        "title": "Core problem: the river is worth more mined than alive",
+        "body": "Current incentives and weak monitoring make destruction more rewarding than stewardship.",
+        "items": [
+          {
+            "title": "Causes",
+            "body": "Poverty and income gaps, low expected enforcement, unclear legal alternatives and limited trust.",
+            "items": [
+              { "title": "Income gap", "body": "No comparable legal job is available when mining income is quick." },
+              { "title": "Monitoring gap", "body": "Cleared rivers are left unwatched and measurements are not kept public." }
+            ]
+          },
+          {
+            "title": "Effects",
+            "body": "Polluted water, lost cocoa and forest, unsafe navigation, health risk and social distrust.",
+            "items": [
+              { "title": "Ecological effect", "body": "Silt and mercury contaminate rivers and food chains." },
+              { "title": "Livelihood effect", "body": "Farmers and fishers lose income and security." }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "learn-objective-tree",
+    "title": "Objective tree",
+    "summary": "The desirable counterpart to the problem tree. Each objective needs Phase 0 evidence before it becomes a commitment.",
+    "kind": "objective_tree",
+    "items": [
+      {
+        "title": "Objective: the river is worth more alive than mined",
+        "body": "Legal income, shared infrastructure and public evidence make stewardship the rational choice.",
+        "items": [
+          {
+            "title": "Means",
+            "body": "Licensed GPS-tracked boats, shared docks, regulated fees and local jobs.",
+            "items": [
+              { "title": "Legal transport", "body": "Move cocoa, food and passengers under transparent rules." },
+              { "title": "Local employment", "body": "Boat operators, loaders, dock staff, guards and reclamation crews." }
+            ]
+          },
+          {
+            "title": "Ends",
+            "body": "Cleaner water, protected farms and forest, safer navigation and restored trust.",
+            "items": [
+              { "title": "Public monitoring", "body": "Open data and repeatable methods make recovery checkable." },
+              { "title": "Dialogue", "body": "Communities decide how fee revenue is used and what restoration means." }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "learn-layers",
+    "title": "Five layers of the Ankobra Blue Corridor",
+    "summary": "The proposal is a system, not just a boat service. Every layer needs a decision gate.",
+    "kind": "layers",
+    "items": [
+      { "title": "1. Licensed route", "body": "A defined, authorised river route for cocoa, food and passengers." },
+      { "title": "2. Shared docks", "body": "Dock points shared with Navy and Blue Water Guard posts where legally and practically possible." },
+      { "title": "3. Standard boats", "body": "Ghanaian-built standard boats with factory GPS and geofencing." },
+      { "title": "4. Regulated fees", "body": "Dock fees ring-fenced for upkeep, guards, channel clearing and land reclamation." },
+      { "title": "5. Legal livelihoods", "body": "Jobs for former miners with income, security, conditions and a career path." }
+    ]
+  },
+  {
+    "id": "learn-lessons",
+    "title": "Lessons from other places",
+    "summary": "These are analogies for method and governance, not proof that the corridor will work.",
+    "kind": "lessons",
+    "items": [
+      {
+        "title": "Minamata",
+        "body": "Moyai-naoshi describes rebuilding trust and relationships through sustained dialogue. Health, memory and participation cannot be treated as public relations exercises."
+      },
+      {
+        "title": "Ogoniland",
+        "body": "Restoration is slow and contested. Independent baselines, clear responsibility and community participation matter more than announcements."
+      },
+      {
+        "title": "Colorado River",
+        "body": "Allocation systems show why rules, measurement and adaptive governance matter when water is scarce and many users depend on it."
+      }
+    ]
+  },
+  {
+    "id": "learn-glossary",
+    "title": "Glossary",
+    "summary": "Plain-language definitions used across the site. Status badges still apply to claims, not to every definition.",
+    "kind": "glossary",
+    "items": [
+      { "title": "Galamsey", "body": "Illegal small-scale gold mining in Ghana." },
+      { "title": "Changfan", "body": "A Chinese term used in Ghana for a gold dealer or buyer; usage varies by context." },
+      { "title": "NTU", "body": "Nephelometric Turbidity Units, a measure of how cloudy water is." },
+      { "title": "Turbidity", "body": "Cloudiness caused by suspended particles; high values can indicate silt or pollution." },
+      { "title": "DPSIR", "body": "Drivers, Pressures, State, Impacts and Responses: a framework for linking causes to policy choices." },
+      { "title": "NAIMOS", "body": "National Anti-Illegal Mining Operations Secretariat, a Ghanaian anti-illegal-mining body." },
+      { "title": "Blue Water Guards", "body": "A Ghanaian force trained for anti-galamsey operations; national counts do not imply local deployment." },
+      { "title": "GoldBod", "body": "The Ghana Gold Board, referred to in current gold-trade governance discussions." }
+    ]
+  }
+]

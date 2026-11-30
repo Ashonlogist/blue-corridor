@@ -1,0 +1,162 @@
+[
+  {
+    "id": "s01-gold-share",
+    "title": "Ghana denies illegal mining fight has failed",
+    "publisher": "Rio Times",
+    "date": "2025",
+    "url": "https://www.riotimesonline.com/ghana-denies-illegal-mining-fight-has-failed/",
+    "claims_supported": [
+      "Artisanal and small-scale miners produced about 52% of Ghana's gold in 2025.",
+      "The figure covers licensed and unlicensed small-scale mining, not galamsey alone."
+    ],
+    "verification_status": "verified",
+    "note": "Do not present 52% as illegal mining alone."
+  },
+  {
+    "id": "s02-ankobra-turbidity",
+    "title": "Ankobra basin turbidity satellite study",
+    "publisher": "Environmental Research",
+    "date": "2026",
+    "url": "https://doi.org/10.1016/j.envres.2026.124376",
+    "claims_supported": [
+      "Ankobra basin turbidity ranged from about 114 to over 1,000 NTU.",
+      "Mining land cover was most strongly associated with turbidity; closed forest buffered it."
+    ],
+    "verification_status": "needs_verification",
+    "note": "Exact title, authors and table values still need checking against the original paper."
+  },
+  {
+    "id": "s03-birim-turbidity",
+    "title": "Birim River taking shape after galamsey fight",
+    "publisher": "ModernGhana",
+    "date": "not stated in seed list",
+    "url": "https://www.modernghana.com/news/786037/birim-river-taking-shape-after-galamsey-fight.html",
+    "claims_supported": ["Birim River turbidity reached about 6,000 NTU."],
+    "verification_status": "verified",
+    "note": "Do not claim a treatment plant closure."
+  },
+  {
+    "id": "s04-cocobod-cocoa-loss",
+    "title": "No more mining on cocoa farms, COCOBOD, Minerals Commission vow to protect 1.6m hectares",
+    "publisher": "Graphic",
+    "date": "not stated in seed list",
+    "url": "https://www.graphic.com.gh/business/business-news/no-more-mining-on-cocoa-farms-cocobod-minerals-commission-vow-to-protect-1-6m-hectares.html",
+    "claims_supported": ["COCOBOD reported more than 19,000 hectares of cocoa farms destroyed or affected."],
+    "verification_status": "needs_verification",
+    "note": "The figure may be in a separate MyJoyOnline article; check the original reporting."
+  },
+  {
+    "id": "s05-gna-cocoa-conflict",
+    "title": "Cocoa industry will collapse if urgent interventions are not made",
+    "publisher": "GNA",
+    "date": "2026-07",
+    "url": "https://gna.org.gh/2026/07/cocoa-industry-will-collapse-if-urgent-interventions-are-not-made/",
+    "claims_supported": ["A regional estimate reported more than 100,000 acres of cocoa farms affected."],
+    "verification_status": "needs_verification",
+    "note": "Conflicts with the COCOBOD figure; units and reporting scope differ."
+  },
+  {
+    "id": "s06-forest-reserves",
+    "title": "Europe's deforestation law tests Ghana's cocoa",
+    "publisher": "ModernGhana",
+    "date": "not stated in seed list",
+    "url": "https://www.modernghana.com/news/1518817/europes-deforestation-law-tests-ghanas-cocoa.html",
+    "claims_supported": [
+      "Nearly 9,000 hectares of forest reserves were destroyed, as reported by the Forestry Commission."
+    ],
+    "verification_status": "verified",
+    "note": "Reported by ModernGhana citing the Forestry Commission."
+  },
+  {
+    "id": "s07-cocoa-output",
+    "title": "World's two largest cocoa-producing countries expected to record 10% and 16% drop in output next year",
+    "publisher": "Pulse Ghana",
+    "date": "2026-07-31",
+    "url": "https://www.pulse.com.gh/story/worlds-2-largest-cocoa-producing-countries-expected-to-record-10percent-and-16percent-drop-in-output-next-year-2026073110535740461",
+    "claims_supported": [
+      "COCOBOD projects at least a 16% fall in 2026/27 cocoa output, partly due to illegal mining.",
+      "Western and Western North produce more than half of Ghana's cocoa."
+    ],
+    "verification_status": "needs_verification",
+    "note": "Check the original Pulse Ghana report and COCOBOD attribution."
+  },
+  {
+    "id": "s08-navy-operating-bases",
+    "title": "Lands Minister commissions 453 Blue Water Guards, charges them to uphold professionalism",
+    "publisher": "MyJoyOnline",
+    "date": "not stated in seed list",
+    "url": "https://www.myjoyonline.com/lands-minister-commissions-453-blue-water-guards-charges-them-to-uphold-professionalism/",
+    "claims_supported": [
+      "Navy Temporary Operating Bases exist on the Ankobra, Fia, Bonsa and downstream Pra."
+    ],
+    "verification_status": "verified"
+  },
+  {
+    "id": "s09-blue-water-guards",
+    "title": "636 new Blue Water Guards deployed to frontlines of anti-galamsey war",
+    "publisher": "MyJoyOnline",
+    "date": "2025-12",
+    "url": "https://www.myjoyonline.com/636-new-blue-water-guards-deployed-to-frontlines-of-anti-galamsey-war/",
+    "claims_supported": ["About 1,700 Blue Water Guards were trained nationally by December 2025."],
+    "verification_status": "verified",
+    "note": "National figure; not specifically on the Ankobra."
+  },
+  {
+    "id": "s10-excavators-lower",
+    "title": "Excavator count report, lower estimate (source details pending)",
+    "publisher": "Source details not supplied in seed list",
+    "date": "not stated in seed list",
+    "url": "/sources#excavator-range",
+    "claims_supported": ["Reports vary down to roughly 1,300 excavators tracked."],
+    "verification_status": "needs_verification",
+    "note": "The seed list gives a range but no original URL; this internal link is a placeholder pending source identification."
+  },
+  {
+    "id": "s11-excavators-upper",
+    "title": "Excavator count report, upper estimate (source details pending)",
+    "publisher": "Source details not supplied in seed list",
+    "date": "not stated in seed list",
+    "url": "/sources#excavator-range",
+    "claims_supported": ["Reports vary up to over 2,000 excavators tracked."],
+    "verification_status": "needs_verification",
+    "note": "The seed list gives a range but no original URL; this internal link is a placeholder pending source identification."
+  },
+  {
+    "id": "s12-crackdown-monitoring",
+    "title": "Galamsey fight collapsed after safeguards introduced in 2018 were abandoned, Prof Frimpong-Boateng",
+    "publisher": "MyJoyOnline",
+    "date": "not stated in seed list",
+    "url": "https://www.myjoyonline.com/galamsey-fight-collapsed-after-safeguards-introduced-in-2018-were-abandoned-prof-frimpong-boateng/",
+    "claims_supported": [
+      "The 2017-2018 crackdown improved some rivers.",
+      "Measurements from that period were not publicly kept."
+    ],
+    "verification_status": "verified"
+  },
+  {
+    "id": "s13-borax-trial",
+    "title": "Borax method trial in Uganda",
+    "publisher": "NCBI PubMed Central",
+    "date": "not stated in seed list",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6905143/",
+    "claims_supported": [
+      "In a Uganda trial, the borax method recovered 1.4 g versus 1.0 g for amalgamation.",
+      "The same trial took 62 versus 53 minutes."
+    ],
+    "verification_status": "needs_verification",
+    "note": "Check the trial details before using it in any pilot design."
+  },
+  {
+    "id": "s14-volta-lake-transport",
+    "title": "Transforming Volta Lake Transport Limited, a catalyst for Ghana's 24-hour economy through the Volta Economic Corridor Project",
+    "publisher": "MyJoyOnline",
+    "date": "not stated in seed list",
+    "url": "https://www.myjoyonline.com/transforming-volta-lake-transport-limited-a-catalyst-for-ghanas-24-hour-economy-through-the-volta-economic-corridor-project",
+    "claims_supported": [
+      "Volta Lake Transport carries fuel, cement and foodstuffs on a 415 km route.",
+      "Volta Lake Transport has operated since 1970."
+    ],
+    "verification_status": "needs_verification",
+    "note": "Used as a precedent, not as evidence that the Ankobra is navigable."
+  }
+]
