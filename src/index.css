@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --canvas: 247 246 240;
+  --surface: 255 255 252;
+  --ink: 14 45 42;
+  --muted: 69 86 82;
+  --line: 210 220 215;
+  --river: 7 70 64;
+  --teal: 12 105 98;
+  --accent: 143 80 5;
+  --accent-soft: 255 241 213;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: 8 27 26;
+  --surface: 15 39 37;
+  --ink: 232 243 239;
+  --muted: 174 195 188;
+  --line: 43 72 68;
+  --river: 18 89 81;
+  --teal: 102 207 190;
+  --accent: 244 180 68;
+  --accent-soft: 65 46 12;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-5 shadow-soft;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-teal;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors;
+  }
+
+  .btn-primary {
+    @apply btn bg-river text-white hover:bg-teal;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-ink hover:border-teal hover:text-teal;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide;
+  }
+
+  .badge-verified {
+    @apply badge border-teal/30 bg-teal/10 text-teal;
+  }
+
+  .badge-warning {
+    @apply badge border-accent/40 bg-accent-soft text-accent;
+  }
+
+  .badge-illustrative {
+    @apply badge border-accent/50 bg-accent-soft text-accent;
+  }
+
+  .illustrative-panel {
+    @apply rounded-xl border-2 border-dashed border-accent/60 bg-accent-soft/40;
+  }
+
+  .field-label {
+    @apply mb-1 block text-sm font-semibold text-ink;
+  }
+
+  .field-control {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted;
+  }
+
+  .field-checkbox {
+    @apply h-4 w-4 rounded border-line text-river accent-river;
+  }
+
+  .table-basic {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .table-basic th {
+    @apply border-b border-line px-3 py-3 text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+
+  .table-basic td {
+    @apply border-b border-line px-3 py-3 align-top;
+  }
+
+  .prose-compact p {
+    @apply mb-4 leading-7 text-muted;
+  }
+
+  .prose-compact h2 {
+    @apply mb-3 mt-8 text-xl font-semibold text-ink;
+  }
+
+  .prose-compact h3 {
+    @apply mb-2 mt-6 text-lg font-semibold text-ink;
+  }
+
+  .prose-compact ul {
+    @apply mb-4 list-disc space-y-2 pl-5 leading-7 text-muted;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    @apply sr-only;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

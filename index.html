@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Blue Corridor: student research and civic strategy for a licensed, monitored river corridor on the Ankobra."
+    />
+    <meta name="theme-color" content="#f8f6f0" />
+    <title>Blue Corridor — Ankobra research and strategy</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('blue-corridor-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme =
+            saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div hidden>
+      <form name="voices" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="hidden" name="form-name" value="voices" />
+        <label>
+          Bot field
+          <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
+        </label>
+        <select name="stakeholder_type">
+          <option value="miner">Miner or former miner</option>
+          <option value="farmer">Farmer</option>
+          <option value="fisher">Fisher</option>
+          <option value="woman">Woman</option>
+          <option value="youth">Youth</option>
+          <option value="boat_operator">Boat operator</option>
+          <option value="community_leader">Community leader</option>
+          <option value="researcher">Researcher</option>
+          <option value="other">Other</option>
+        </select>
+        <select name="region">
+          <option value="Western">Western</option>
+          <option value="Western North">Western North</option>
+          <option value="Central">Central</option>
+          <option value="Eastern">Eastern</option>
+          <option value="Volta">Volta</option>
+          <option value="Greater Accra">Greater Accra</option>
+          <option value="Other Ghana">Other Ghana</option>
+        </select>
+        <textarea name="statement"></textarea>
+        <textarea name="prompt_response"></textarea>
+        <input type="checkbox" name="is_group" value="yes" />
+        <input type="text" name="group_name" />
+        <input type="checkbox" name="consent" value="yes" />
+      </form>
+      <form name="mistake-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="hidden" name="form-name" value="mistake-report" />
+        <label>
+          Bot field
+          <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
+        </label>
+        <input type="text" name="source_id" />
+        <input type="text" name="claim" />
+        <textarea name="correction"></textarea>
+        <textarea name="note"></textarea>
+      </form>
+      <form name="contribution" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="hidden" name="form-name" value="contribution" />
+        <label>
+          Bot field
+          <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
+        </label>
+        <select name="role">
+          <option value="researcher">Researcher</option>
+          <option value="student">Student</option>
+          <option value="partner">Partner</option>
+          <option value="other">Other</option>
+        </select>
+        <input type="text" name="organisation" />
+        <textarea name="message"></textarea>
+        <input type="checkbox" name="credit_me" value="yes" />
+        <input type="text" name="name" />
+      </form>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
