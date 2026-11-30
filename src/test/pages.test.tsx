@@ -1,0 +1,42 @@
+import { Suspense } from 'react';
+import type { ReactNode } from 'react';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it } from 'vitest';
+import Home from '@/pages/Home';
+import Dashboard from '@/pages/Dashboard';
+import Sources from '@/pages/Sources';
+
+function renderPage(page: ReactNode) {
+  return render(
+    <MemoryRouter>
+      <Suspense fallback={<div>Loading chart…</div>}>{page}</Suspense>
+    </MemoryRouter>,
+  );
+}
+
+describe('public evidence pages', () => {
+  it('renders the home headline, navigation and sourced key figures', () => {
+    renderPage(<Home />);
+    expect(
+      screen.getByRole('heading', { name: 'Make the river worth more alive than mined.' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /explore the dashboard/i })).toBeInTheDocument();
+    expect(screen.getByText(/About 52% of Ghana's gold in 2025/)).toBeInTheDocument();
+    expect(screen.getAllByText('Verified').length).toBeGreaterThan(0);
+  });
+
+  it('renders dashboard filters and side-by-side conflicts', () => {
+    renderPage(<Dashboard />);
+    expect(screen.getByRole('heading', { name: /Evidence, with its limits shown/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/River or area/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Figures conflict. Do not choose one silently./i)).toHaveLength(2);
+  });
+
+  it('renders the full source ledger', () => {
+    renderPage(<Sources />);
+    expect(screen.getByRole('heading', { name: /Every figure, traceable/i })).toBeInTheDocument();
+    expect(screen.getByText(/Ghana denies illegal mining fight has failed/i)).toBeInTheDocument();
+    expect(screen.getAllByText('Needs verification').length).toBeGreaterThan(0);
+  });
+});
