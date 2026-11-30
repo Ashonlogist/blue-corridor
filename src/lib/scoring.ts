@@ -86,7 +86,9 @@ export function normaliseWeights(weights: Weights): Weights {
 }
 
 export function passesHardFilters(segment: Segment, minMonths: number): boolean {
-  return segment.legal_access && !segment.impassable_barrier && segment.months_navigable >= minMonths;
+  return (
+    segment.legal_access && !segment.impassable_barrier && segment.months_navigable >= minMonths
+  );
 }
 
 export function filterSegments(segments: Segment[], minMonths: number): Segment[] {
@@ -103,8 +105,18 @@ export function scoreContributions(segment: Segment, weights: Weights): Contribu
       value: w.w2 * segment.depth_reliability,
       positive: true,
     },
-    { key: 'road_weakness', label: 'Road weakness', value: w.w3 * segment.road_weakness, positive: true },
-    { key: 'mining_pressure', label: 'Mining pressure', value: w.w4 * segment.mining_pressure, positive: true },
+    {
+      key: 'road_weakness',
+      label: 'Road weakness',
+      value: w.w3 * segment.road_weakness,
+      positive: true,
+    },
+    {
+      key: 'mining_pressure',
+      label: 'Mining pressure',
+      value: w.w4 * segment.mining_pressure,
+      positive: true,
+    },
     {
       key: 'security_linkage',
       label: 'Security linkage',
@@ -117,15 +129,27 @@ export function scoreContributions(segment: Segment, weights: Weights): Contribu
       value: -w.w6 * segment.habitat_sensitivity,
       positive: false,
     },
-    { key: 'clearing_cost', label: 'Clearing cost', value: -w.w7 * segment.clearing_cost, positive: false },
+    {
+      key: 'clearing_cost',
+      label: 'Clearing cost',
+      value: -w.w7 * segment.clearing_cost,
+      positive: false,
+    },
   ];
 }
 
 export function scoreSegment(segment: Segment, weights: Weights): number {
-  return scoreContributions(segment, weights).reduce((sum, contribution) => sum + contribution.value, 0);
+  return scoreContributions(segment, weights).reduce(
+    (sum, contribution) => sum + contribution.value,
+    0,
+  );
 }
 
-export function rankSegments(segments: Segment[], weights: Weights, minMonths: number): RankedSegment[] {
+export function rankSegments(
+  segments: Segment[],
+  weights: Weights,
+  minMonths: number,
+): RankedSegment[] {
   return filterSegments(segments, minMonths)
     .map((segment) => ({ segment, score: scoreSegment(segment, weights) }))
     .sort((a, b) => b.score - a.score || a.segment.id.localeCompare(b.segment.id));
@@ -175,7 +199,10 @@ export function dijkstra(
 
     for (const [node, distance] of distances) {
       if (visited.has(node) || distance > bestDistance) continue;
-      if (distance < bestDistance || (distance === bestDistance && current !== undefined && node < current)) {
+      if (
+        distance < bestDistance ||
+        (distance === bestDistance && current !== undefined && node < current)
+      ) {
         bestDistance = distance;
         current = node;
       }
@@ -271,7 +298,10 @@ export function runSensitivity(input: SensitivityInput): SensitivityResult {
   const routeDetails: Record<string, { nodes: string[]; segmentIds: string[] }> = {};
   if (baselineRoute && baselineRouteKey) {
     routeCounts[baselineRouteKey] = 0;
-    routeDetails[baselineRouteKey] = { nodes: baselineRoute.nodes, segmentIds: baselineRoute.segmentIds };
+    routeDetails[baselineRouteKey] = {
+      nodes: baselineRoute.nodes,
+      segmentIds: baselineRoute.segmentIds,
+    };
   }
 
   for (let trial = 0; trial < trials; trial += 1) {

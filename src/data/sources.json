@@ -41,7 +41,9 @@
     "publisher": "Graphic",
     "date": "not stated in seed list",
     "url": "https://www.graphic.com.gh/business/business-news/no-more-mining-on-cocoa-farms-cocobod-minerals-commission-vow-to-protect-1-6m-hectares.html",
-    "claims_supported": ["COCOBOD reported more than 19,000 hectares of cocoa farms destroyed or affected."],
+    "claims_supported": [
+      "COCOBOD reported more than 19,000 hectares of cocoa farms destroyed or affected."
+    ],
     "verification_status": "needs_verification",
     "note": "The figure may be in a separate MyJoyOnline article; check the original reporting."
   },
@@ -51,7 +53,9 @@
     "publisher": "GNA",
     "date": "2026-07",
     "url": "https://gna.org.gh/2026/07/cocoa-industry-will-collapse-if-urgent-interventions-are-not-made/",
-    "claims_supported": ["A regional estimate reported more than 100,000 acres of cocoa farms affected."],
+    "claims_supported": [
+      "A regional estimate reported more than 100,000 acres of cocoa farms affected."
+    ],
     "verification_status": "needs_verification",
     "note": "Conflicts with the COCOBOD figure; units and reporting scope differ."
   },

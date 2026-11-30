@@ -71,7 +71,9 @@ function CardView({ section }: { section: LearnSection }) {
     <ol className="grid gap-4 md:grid-cols-2">
       {section.items.map((item, index) => (
         <li key={item.title} className="rounded-xl border border-line bg-surface p-4">
-          <span className="text-xs font-semibold uppercase tracking-wide text-teal">{index + 1}</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-teal">
+            {index + 1}
+          </span>
           <h3 className="mt-1 text-base font-semibold text-ink">{item.title}</h3>
           <p className="mt-2 text-sm leading-6 text-muted">{item.body}</p>
         </li>

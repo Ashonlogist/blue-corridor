@@ -26,8 +26,14 @@ describe('Netlify forms', () => {
       </MemoryRouter>,
     );
 
-    await user.type(screen.getByLabelText(/Your statement/i), 'River access must be measured before any pilot starts.');
-    await user.type(screen.getByLabelText(/what would make a corridor/i), 'Independent monitoring and clear local oversight.');
+    await user.type(
+      screen.getByLabelText(/Your statement/i),
+      'River access must be measured before any pilot starts.',
+    );
+    await user.type(
+      screen.getByLabelText(/what would make a corridor/i),
+      'Independent monitoring and clear local oversight.',
+    );
     await user.click(screen.getByRole('checkbox', { name: /I understand/i }));
     await user.click(screen.getByRole('button', { name: /Send for moderation/i }));
 
@@ -53,20 +59,27 @@ describe('Netlify forms', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: /I understand/i }));
     fireEvent.click(screen.getByRole('button', { name: /Send for moderation/i }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/Do not include emails, phone numbers or links/i);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /Do not include emails, phone numbers or links/i,
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('prefills a mistake report from a claim link', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter initialEntries={['/sources?report=src-1&claim=Test%20claim#mistake-report-form']}>
+      <MemoryRouter
+        initialEntries={['/sources?report=src-1&claim=Test%20claim#mistake-report-form']}
+      >
         <MistakeReportForm />
       </MemoryRouter>,
     );
 
     expect(screen.getByText(/Reporting:/i)).toHaveTextContent('Test claim');
-    await user.type(screen.getByLabelText(/What is wrong/i), 'The date should be checked against the original PDF.');
+    await user.type(
+      screen.getByLabelText(/What is wrong/i),
+      'The date should be checked against the original PDF.',
+    );
     await user.click(screen.getByRole('button', { name: /Send correction/i }));
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
@@ -84,7 +97,10 @@ describe('Netlify forms', () => {
     );
 
     expect(screen.queryByLabelText(/email/i)).not.toBeInTheDocument();
-    await user.type(screen.getByLabelText(/What can you contribute/i), 'I can share a public hydrology report for review.');
+    await user.type(
+      screen.getByLabelText(/What can you contribute/i),
+      'I can share a public hydrology report for review.',
+    );
     await user.click(screen.getByRole('button', { name: /Send contribution/i }));
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));

@@ -37,13 +37,7 @@ function percent(value: number): string {
   return `${(value * 100).toFixed(1)}%`;
 }
 
-function Schematic({
-  route,
-  minMonths,
-}: {
-  route: RouteResult | null;
-  minMonths: number;
-}) {
+function Schematic({ route, minMonths }: { route: RouteResult | null; minMonths: number }) {
   const routeSegments = new Set(route?.segmentIds ?? []);
   const routeNodes = new Set(route?.nodes ?? []);
   const groupRows = riverGroups.map((group) => {
@@ -66,8 +60,8 @@ function Schematic({
       >
         <title id="schematic-title">Schematic chain of illustrative river segments and docks</title>
         <desc id="schematic-desc">
-          Three labelled chains of segments. Circles are docks and lines are segments. Highlighted lines show the
-          current best route. This is not a map.
+          Three labelled chains of segments. Circles are docks and lines are segments. Highlighted
+          lines show the current best route. This is not a map.
         </desc>
         {groupRows.map(({ group, groupSegments, docks }, rowIndex) => {
           const y = 45 + rowIndex * 75;
@@ -82,7 +76,11 @@ function Schematic({
                 const x2 = xForDock(segment.to_dock);
                 const excluded = !passesHardFilters(segment, minMonths);
                 const highlighted = routeSegments.has(segment.id);
-                const colourClass = highlighted ? 'text-teal' : excluded ? 'text-accent' : 'text-muted';
+                const colourClass = highlighted
+                  ? 'text-teal'
+                  : excluded
+                    ? 'text-accent'
+                    : 'text-muted';
                 return (
                   <g key={segment.id} className={colourClass}>
                     <line
@@ -95,7 +93,12 @@ function Schematic({
                       strokeDasharray={excluded ? '7 6' : undefined}
                       strokeLinecap="round"
                     />
-                    <text x={(x1 + x2) / 2} y={y - 10} textAnchor="middle" className="fill-current text-[10px]">
+                    <text
+                      x={(x1 + x2) / 2}
+                      y={y - 10}
+                      textAnchor="middle"
+                      className="fill-current text-[10px]"
+                    >
                       {segment.label.split(':')[0]}
                     </text>
                   </g>
@@ -131,12 +134,16 @@ function Schematic({
 
 function ContributionBars({ segment, weights }: { segment: Segment; weights: Weights }) {
   const contributions = scoreContributions(segment, weights);
-  const totalAbsolute = contributions.reduce((sum, contribution) => sum + Math.abs(contribution.value), 0) || 1;
+  const totalAbsolute =
+    contributions.reduce((sum, contribution) => sum + Math.abs(contribution.value), 0) || 1;
 
   return (
     <details>
       <summary className="cursor-pointer text-xs font-medium text-teal">Show contributions</summary>
-      <div className="mt-2 flex h-3 overflow-hidden rounded-full border border-line" aria-hidden="true">
+      <div
+        className="mt-2 flex h-3 overflow-hidden rounded-full border border-line"
+        aria-hidden="true"
+      >
         {contributions.map((contribution) => (
           <div
             key={contribution.key}
@@ -198,21 +205,25 @@ function WeightSlider({
 
 function SensitivityPanel({ result }: { result: SensitivityResult }) {
   const topCount = result.baselineTopSegmentId
-    ? result.segmentTopCounts[result.baselineTopSegmentId] ?? 0
+    ? (result.segmentTopCounts[result.baselineTopSegmentId] ?? 0)
     : 0;
-  const routeCount = result.baselineRouteKey ? result.routeCounts[result.baselineRouteKey] ?? 0 : 0;
+  const routeCount = result.baselineRouteKey
+    ? (result.routeCounts[result.baselineRouteKey] ?? 0)
+    : 0;
 
   return (
     <section className="card mt-6" aria-live="polite">
       <h2 className="text-lg font-semibold text-ink">Sensitivity result</h2>
       <p className="mt-2 text-sm leading-6 text-muted">
-        {result.trials} seeded trials perturbed every weight by ±20%. Same inputs always produce the same result.
+        {result.trials} seeded trials perturbed every weight by ±20%. Same inputs always produce the
+        same result.
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div className="rounded-lg border border-line p-3">
           <p className="text-xs text-muted">Top segment stayed top</p>
           <p className="mt-1 text-xl font-bold text-river">
-            {result.baselineTopSegmentId ?? 'None'} · {topCount}/{result.trials} ({percent(topCount / result.trials)})
+            {result.baselineTopSegmentId ?? 'None'} · {topCount}/{result.trials} (
+            {percent(topCount / result.trials)})
           </p>
         </div>
         <div className="rounded-lg border border-line p-3">
@@ -259,7 +270,10 @@ export default function Explorer() {
   const [sensitivity, setSensitivity] = useState<SensitivityResult | null>(null);
 
   const docks = useMemo(
-    () => Array.from(new Set(segments.flatMap((segment) => [segment.from_dock, segment.to_dock]))).sort(),
+    () =>
+      Array.from(
+        new Set(segments.flatMap((segment) => [segment.from_dock, segment.to_dock])),
+      ).sort(),
     [],
   );
   const ranking = useMemo(() => rankSegments(segments, weights, minMonths), [weights, minMonths]);
@@ -310,8 +324,8 @@ export default function Explorer() {
             <strong className="text-sm text-accent">Schematic only — not a geographic map.</strong>
           </div>
           <p className="mt-2 text-sm leading-6 text-ink">
-            Illustrative model. Real data requires the Phase 0 survey. If no river is navigable enough, the correct
-            result is to stop or redirect, not force a corridor.
+            Illustrative model. Real data requires the Phase 0 survey. If no river is navigable
+            enough, the correct result is to stop or redirect, not force a corridor.
           </p>
         </div>
       </PageHeader>
@@ -337,7 +351,9 @@ export default function Explorer() {
             />
           </label>
           <label className="block">
-            <span className="field-label">Dry-season hazard multiplier: {drySeasonMultiplier.toFixed(1)}</span>
+            <span className="field-label">
+              Dry-season hazard multiplier: {drySeasonMultiplier.toFixed(1)}
+            </span>
             <input
               className="w-full accent-river"
               type="range"
@@ -392,7 +408,8 @@ export default function Explorer() {
             Weights are set by an expert panel in the real project
           </legend>
           <p className="mb-3 mt-1 text-xs text-muted">
-            Score = positive factors − habitat sensitivity − clearing cost. Weights are normalised to sum to one.
+            Score = positive factors − habitat sensitivity − clearing cost. Weights are normalised
+            to sum to one.
           </p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {weightControls.map((control) => (
@@ -426,8 +443,8 @@ export default function Explorer() {
           <IllustrativeBadge />
         </div>
         <p className="mt-2 text-sm text-muted">
-          Circles are docks, lines are segments. Dashed amber segments fail the current hard filters. Teal shows the
-          best dock-to-dock route.
+          Circles are docks, lines are segments. Dashed amber segments fail the current hard
+          filters. Teal shows the best dock-to-dock route.
         </p>
         <div className="mt-4">
           <Schematic route={route} minMonths={minMonths} />
@@ -474,7 +491,8 @@ export default function Explorer() {
           Segment scores and contributions
         </h2>
         <p className="mb-4 text-xs text-muted">
-          Eligible segments only. Bars show weighted contributions; amber contributions are penalties.
+          Eligible segments only. Bars show weighted contributions; amber contributions are
+          penalties.
         </p>
         <table className="table-basic min-w-[720px]">
           <caption className="sr-only">Illustrative segment ranking with contribution bars</caption>
@@ -508,7 +526,8 @@ export default function Explorer() {
 
       <p className="mt-8 text-xs leading-6 text-muted">
         <IllustrativeBadge className="mr-2" />
-        Candidate River A, B and C are invented labels. No coordinates, GeoJSON or real river geometry are claimed.
+        Candidate River A, B and C are invented labels. No coordinates, GeoJSON or real river
+        geometry are claimed.
       </p>
     </>
   );

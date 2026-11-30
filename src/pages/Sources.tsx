@@ -31,7 +31,9 @@ export default function Sources() {
         </h2>
         <div className="overflow-x-auto">
           <table className="table-basic min-w-[960px]">
-            <caption className="sr-only">All curated sources, their claims and verification status</caption>
+            <caption className="sr-only">
+              All curated sources, their claims and verification status
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Title</th>
@@ -74,17 +76,18 @@ export default function Sources() {
       <section id="excavator-range" className="card mt-6">
         <h2 className="text-lg font-semibold text-ink">Excavator range: source gap</h2>
         <p className="mt-2 text-sm leading-6 text-muted">
-          The seed list supplies a range of roughly 1,300 to over 2,000 tracked excavators but does not include the
-          original report URLs. Both entries are marked needs verification and link back to this note rather than to a
-          guessed article. They must not be treated as confirmed sources until the original reports are identified.
+          The seed list supplies a range of roughly 1,300 to over 2,000 tracked excavators but does
+          not include the original report URLs. Both entries are marked needs verification and link
+          back to this note rather than to a guessed article. They must not be treated as confirmed
+          sources until the original reports are identified.
         </p>
       </section>
 
       <section id="mistake-report-form" className="card mt-6">
         <h2 className="text-lg font-semibold text-ink">Report a mistake</h2>
         <p className="mt-2 text-sm leading-6 text-muted">
-          Corrections go to the maintainer only and never appear on the site automatically. Every sourced claim has a
-          shortcut here with its source preselected.
+          Corrections go to the maintainer only and never appear on the site automatically. Every
+          sourced claim has a shortcut here with its source preselected.
         </p>
         <MistakeReportForm />
       </section>

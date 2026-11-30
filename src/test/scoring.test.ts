@@ -13,7 +13,9 @@ import {
 } from '@/lib/scoring';
 import type { Segment } from '@/types';
 
-function makeSegment(overrides: Partial<Segment> & Pick<Segment, 'id' | 'from_dock' | 'to_dock'>): Segment {
+function makeSegment(
+  overrides: Partial<Segment> & Pick<Segment, 'id' | 'from_dock' | 'to_dock'>,
+): Segment {
   return {
     label: overrides.id,
     river_group: 'Candidate River A',
@@ -101,18 +103,35 @@ describe('scoring', () => {
       makeSegment({ id: 'a', from_dock: 'D1', to_dock: 'D2', cargo_value: 0.9 }),
       makeSegment({ id: 'excluded', from_dock: 'D2', to_dock: 'D3', legal_access: false }),
     ];
-    expect(rankSegments(segments, { ...DEFAULT_WEIGHTS, w1: 1 }, 8).map((item) => item.segment.id)).toEqual([
-      'a',
-      'b',
-    ]);
+    expect(
+      rankSegments(segments, { ...DEFAULT_WEIGHTS, w1: 1 }, 8).map((item) => item.segment.id),
+    ).toEqual(['a', 'b']);
   });
 });
 
 describe('routing', () => {
   const segments = [
-    makeSegment({ id: 'direct', from_dock: 'D0', to_dock: 'D2', travel_time: 6, hazard_penalty: 0.5 }),
-    makeSegment({ id: 'via-1', from_dock: 'D0', to_dock: 'D1', travel_time: 2, hazard_penalty: 0.1 }),
-    makeSegment({ id: 'via-2', from_dock: 'D1', to_dock: 'D2', travel_time: 2, hazard_penalty: 0.1 }),
+    makeSegment({
+      id: 'direct',
+      from_dock: 'D0',
+      to_dock: 'D2',
+      travel_time: 6,
+      hazard_penalty: 0.5,
+    }),
+    makeSegment({
+      id: 'via-1',
+      from_dock: 'D0',
+      to_dock: 'D1',
+      travel_time: 2,
+      hazard_penalty: 0.1,
+    }),
+    makeSegment({
+      id: 'via-2',
+      from_dock: 'D1',
+      to_dock: 'D2',
+      travel_time: 2,
+      hazard_penalty: 0.1,
+    }),
   ];
 
   it('chooses the lowest-cost dock-to-dock route', () => {
@@ -129,7 +148,9 @@ describe('routing', () => {
   });
 
   it('returns null when no route is eligible', () => {
-    const blocked = [makeSegment({ id: 'blocked', from_dock: 'D0', to_dock: 'D1', legal_access: false })];
+    const blocked = [
+      makeSegment({ id: 'blocked', from_dock: 'D0', to_dock: 'D1', legal_access: false }),
+    ];
     expect(findBestRoute(blocked, 'D0', 'D1', 8, 1)).toBeNull();
   });
 });

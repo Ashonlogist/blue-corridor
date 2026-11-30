@@ -14,14 +14,7 @@ module.exports = {
     'plugin:react-hooks/recommended',
     'plugin:jsx-a11y/recommended',
   ],
-  ignorePatterns: [
-    'dist',
-    'node_modules',
-    'coverage',
-    '*.cjs',
-    '*.js',
-    '*.json',
-  ],
+  ignorePatterns: ['dist', 'node_modules', 'coverage', '*.cjs', '*.js', '*.json'],
   rules: {
     '@typescript-eslint/no-explicit-any': 'error',
     '@typescript-eslint/consistent-type-imports': 'error',

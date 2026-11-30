@@ -9,13 +9,19 @@ import { getConflictIndicators, getSource, indicators } from '@/lib/data';
 import type { Indicator } from '@/types';
 
 const TurbidityChart = lazy(() =>
-  import('@/components/charts/DashboardCharts').then((module) => ({ default: module.TurbidityChart })),
+  import('@/components/charts/DashboardCharts').then((module) => ({
+    default: module.TurbidityChart,
+  })),
 );
 const LandLossChart = lazy(() =>
-  import('@/components/charts/DashboardCharts').then((module) => ({ default: module.LandLossChart })),
+  import('@/components/charts/DashboardCharts').then((module) => ({
+    default: module.LandLossChart,
+  })),
 );
 const ExcavatorsChart = lazy(() =>
-  import('@/components/charts/DashboardCharts').then((module) => ({ default: module.ExcavatorsChart })),
+  import('@/components/charts/DashboardCharts').then((module) => ({
+    default: module.ExcavatorsChart,
+  })),
 );
 
 function ChartFallback() {
@@ -31,7 +37,11 @@ function ChartSources({ ids }: { ids: string[] }) {
         return (
           <div key={id} className="flex flex-wrap items-center gap-2">
             <span>{source.publisher}:</span>
-            <ClaimMeta source={source} status={source.verification_status} sourceLabel="View source" />
+            <ClaimMeta
+              source={source}
+              status={source.verification_status}
+              sourceLabel="View source"
+            />
           </div>
         );
       })}
@@ -91,12 +101,19 @@ export default function Dashboard() {
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
-  const rivers = useMemo(() => Array.from(new Set(indicators.map((item) => item.river))).sort(), []);
+  const rivers = useMemo(
+    () => Array.from(new Set(indicators.map((item) => item.river))).sort(),
+    [],
+  );
   const types = useMemo(() => Array.from(new Set(indicators.map((item) => item.type))).sort(), []);
   const conflictGroups = useMemo(
     () =>
       Array.from(
-        new Set(indicators.map((item) => item.conflict_group).filter((group): group is string => group !== null)),
+        new Set(
+          indicators
+            .map((item) => item.conflict_group)
+            .filter((group): group is string => group !== null),
+        ),
       ),
     [],
   );
@@ -131,14 +148,19 @@ export default function Dashboard() {
       <Drawer open={drawerOpen} onClose={closeDrawer} title="Data and methods">
         <div className="prose-compact">
           <p>
-            These are curated readings from public sources, not a monitoring programme. A press report is not a
-            repeatable measurement, and a needs-verification badge means the original source still requires checking.
+            These are curated readings from public sources, not a monitoring programme. A press
+            report is not a repeatable measurement, and a needs-verification badge means the
+            original source still requires checking.
           </p>
           <h2>Limits by measure</h2>
           <ul>
             <li>Turbidity values are ranges or peaks, not a continuous time series.</li>
-            <li>Land-loss figures use different units and reporting scopes; conflicts stay visible.</li>
-            <li>Excavator counts are a range across reports because no single count is reliable here.</li>
+            <li>
+              Land-loss figures use different units and reporting scopes; conflicts stay visible.
+            </li>
+            <li>
+              Excavator counts are a range across reports because no single count is reliable here.
+            </li>
             <li>National security figures do not imply local deployment on the Ankobra.</li>
           </ul>
           <h2>Indicator notes</h2>
@@ -203,7 +225,9 @@ export default function Dashboard() {
             ))}
           </div>
         ) : (
-          <p className="card text-sm text-muted">No indicators match these filters. Try another combination.</p>
+          <p className="card text-sm text-muted">
+            No indicators match these filters. Try another combination.
+          </p>
         )}
       </section>
 
@@ -247,13 +271,18 @@ export default function Dashboard() {
           Conflicting figures, shown together
         </h2>
         <p className="mb-5 max-w-3xl text-sm leading-6 text-muted">
-          These figures do not agree. The site keeps both visible with their original units and verification status.
+          These figures do not agree. The site keeps both visible with their original units and
+          verification status.
         </p>
         <div className="grid gap-5 lg:grid-cols-2">
           {conflictGroups.map((group) => (
             <section key={group} className="card">
-              <h3 className="text-base font-semibold capitalize text-ink">{group.split('_').join(' ')}</h3>
-              <p className="mt-2 text-xs text-muted">Figures conflict. Do not choose one silently.</p>
+              <h3 className="text-base font-semibold capitalize text-ink">
+                {group.split('_').join(' ')}
+              </h3>
+              <p className="mt-2 text-xs text-muted">
+                Figures conflict. Do not choose one silently.
+              </p>
               <div className="mt-4 space-y-4">
                 {getConflictIndicators(group).map((item) => {
                   const source = getSource(item.source_id);
@@ -262,7 +291,11 @@ export default function Dashboard() {
                     <div key={item.id} className="rounded-lg border border-line p-3">
                       <p className="font-semibold text-ink">{item.value_text}</p>
                       <p className="mt-1 text-xs text-muted">{item.note}</p>
-                      <ClaimMeta source={source} status={item.verification_status} sourceLabel="View source" />
+                      <ClaimMeta
+                        source={source}
+                        status={item.verification_status}
+                        sourceLabel="View source"
+                      />
                     </div>
                   );
                 })}
@@ -275,8 +308,8 @@ export default function Dashboard() {
       <p className="mt-10 flex items-start gap-2 text-xs text-muted">
         <IllustrativeBadge />
         <span>
-          The Explorer contains illustrative model data. This Dashboard contains sourced figures only; no illustrative
-          values appear here.
+          The Explorer contains illustrative model data. This Dashboard contains sourced figures
+          only; no illustrative values appear here.
         </span>
       </p>
       <p className="mt-3 text-xs text-muted">

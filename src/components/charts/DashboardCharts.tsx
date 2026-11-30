@@ -31,7 +31,11 @@ export function TurbidityChart() {
   ];
 
   return (
-    <div className="h-64 text-teal" role="img" aria-label="Turbidity ranges in NTU for Ankobra and Birim">
+    <div
+      className="h-64 text-teal"
+      role="img"
+      aria-label="Turbidity ranges in NTU for Ankobra and Birim"
+    >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 24, right: 12, bottom: 8, left: 8 }}>
           <CartesianGrid stroke={gridStroke} vertical={false} />
@@ -42,7 +46,13 @@ export function TurbidityChart() {
             label={{ value: 'NTU', angle: -90, position: 'insideLeft', fill: axisColor }}
           />
           <Bar dataKey="base" stackId="range" fill="transparent" isAnimationActive={false} />
-          <Bar dataKey="span" stackId="range" fill="currentColor" isAnimationActive={false} radius={[4, 4, 0, 0]}>
+          <Bar
+            dataKey="span"
+            stackId="range"
+            fill="currentColor"
+            isAnimationActive={false}
+            radius={[4, 4, 0, 0]}
+          >
             <LabelList dataKey="label" position="top" fill={axisColor} fontSize={11} />
           </Bar>
         </BarChart>
@@ -58,7 +68,11 @@ export function LandLossChart() {
   ];
 
   return (
-    <div className="h-64 text-teal" role="img" aria-label="Cocoa farm loss versus forest reserve loss in hectares">
+    <div
+      className="h-64 text-teal"
+      role="img"
+      aria-label="Cocoa farm loss versus forest reserve loss in hectares"
+    >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 24, right: 12, bottom: 8, left: 8 }}>
           <CartesianGrid stroke={gridStroke} vertical={false} />
@@ -83,7 +97,11 @@ export function ExcavatorsChart() {
   ];
 
   return (
-    <div className="h-64 text-accent" role="img" aria-label="Range of excavator counts across reports">
+    <div
+      className="h-64 text-accent"
+      role="img"
+      aria-label="Range of excavator counts across reports"
+    >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 24, right: 12, bottom: 8, left: 8 }}>
           <CartesianGrid stroke={gridStroke} vertical={false} />
@@ -94,7 +112,13 @@ export function ExcavatorsChart() {
             label={{ value: 'excavators', angle: -90, position: 'insideLeft', fill: axisColor }}
           />
           <Bar dataKey="base" stackId="range" fill="transparent" isAnimationActive={false} />
-          <Bar dataKey="span" stackId="range" fill="currentColor" isAnimationActive={false} radius={[4, 4, 0, 0]}>
+          <Bar
+            dataKey="span"
+            stackId="range"
+            fill="currentColor"
+            isAnimationActive={false}
+            radius={[4, 4, 0, 0]}
+          >
             <LabelList dataKey="label" position="top" fill={axisColor} fontSize={11} />
           </Bar>
         </BarChart>

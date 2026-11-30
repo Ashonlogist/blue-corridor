@@ -1,16 +1,9 @@
 import { useEffect, useState } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
-import { noContactDetails } from '@/lib/forms';
+import { mistakeReportSchema, type MistakeValues } from '@/lib/formSchemas';
 import { submitNetlifyForm } from '@/lib/netlify';
-
-interface MistakeValues {
-  'bot-field': string;
-  source_id: string;
-  claim: string;
-  correction: string;
-  note: string;
-}
 
 export function MistakeReportForm() {
   const [searchParams] = useSearchParams();
@@ -23,6 +16,7 @@ export function MistakeReportForm() {
     reset,
     formState: { errors, isSubmitting },
   } = useForm<MistakeValues>({
+    resolver: zodResolver(mistakeReportSchema),
     defaultValues: {
       'bot-field': '',
       source_id: sourceParam,
@@ -63,7 +57,13 @@ export function MistakeReportForm() {
     <form onSubmit={onSubmit} className="mt-4 max-w-2xl space-y-4" noValidate>
       <div aria-hidden="true" className="absolute left-[-9999px]">
         <label htmlFor="mistake-bot-field">Bot field</label>
-        <input id="mistake-bot-field" type="text" tabIndex={-1} autoComplete="off" {...register('bot-field')} />
+        <input
+          id="mistake-bot-field"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register('bot-field')}
+        />
       </div>
       <input type="hidden" {...register('source_id')} />
       <input type="hidden" {...register('claim')} />
@@ -83,11 +83,7 @@ export function MistakeReportForm() {
           className="field-control"
           rows={4}
           aria-describedby={errors.correction ? 'correction-error' : undefined}
-          {...register('correction', {
-            required: 'Describe the correction before submitting.',
-            minLength: { value: 20, message: 'Please write at least 20 characters.' },
-            validate: noContactDetails(),
-          })}
+          {...register('correction')}
         />
         {errors.correction ? (
           <p id="correction-error" role="alert" className="mt-1 text-xs font-medium text-accent">
@@ -100,12 +96,7 @@ export function MistakeReportForm() {
         <label className="field-label" htmlFor="mistake-note">
           Supporting note, optional
         </label>
-        <textarea
-          id="mistake-note"
-          className="field-control"
-          rows={3}
-          {...register('note', { validate: noContactDetails() })}
-        />
+        <textarea id="mistake-note" className="field-control" rows={3} {...register('note')} />
       </div>
 
       <button className="btn-primary" type="submit" disabled={isSubmitting}>

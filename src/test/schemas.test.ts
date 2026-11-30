@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  contributionSubmissionSchema,
-  voiceSchema,
-  voiceSubmissionSchema,
-} from '@/types';
+import { contributionSubmissionSchema, voiceSchema, voiceSubmissionSchema } from '@/types';
 
 const validVoice = {
   stakeholder_type: 'fisher',
@@ -63,9 +59,9 @@ describe('voice submission schema', () => {
   });
 
   it('enforces the 1,200 character limit', () => {
-    expect(voiceSubmissionSchema.safeParse({ ...validVoice, statement: 'a'.repeat(1201) }).success).toBe(
-      false,
-    );
+    expect(
+      voiceSubmissionSchema.safeParse({ ...validVoice, statement: 'a'.repeat(1201) }).success,
+    ).toBe(false);
   });
 
   it('validates approved public voice records with the same privacy rules', () => {
@@ -98,9 +94,12 @@ describe('contribution submission schema', () => {
   });
 
   it('requires a name when credit is requested', () => {
-    expect(contributionSubmissionSchema.safeParse({ ...base, credit_me: true }).success).toBe(false);
+    expect(contributionSubmissionSchema.safeParse({ ...base, credit_me: true }).success).toBe(
+      false,
+    );
     expect(
-      contributionSubmissionSchema.safeParse({ ...base, credit_me: true, name: 'Approved Name' }).success,
+      contributionSubmissionSchema.safeParse({ ...base, credit_me: true, name: 'Approved Name' })
+        .success,
     ).toBe(true);
   });
 

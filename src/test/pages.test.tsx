@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import type { ReactNode } from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import Home from '@/pages/Home';
@@ -31,9 +31,21 @@ describe('public evidence pages', () => {
 
   it('renders dashboard filters and side-by-side conflicts', () => {
     renderPage(<Dashboard />);
-    expect(screen.getByRole('heading', { name: /Evidence, with its limits shown/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Evidence, with its limits shown/i }),
+    ).toBeInTheDocument();
     expect(screen.getByLabelText(/River or area/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Figures conflict. Do not choose one silently./i)).toHaveLength(2);
+  });
+
+  it('traps focus in the methods drawer and closes on Escape', () => {
+    renderPage(<Dashboard />);
+    fireEvent.click(screen.getByRole('button', { name: /Data and methods/i }));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('renders the full source ledger', () => {
@@ -45,15 +57,21 @@ describe('public evidence pages', () => {
 
   it('labels the Explorer as illustrative and explains the stop rule', () => {
     renderPage(<Explorer />);
-    expect(screen.getByRole('heading', { name: /Test the site-selection method/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Test the site-selection method/i }),
+    ).toBeInTheDocument();
     expect(screen.getAllByText(/ILLUSTRATIVE – not real measurements/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/correct result is to stop or redirect/i)).toBeInTheDocument();
-    expect(screen.getByText(/Weights are set by an expert panel in the real project/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Weights are set by an expert panel in the real project/i),
+    ).toBeInTheDocument();
   });
 
   it('renders nine research packages and four decision gates', () => {
     renderPage(<Phase0 />);
-    expect(screen.getByRole('heading', { name: /Research first. Gates before any pilot./i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Research first. Gates before any pilot./i }),
+    ).toBeInTheDocument();
     expect(screen.getAllByText(/^Package [1-9]$/)).toHaveLength(9);
     expect(screen.getByText('After survey')).toBeInTheDocument();
     expect(screen.getByText('After pilot')).toBeInTheDocument();
@@ -61,7 +79,9 @@ describe('public evidence pages', () => {
 
   it('renders Learn explainers and glossary terms', () => {
     renderPage(<Learn />);
-    expect(screen.getByRole('heading', { name: /Understand the problem and the proposal/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Understand the problem and the proposal/i }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /DPSIR applied to galamsey/i })).toBeInTheDocument();
     expect(screen.getByText('NTU')).toBeInTheDocument();
   });

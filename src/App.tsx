@@ -15,7 +15,9 @@ const NotFound = lazy(() => import('@/pages/NotFound'));
 
 export default function App() {
   return (
-    <Suspense fallback={<div className="container-page py-16 text-sm text-muted">Loading page…</div>}>
+    <Suspense
+      fallback={<div className="container-page py-16 text-sm text-muted">Loading page…</div>}
+    >
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />

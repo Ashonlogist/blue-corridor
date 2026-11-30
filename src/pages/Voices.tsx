@@ -1,19 +1,10 @@
 import { useState } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { PageHeader } from '@/components/PageHeader';
-import { checkboxValue, noContactInfo } from '@/lib/forms';
+import { voiceSchema, type VoiceValues } from '@/lib/formSchemas';
+import { checkboxValue } from '@/lib/forms';
 import { submitNetlifyForm } from '@/lib/netlify';
-
-interface VoicesValues {
-  'bot-field': string;
-  stakeholder_type: string;
-  region: string;
-  statement: string;
-  prompt_response: string;
-  is_group: boolean;
-  group_name: string;
-  consent: boolean;
-}
 
 const stakeholderOptions = [
   ['miner', 'Miner or former miner'],
@@ -45,7 +36,8 @@ export default function Voices() {
     reset,
     watch,
     formState: { errors, isSubmitting },
-  } = useForm<VoicesValues>({
+  } = useForm<VoiceValues>({
+    resolver: zodResolver(voiceSchema),
     defaultValues: {
       'bot-field': '',
       stakeholder_type: 'other',
@@ -87,15 +79,21 @@ export default function Voices() {
         description="Share a view for the public record. Submissions are moderated before publication and individual stories appear anonymously."
       >
         <p className="mt-5 max-w-3xl rounded-lg border border-line bg-surface p-3 text-sm leading-6 text-muted">
-          Do not include emails, phone numbers, links, names or other identifying details. This form has no contact
-          fields. A bot trap rejects automated submissions.
+          Do not include emails, phone numbers, links, names or other identifying details. This form
+          has no contact fields. A bot trap rejects automated submissions.
         </p>
       </PageHeader>
 
       <form onSubmit={onSubmit} className="card max-w-3xl space-y-5" noValidate>
         <div aria-hidden="true" className="absolute left-[-9999px]">
           <label htmlFor="voices-bot-field">Bot field</label>
-          <input id="voices-bot-field" type="text" tabIndex={-1} autoComplete="off" {...register('bot-field')} />
+          <input
+            id="voices-bot-field"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            {...register('bot-field')}
+          />
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
@@ -103,7 +101,11 @@ export default function Voices() {
             <label className="field-label" htmlFor="stakeholder-type">
               Stakeholder group
             </label>
-            <select id="stakeholder-type" className="field-control" {...register('stakeholder_type')}>
+            <select
+              id="stakeholder-type"
+              className="field-control"
+              {...register('stakeholder_type')}
+            >
               {stakeholderOptions.map(([value, label]) => (
                 <option key={value} value={value}>
                   {label}
@@ -134,11 +136,7 @@ export default function Voices() {
             className="field-control"
             rows={5}
             aria-describedby={errors.statement ? 'statement-error' : 'statement-help'}
-            {...register('statement', {
-              required: 'Write a statement before submitting.',
-              minLength: { value: 20, message: 'Please write at least 20 characters.' },
-              validate: noContactInfo(),
-            })}
+            {...register('statement')}
           />
           <p id="statement-help" className="mt-1 text-xs text-muted">
             Keep it specific and free of identifying details.
@@ -159,10 +157,7 @@ export default function Voices() {
             className="field-control"
             rows={4}
             aria-describedby={errors.prompt_response ? 'prompt-error' : undefined}
-            {...register('prompt_response', {
-              required: 'Respond to the prompt before submitting.',
-              validate: noContactInfo(),
-            })}
+            {...register('prompt_response')}
           />
           {errors.prompt_response ? (
             <p id="prompt-error" role="alert" className="mt-1 text-xs font-medium text-accent">
@@ -185,10 +180,7 @@ export default function Voices() {
                 id="group-name"
                 className="field-control"
                 placeholder="For example: fishing cooperative"
-                {...register('group_name', {
-                  validate: (value) =>
-                    !isGroup || value.trim().length > 0 || 'Add a group label or uncheck group submission.',
-                })}
+                {...register('group_name')}
               />
               {errors.group_name ? (
                 <p role="alert" className="mt-1 text-xs font-medium text-accent">
@@ -200,13 +192,9 @@ export default function Voices() {
         </div>
 
         <label className="flex items-start gap-3 text-sm text-ink">
-          <input
-            className="field-checkbox mt-1"
-            type="checkbox"
-            {...register('consent', { validate: (value) => value || 'Consent is required.' })}
-          />
-          I understand this is for research, that nothing is published automatically, and that I should not include
-          identifying details.
+          <input className="field-checkbox mt-1" type="checkbox" {...register('consent')} />I
+          understand this is for research, that nothing is published automatically, and that I
+          should not include identifying details.
         </label>
         {errors.consent ? (
           <p role="alert" className="text-xs font-medium text-accent">

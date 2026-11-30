@@ -35,14 +35,22 @@ function parseOrThrow<T>(schema: ZodType<T>, value: unknown, label: string): T {
 }
 
 export const sources: Source[] = parseOrThrow(sourcesSchema, sourcesJson, 'sources.json');
-export const indicators: Indicator[] = parseOrThrow(indicatorsSchema, indicatorsJson, 'indicators.json');
+export const indicators: Indicator[] = parseOrThrow(
+  indicatorsSchema,
+  indicatorsJson,
+  'indicators.json',
+);
 export const phase0Packages: Phase0Package[] = parseOrThrow(
   phase0PackagesSchema,
   phase0Json,
   'phase0.json',
 );
 export const segments: Segment[] = parseOrThrow(segmentsSchema, segmentsJson, 'segments.json');
-export const learnSections: LearnSection[] = parseOrThrow(learnSectionsSchema, learnJson, 'learn.json');
+export const learnSections: LearnSection[] = parseOrThrow(
+  learnSectionsSchema,
+  learnJson,
+  'learn.json',
+);
 export const voices: Voice[] = parseOrThrow(voicesSchema, voicesJson, 'voices.json');
 export const contributions: Contribution[] = parseOrThrow(
   contributionsSchema,
@@ -54,7 +62,9 @@ const sourceIds = new Set(sources.map((source) => source.id));
 
 for (const indicator of indicators) {
   if (!sourceIds.has(indicator.source_id)) {
-    throw new Error(`Invalid indicators.json: unknown source_id "${indicator.source_id}" on ${indicator.id}.`);
+    throw new Error(
+      `Invalid indicators.json: unknown source_id "${indicator.source_id}" on ${indicator.id}.`,
+    );
   }
 }
 

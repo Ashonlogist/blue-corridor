@@ -14,8 +14,21 @@ const navItems = [
 function RiverBoatLogo() {
   return (
     <svg aria-hidden="true" viewBox="0 0 56 40" className="h-9 w-12 shrink-0">
-      <path d="M2 28c8-5 15 5 23 0s15 5 29-2" fill="none" stroke="rgb(var(--river))" strokeWidth="3" strokeLinecap="round" />
-      <path d="M2 35c8-5 15 5 23 0s15 5 29-2" fill="none" stroke="rgb(var(--teal))" strokeWidth="2" strokeLinecap="round" opacity="0.65" />
+      <path
+        d="M2 28c8-5 15 5 23 0s15 5 29-2"
+        fill="none"
+        stroke="rgb(var(--river))"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M2 35c8-5 15 5 23 0s15 5 29-2"
+        fill="none"
+        stroke="rgb(var(--teal))"
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity="0.65"
+      />
       <path d="M17 22h23l-4 6H21Z" fill="rgb(var(--river))" />
       <path d="M28 21V7l12 14Z" fill="rgb(var(--teal))" />
       <path d="M26 7v14H16Z" fill="rgb(var(--accent))" opacity="0.9" />
@@ -30,8 +43,12 @@ export function Header() {
         <Link to="/" className="flex items-center gap-3 rounded-md" aria-label="Blue Corridor home">
           <RiverBoatLogo />
           <span>
-            <span className="block text-base font-bold leading-none tracking-tight text-river">Blue Corridor</span>
-            <span className="mt-1 block text-[11px] uppercase tracking-[0.16em] text-muted">Ankobra research</span>
+            <span className="block text-base font-bold leading-none tracking-tight text-river">
+              Blue Corridor
+            </span>
+            <span className="mt-1 block text-[11px] uppercase tracking-[0.16em] text-muted">
+              Ankobra research
+            </span>
           </span>
         </Link>
         <ThemeToggle />

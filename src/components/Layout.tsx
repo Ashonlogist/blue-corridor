@@ -13,7 +13,10 @@ export function Layout() {
 
   return (
     <div className="min-h-screen">
-      <a href="#main-content" className="sr-only-focusable fixed left-4 top-4 z-50 rounded-md bg-river px-3 py-2 text-white">
+      <a
+        href="#main-content"
+        className="sr-only-focusable fixed left-4 top-4 z-50 rounded-md bg-river px-3 py-2 text-white"
+      >
         Skip to main content
       </a>
       <StudentBanner />

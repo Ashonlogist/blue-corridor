@@ -204,7 +204,10 @@ const contributionFields = z.object({
   name: z.string().trim().max(80).nullable().optional(),
 });
 
-function validateCredit(value: { credit_me: boolean; name?: string | null }, ctx: z.RefinementCtx): void {
+function validateCredit(
+  value: { credit_me: boolean; name?: string | null },
+  ctx: z.RefinementCtx,
+): void {
   const name = value.name?.trim();
   if (value.credit_me && !name) {
     ctx.addIssue({

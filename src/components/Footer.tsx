@@ -33,18 +33,20 @@ export function Footer() {
         <div>
           <h2 className="text-sm font-bold text-river">Contact</h2>
           <p className="mt-2 text-sm leading-6 text-muted">
-            Contact placeholder — maintainer details will be added after institutional review. Use the forms on this
-            site for private submissions.
+            Contact placeholder — maintainer details will be added after institutional review. Use
+            the forms on this site for private submissions.
           </p>
         </div>
       </div>
       <div className="border-t border-line">
         <div className="container-page py-5 text-xs leading-5 text-muted">
           <p>
-            <strong>Disclaimer:</strong> Student research project. This is a proposed strategy, not an implemented
-            programme. Illustrative model outputs are not real measurements.
+            <strong>Disclaimer:</strong> Student research project. This is a proposed strategy, not
+            an implemented programme. Illustrative model outputs are not real measurements.
           </p>
-          <p className="mt-2">© {new Date().getFullYear()} Blue Corridor student research project.</p>
+          <p className="mt-2">
+            © {new Date().getFullYear()} Blue Corridor student research project.
+          </p>
         </div>
       </div>
     </footer>

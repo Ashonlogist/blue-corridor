@@ -7,6 +7,17 @@ Object.defineProperty(window, 'scrollTo', {
   value: () => undefined,
 });
 
+class ResizeObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+Object.defineProperty(window, 'ResizeObserver', {
+  writable: true,
+  value: ResizeObserverStub,
+});
+
 afterEach(() => {
   cleanup();
 });

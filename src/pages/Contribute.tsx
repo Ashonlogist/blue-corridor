@@ -1,17 +1,10 @@
 import { useState } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { PageHeader } from '@/components/PageHeader';
-import { checkboxValue, noContactDetails } from '@/lib/forms';
+import { contributionSchema, type ContributionValues } from '@/lib/formSchemas';
+import { checkboxValue } from '@/lib/forms';
 import { submitNetlifyForm } from '@/lib/netlify';
-
-interface ContributionValues {
-  'bot-field': string;
-  role: string;
-  organisation: string;
-  message: string;
-  credit_me: boolean;
-  name: string;
-}
 
 const roleOptions = [
   ['researcher', 'Researcher'],
@@ -29,6 +22,7 @@ export default function Contribute() {
     watch,
     formState: { errors, isSubmitting },
   } = useForm<ContributionValues>({
+    resolver: zodResolver(contributionSchema),
     defaultValues: {
       'bot-field': '',
       role: 'researcher',
@@ -66,15 +60,21 @@ export default function Contribute() {
         description="Offer a verified source, a method note, or a correction. Submissions are reviewed before anything appears on the site."
       >
         <p className="mt-5 max-w-3xl rounded-lg border border-line bg-surface p-3 text-sm leading-6 text-muted">
-          There is no email or phone field. If you ask for credit, provide only the public name you want shown; it will
-          still be reviewed before publication.
+          There is no email or phone field. If you ask for credit, provide only the public name you
+          want shown; it will still be reviewed before publication.
         </p>
       </PageHeader>
 
       <form onSubmit={onSubmit} className="card max-w-3xl space-y-5" noValidate>
         <div aria-hidden="true" className="absolute left-[-9999px]">
           <label htmlFor="contribution-bot-field">Bot field</label>
-          <input id="contribution-bot-field" type="text" tabIndex={-1} autoComplete="off" {...register('bot-field')} />
+          <input
+            id="contribution-bot-field"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            {...register('bot-field')}
+          />
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
@@ -107,17 +107,18 @@ export default function Contribute() {
             className="field-control"
             rows={6}
             aria-describedby={errors.message ? 'contribution-error' : 'contribution-help'}
-            {...register('message', {
-              required: 'Write a short note before submitting.',
-              minLength: { value: 20, message: 'Please write at least 20 characters.' },
-              validate: noContactDetails(),
-            })}
+            {...register('message')}
           />
           <p id="contribution-help" className="mt-1 text-xs text-muted">
-            You can include a public source link in the note. Do not include emails or phone numbers.
+            You can include a public source link in the note. Do not include emails or phone
+            numbers.
           </p>
           {errors.message ? (
-            <p id="contribution-error" role="alert" className="mt-1 text-xs font-medium text-accent">
+            <p
+              id="contribution-error"
+              role="alert"
+              className="mt-1 text-xs font-medium text-accent"
+            >
               {errors.message.message}
             </p>
           ) : null}
@@ -132,13 +133,7 @@ export default function Contribute() {
             <label className="field-label" htmlFor="credit-name">
               Public name
             </label>
-            <input
-              id="credit-name"
-              className="field-control"
-              {...register('name', {
-                validate: (value) => !creditMe || value.trim().length > 0 || 'Add the public name you want used.',
-              })}
-            />
+            <input id="credit-name" className="field-control" {...register('name')} />
             {errors.name ? (
               <p role="alert" className="mt-1 text-xs font-medium text-accent">
                 {errors.name.message}
