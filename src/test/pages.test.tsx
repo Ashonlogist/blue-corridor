@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import Home from '@/pages/Home';
 import Dashboard from '@/pages/Dashboard';
 import Sources from '@/pages/Sources';
+import Explorer from '@/pages/Explorer';
 
 function renderPage(page: ReactNode) {
   return render(
@@ -38,5 +39,13 @@ describe('public evidence pages', () => {
     expect(screen.getByRole('heading', { name: /Every figure, traceable/i })).toBeInTheDocument();
     expect(screen.getByText(/Ghana denies illegal mining fight has failed/i)).toBeInTheDocument();
     expect(screen.getAllByText('Needs verification').length).toBeGreaterThan(0);
+  });
+
+  it('labels the Explorer as illustrative and explains the stop rule', () => {
+    renderPage(<Explorer />);
+    expect(screen.getByRole('heading', { name: /Test the site-selection method/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/ILLUSTRATIVE – not real measurements/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/correct result is to stop or redirect/i)).toBeInTheDocument();
+    expect(screen.getByText(/Weights are set by an expert panel in the real project/i)).toBeInTheDocument();
   });
 });
