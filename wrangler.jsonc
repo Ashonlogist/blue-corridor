@@ -2,6 +2,9 @@
   // Cloudflare Pages + OpenNext configuration for the Blue Corridor project
   "name": "blue-corridor",
   "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": ".open-next"
+  },
   "observability": {
     "enabled": true
   }
