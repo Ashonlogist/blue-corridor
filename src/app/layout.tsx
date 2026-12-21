@@ -21,6 +21,13 @@ const dmSerif = localFont({
 });
 
 export const metadata: Metadata = {
+  icons: {
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+  },
   title: {
     default: "Ankobra Blue Corridor — Research before promises",
     template: "%s — Ankobra Blue Corridor",

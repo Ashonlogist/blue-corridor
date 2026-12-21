@@ -33,7 +33,7 @@ npm run deploy -- --dry-run   # validate the Worker bundle without publishing
 npm run preview               # serve the built app locally in workerd
 ```
 
-In another terminal, run `npm run check:deploy` against the local preview (default port `8787`), or `npm run check:deploy -- https://YOUR-WORKER-URL` after deployment. It checks the homepage, a linked stylesheet, the illustrations on `/`, `/model` and `/research` (both the public files and the rendered image URLs), and the server-side redirect from `/admin` to `/admin/login` without writing any data.
+In another terminal, run `npm run check:deploy` against the local preview (default port `8787`), or `npm run check:deploy -- https://YOUR-WORKER-URL` after deployment. It checks the homepage, a linked stylesheet, browser and Apple touch icons, the illustrations on `/`, `/model` and `/research` (both the public files and the rendered image URLs), and the server-side redirect from `/admin` to `/admin/login` without writing any data.
 
 `GET /api/health` is a **database** check: `200 {"ok":true}` means the Worker can query PostgreSQL; `500 {"ok":false}` means to check `DATABASE_URL` and connectivity, not the static routing. For local Worker testing put test secrets in an untracked `.dev.vars`. Don't put production credentials in build-time `.env*` files or commit them. To deploy from your own authenticated CLI instead of Git integration, run `npm run deploy` after `npm run build:worker`.
 

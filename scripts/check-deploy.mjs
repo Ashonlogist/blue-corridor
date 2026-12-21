@@ -32,6 +32,20 @@ for (const page of ["/", "/model", "/research"]) {
     if (original?.startsWith("/images/")) imagePaths.add(original);
   }
 }
+const links = html.match(/<link\b[^>]*>/g) ?? [];
+const icons = [
+  ["icon", "/favicon.ico"],
+  ["icon", "/favicon.svg"],
+  ["apple-touch-icon", "/apple-touch-icon.png"],
+];
+for (const [rel, path] of icons) {
+  assert.ok(
+    links.some((link) => link.includes(`rel="${rel}"`) && link.includes(`href="${path}"`)),
+    `Missing ${rel} link to ${path}`,
+  );
+  imagePaths.add(path);
+}
+
 for (const path of imagePaths) {
   const response = await get(path);
   assert.equal(response.status, 200, `GET ${path} returned ${response.status}`);
