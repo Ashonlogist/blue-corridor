@@ -51,7 +51,10 @@ async function fetchWithTimeout(url: string, init: RequestInit, ms = 30_000): Pr
 
 async function callOpenAI(messages: Array<{ role: string; content: string }>): Promise<string> {
   const key = process.env.OPENAI_API_KEY as string;
-  const response = await fetchWithTimeout("https://api.openai.com/v1/chat/completions", {
+  // Arena.ai is OpenAI-compatible: set OPENAI_BASE_URL to its endpoint (e.g. https://api.arena.ai/v1)
+  // to route Kinuka through Arena instead of OpenAI.
+  const baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
+  const response = await fetchWithTimeout(`${baseUrl}/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
