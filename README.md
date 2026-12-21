@@ -33,8 +33,8 @@ npm run deploy -- --dry-run   # validate the Worker bundle without publishing
 npm run preview               # serve the built app locally in workerd
 ```
 
-In another terminal, run `npm run check:deploy` against the local preview (default port `8787`), or `npm run check:deploy -- https://YOUR-WORKER-URL` after deployment. It checks the actual homepage, a linked stylesheet and the server-side redirect from `/admin` to `/admin/login` without writing any data.
+In another terminal, run `npm run check:deploy` against the local preview (default port `8787`), or `npm run check:deploy -- https://YOUR-WORKER-URL` after deployment. It checks the homepage, a linked stylesheet, browser and Apple touch icons, the illustrations on `/`, `/model` and `/research` (both the public files and the rendered image URLs), and the server-side redirect from `/admin` to `/admin/login` without writing any data.
 
 `GET /api/health` is a **database** check: `200 {"ok":true}` means the Worker can query PostgreSQL; `500 {"ok":false}` means to check `DATABASE_URL` and connectivity, not the static routing. For local Worker testing put test secrets in an untracked `.dev.vars`. Don't put production credentials in build-time `.env*` files or commit them. To deploy from your own authenticated CLI instead of Git integration, run `npm run deploy` after `npm run build:worker`.
 
-**Image-only 404s:** The pages reference JPEGs at `/images/*.jpg` that aren't in this checkout. Restore the original files under `public/images/` and rebuild to serve them. These missing assets are separate from a 404 at `/`.
+**Site images:** The five JPEGs in `public/images/` are AI-generated concept illustrations, not photographs documenting an operating project. OpenNext copies them to `.open-next/assets/images/` for the Worker's `ASSETS` binding; no image-host credentials are needed. To replace an illustration, keep its exact filename, rebuild and deploy. For an image-only 404, first check the public file (for example, `/images/ankobra-cargo-concept.jpg`) on the same Worker URL.
