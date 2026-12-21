@@ -1,5 +1,5 @@
 import { and, count, desc, eq } from "drizzle-orm";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { events, petitionSignatures, petitions, type EventRow } from "@/db/schema";
 import { DEMO_PETITION } from "@/lib/events-petitions-data";
 
@@ -33,7 +33,7 @@ export function toPublicEvent(row: EventRow): PublicEvent {
 
 export async function getApprovedEvents() {
   try {
-    const rows = await db.select().from(events).where(eq(events.status, "approved")).orderBy(desc(events.eventDate), desc(events.createdAt)).limit(100);
+    const rows = await getDb().select().from(events).where(eq(events.status, "approved")).orderBy(desc(events.eventDate), desc(events.createdAt)).limit(100);
     return rows.map(toPublicEvent);
   } catch (error) {
     console.error("Unable to load approved events", error);
@@ -43,7 +43,7 @@ export async function getApprovedEvents() {
 
 export async function ensureDemoPetition() {
   try {
-    await db.insert(petitions).values({
+    await getDb().insert(petitions).values({
       slug: DEMO_PETITION.slug,
       title: DEMO_PETITION.title,
       recipient: DEMO_PETITION.recipient,
@@ -59,7 +59,7 @@ export async function ensureDemoPetition() {
 
 export async function getPetitionBySlug(slug: string) {
   try {
-    const [petition] = await db.select().from(petitions).where(eq(petitions.slug, slug)).limit(1);
+    const [petition] = await getDb().select().from(petitions).where(eq(petitions.slug, slug)).limit(1);
     return petition ?? null;
   } catch (error) {
     console.error("Unable to load petition", error);
@@ -69,7 +69,7 @@ export async function getPetitionBySlug(slug: string) {
 
 export async function getPetitionStats(petitionId: number) {
   try {
-    const [result] = await db.select({ count: count() }).from(petitionSignatures).where(eq(petitionSignatures.petitionId, petitionId));
+    const [result] = await getDb().select({ count: count() }).from(petitionSignatures).where(eq(petitionSignatures.petitionId, petitionId));
     return { signatureCount: result?.count ?? 0 };
   } catch (error) {
     console.error("Unable to count petition signatures", error);
@@ -79,7 +79,7 @@ export async function getPetitionStats(petitionId: number) {
 
 export async function getPublicSignatures(petitionId: number) {
   try {
-    return await db
+    return await getDb()
       .select({
         id: petitionSignatures.id,
         displayName: petitionSignatures.displayName,

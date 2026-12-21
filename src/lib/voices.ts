@@ -1,5 +1,5 @@
 import { and, desc, eq } from "drizzle-orm";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { voices, type VoiceRow } from "@/db/schema";
 import type { StakeholderGroup, Region, VoiceTopic } from "@/lib/project-data";
 
@@ -27,7 +27,7 @@ export function toPublicVoice(row: VoiceRow): PublicVoice {
 
 export async function getApprovedVoices() {
   try {
-    const rows = await db
+    const rows = await getDb()
       .select()
       .from(voices)
       .where(and(eq(voices.status, "approved")))

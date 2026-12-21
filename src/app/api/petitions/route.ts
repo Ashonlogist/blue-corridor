@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { petitionSignatures } from "@/db/schema";
 import { PETITION_REGIONS } from "@/lib/events-petitions-data";
 import { ensureDemoPetition, getPetitionBySlug, getPetitionStats, getPublicSignatures } from "@/lib/events-petitions";
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
   if (!petition) return Response.json({ error: "Petition not found." }, { status: 404 });
 
   try {
-    const [signature] = await db.insert(petitionSignatures).values({
+    const [signature] = await getDb().insert(petitionSignatures).values({
       petitionId: petition.id,
       signerName: input.signerName,
       displayName: publicDisplayName(input.signerName),

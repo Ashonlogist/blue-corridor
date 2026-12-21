@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { voices } from "@/db/schema";
 import { getApprovedVoices, toPublicVoice } from "@/lib/voices";
 import { REGIONS, STAKEHOLDER_GROUPS, VOICE_TOPICS } from "@/lib/project-data";
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   const referenceCode = `BC-${randomBytes(4).toString("hex").toUpperCase()}`;
 
   try {
-    const [row] = await db.insert(voices).values({
+    const [row] = await getDb().insert(voices).values({
       referenceCode,
       stakeholderGroup: input.stakeholderGroup,
       region: input.region,

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { AdminReviewPanel } from "@/components/admin-review-panel";
 import { AdminSignOut } from "@/components/admin-sign-out";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { adminAudit, events, voices } from "@/db/schema";
 import { isAdminAuthenticated } from "@/lib/admin-session";
 import { DEMO_PETITION } from "@/lib/events-petitions-data";
@@ -33,6 +33,7 @@ const STATUSES = ["pending", "approved", "rejected"] as const;
 export default async function AdminPage() {
   if (!(await isAdminAuthenticated())) redirect("/admin/login");
   await ensureDemoPetition();
+  const db = getDb();
 
   const [
     voiceCounts,
