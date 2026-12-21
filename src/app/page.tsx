@@ -48,16 +48,17 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-cream">
         <div className="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full border border-forest/10" />
         <div className="pointer-events-none absolute -right-20 -top-20 size-[340px] rounded-full border border-forest/10" />
-        <div className="container-shell grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.03fr_.97fr] lg:gap-16 lg:py-24">
+        <div className="container-shell grid grid-cols-1 items-center gap-8 py-9 sm:gap-12 sm:py-14 md:py-20 lg:grid-cols-[1.03fr_.97fr] lg:gap-16 lg:py-24">
           <div className="relative z-10">
-            <p className="eyebrow m-0 text-forest"><span className="size-2 rounded-full bg-clay" /> A research-stage proposal for the Ankobra basin</p>
-            <h1 className="display-title mb-0 mt-7 max-w-[700px] text-[clamp(3.5rem,6.4vw,6.1rem)] leading-[0.94] text-ink">
+            <p className="eyebrow m-0 text-forest"><span className="size-2 shrink-0 rounded-full bg-clay" /> <span className="sm:hidden">Ankobra basin · Research proposal</span><span className="hidden sm:inline">A research-stage proposal for the Ankobra basin</span></p>
+            <h1 className="display-title mb-0 mt-5 max-w-[700px] sm:mt-7 text-[clamp(2.75rem,11vw,3.5rem)] leading-[0.98] text-ink sm:text-[clamp(3.5rem,6.4vw,6.1rem)] sm:leading-[0.94]">
               Keep the river alive. <span className="text-forest">Make the corridor work.</span>
             </h1>
-            <p className="mb-0 mt-7 max-w-[610px] text-[16px] leading-8 text-ink/60">
-              The Ankobra Blue Corridor is a proposal to test a licensed, GPS-tracked cargo route for cocoa and food, regulated by the corridor but operated and staffed by private businesses. Year 1 starts with research and worker transition; a conditional pilot follows in Year 2.
+            <p className="mb-0 mt-5 max-w-[610px] text-base leading-7 text-ink/70 sm:mt-7 sm:leading-8">
+              <span className="sm:hidden">Could carrying cocoa and food on the Ankobra help pay for river restoration and decent work? Year 1 tests the idea. A pilot only follows if the evidence supports it.</span>
+              <span className="hidden sm:inline">The Ankobra Blue Corridor is a proposal to test a licensed, GPS-tracked cargo route for cocoa and food, regulated by the corridor but operated and staffed by private businesses. Year 1 starts with research and worker transition; a conditional pilot follows in Year 2.</span>
             </p>
-            <div className="mt-5 flex items-center gap-3 text-[11px] font-bold text-forest">
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-[11px] font-bold text-forest">
               <span className="rounded-full border border-forest/20 px-3 py-1.5">Modern vessel concepts</span>
               <span className="rounded-full border border-forest/20 px-3 py-1.5">Climate-responsive docks</span>
             </div>
@@ -74,7 +75,7 @@ export default function HomePage() {
 
           <div className="relative mx-auto w-full max-w-[560px] lg:mx-0">
             <div className="absolute -right-5 -top-5 size-28 rounded-full bg-leaf sm:size-36" />
-            <div className="relative h-[450px] overflow-hidden rounded-[20px_100px_20px_20px] bg-forest sm:h-[550px]">
+            <div className="relative h-[clamp(20rem,100vw,28rem)] overflow-hidden rounded-[20px_60px_20px_20px] bg-forest sm:h-[550px] sm:rounded-[20px_100px_20px_20px]">
               <Image
                 src="/images/ankobra-cargo-concept.jpg"
                 alt="Concept visualisation of a modern aluminium-hybrid cargo vessel on a tropical river"
@@ -87,12 +88,12 @@ export default function HomePage() {
               <div className="absolute left-6 top-6 rounded-full border border-white/25 bg-black/20 px-4 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
                 Illustrative concept · Not an operating service
               </div>
-              <div className="absolute inset-x-6 bottom-6 text-white sm:inset-x-8 sm:bottom-8">
+              <div className="absolute inset-x-6 bottom-6 text-white sm:inset-x-8 sm:bottom-8 lg:bottom-32">
                 <p className="display-title m-0 max-w-md text-3xl leading-tight sm:text-4xl">A modern working river should not have to be a sacrificed river.</p>
                 <p className="mb-0 mt-3 max-w-sm text-xs leading-6 text-white/60">Cargo, conservation and community value must be tested together—not traded off in silence.</p>
               </div>
             </div>
-            <div className="absolute -bottom-8 -left-3 w-[250px] rounded-xl bg-white p-5 text-forest card-shadow sm:-left-8">
+            <div className="relative mt-3 rounded-xl bg-white p-5 text-forest card-shadow lg:absolute lg:-bottom-8 lg:-left-8 lg:mt-0 lg:w-[250px]">
               <p className="eyebrow m-0 text-clay">Current phase</p>
               <p className="mb-0 mt-3 text-base font-extrabold">Research before pilot</p>
               <p className="mb-0 mt-2 text-[11px] leading-5 text-ink/50">No route approval, funding or environmental benefit is being claimed.</p>

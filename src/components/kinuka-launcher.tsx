@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MessageCircle, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 /**
- * Persistent launcher so the assistant is reachable from every public page.
+ * On phones the chat link lives in the header, clear of fields and submit buttons.
  * Hidden on the assistant page itself and on the admin console.
  */
 export function KinukaLauncher() {
@@ -14,15 +14,14 @@ export function KinukaLauncher() {
 
   return (
     <Link
-      href="/kinuka"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-forest px-4 py-3 text-xs font-extrabold text-white shadow-[0_12px_30px_rgba(11,45,50,0.35)] transition-transform hover:-translate-y-0.5"
+      href="/kinuka#chat"
+      className="fixed bottom-5 right-5 z-40 hidden items-center sm:inline-flex gap-2 rounded-full bg-forest px-4 py-3 text-xs font-extrabold text-white shadow-[0_12px_30px_rgba(11,45,50,0.35)] transition-transform hover:-translate-y-0.5"
       aria-label="Ask Kinuka, the project AI assistant"
     >
       <span className="grid size-6 place-items-center rounded-full bg-leaf text-forest">
         <Sparkles size={13} />
       </span>
-      <span className="hidden sm:inline">Ask Kinuka</span>
-      <MessageCircle size={15} className="text-white/60 sm:hidden" />
+      <span>Ask Kinuka</span>
     </Link>
   );
 }

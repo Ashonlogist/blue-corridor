@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getDb } from "@/db";
+import { logDatabaseError } from "@/db/diagnostics";
 import { researchInterests } from "@/db/schema";
 import { REGIONS, RESEARCH_INTERESTS } from "@/lib/project-data";
 
@@ -49,7 +50,7 @@ export async function POST(request: Request) {
 
     return Response.json({ interest: { id: row.id, interest: row.interest } }, { status: 201 });
   } catch (error) {
-    console.error("Unable to save research interest", error);
+    logDatabaseError("save research interest", error);
     return Response.json(
       { error: "Your interest could not be saved right now. Please try again in a moment." },
       { status: 500 },

@@ -80,12 +80,12 @@ export function ResearchInterestForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-black/10 bg-white p-6 card-shadow sm:p-8">
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-black/10 bg-white p-4 card-shadow sm:p-8">
       <p className="eyebrow m-0 text-clay">Research collaboration</p>
       <h3 className="mb-0 mt-3 text-2xl font-extrabold tracking-[-0.03em]">Bring your knowledge—or your challenge.</h3>
       <p className="mb-0 mt-3 text-xs leading-6 text-ink/50">Local knowledge is as important as technical expertise. Required fields are marked with an asterisk.</p>
 
-      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+      <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="interest-name" className="field-label">Your name <span className="text-clay">*</span></label>
           <input id="interest-name" value={form.name} onChange={(event) => update("name", event.target.value)} className="field" minLength={2} maxLength={140} autoComplete="name" required />
@@ -127,7 +127,7 @@ export function ResearchInterestForm() {
       </div>
 
       <label className="mt-5 flex cursor-pointer items-start gap-3">
-        <input type="checkbox" checked={form.consent} onChange={(event) => update("consent", event.target.checked)} required className="mt-1 size-4 accent-[#103d43]" />
+        <input type="checkbox" checked={form.consent} onChange={(event) => update("consent", event.target.checked)} required className="mt-1 size-4 shrink-0 accent-[#103d43]" />
         <span className="text-[11px] leading-5 text-ink/60">I agree that the project may store these details to respond to my research interest. I understand this is a student-led concept, not a funding or employment application. <span className="text-clay">*</span></span>
       </label>
 

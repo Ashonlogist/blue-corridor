@@ -1,5 +1,6 @@
 import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
+import { logDatabaseError } from "@/db/diagnostics";
 import { voices, type VoiceRow } from "@/db/schema";
 import type { StakeholderGroup, Region, VoiceTopic } from "@/lib/project-data";
 
@@ -35,7 +36,7 @@ export async function getApprovedVoices() {
       .limit(100);
     return rows.map(toPublicVoice);
   } catch (error) {
-    console.error("Unable to load approved voices", error);
+    logDatabaseError("load approved voices", error);
     return [];
   }
 }

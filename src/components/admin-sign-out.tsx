@@ -23,7 +23,7 @@ export function AdminSignOut() {
       type="button"
       onClick={signOut}
       disabled={busy}
-      className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/25 px-4 text-xs font-bold text-white no-underline transition-colors hover:bg-white/10 disabled:opacity-60"
+      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 px-4 text-xs font-bold text-white no-underline transition-colors hover:bg-white/10 disabled:opacity-60"
     >
       <LogOut size={14} /> {busy ? "Signing out…" : "Sign out"}
     </button>

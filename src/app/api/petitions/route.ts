@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "@/db";
+import { logDatabaseError } from "@/db/diagnostics";
 import { petitionSignatures } from "@/db/schema";
 import { PETITION_REGIONS } from "@/lib/events-petitions-data";
 import { ensureDemoPetition, getPetitionBySlug, getPetitionStats, getPublicSignatures } from "@/lib/events-petitions";
@@ -101,7 +102,7 @@ export async function POST(request: Request) {
     if (isUniqueViolation(error)) {
       return Response.json({ error: "This email has already signed this petition. Thank you for your support." }, { status: 409 });
     }
-    console.error("Unable to save petition signature", error);
+    logDatabaseError("save petition signature", error);
     return Response.json({ error: "Your signature could not be saved right now. Please try again." }, { status: 500 });
   }
 }

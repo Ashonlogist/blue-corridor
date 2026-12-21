@@ -83,7 +83,7 @@ export function VoiceForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-black/10 bg-white p-6 card-shadow sm:p-8">
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-black/10 bg-white p-4 card-shadow sm:p-8">
       <div className="flex items-start gap-3 rounded-xl bg-cream p-4">
         <LockKeyhole size={18} className="mt-0.5 shrink-0 text-forest" />
         <div>
@@ -92,7 +92,7 @@ export function VoiceForm() {
         </div>
       </div>
 
-      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+      <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="voice-group" className="field-label">Which perspective are you sharing? <span className="text-clay">*</span></label>
           <select id="voice-group" value={form.stakeholderGroup} onChange={(event) => update("stakeholderGroup", event.target.value as StakeholderGroup)} className="field" required>
@@ -126,7 +126,7 @@ export function VoiceForm() {
       </div>
 
       <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-black/10 p-4">
-        <input type="checkbox" checked={form.noIdentifiers} onChange={(event) => update("noIdentifiers", event.target.checked)} required className="mt-1 size-4 accent-[#103d43]" />
+        <input type="checkbox" checked={form.noIdentifiers} onChange={(event) => update("noIdentifiers", event.target.checked)} required className="mt-1 size-4 shrink-0 accent-[#103d43]" />
         <span className="text-[11px] leading-5 text-ink/60">I confirm that this contribution contains no names, contact details, private addresses or accusations against identifiable people or organisations. <span className="text-clay">*</span></span>
       </label>
 

@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/db";
+import { logDatabaseError } from "@/db/diagnostics";
 import { voices } from "@/db/schema";
 import { getApprovedVoices, toPublicVoice } from "@/lib/voices";
 import { REGIONS, STAKEHOLDER_GROUPS, VOICE_TOPICS } from "@/lib/project-data";
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
 
     return Response.json({ voice: toPublicVoice(row), status: "pending" }, { status: 201 });
   } catch (error) {
-    console.error("Unable to save voice", error);
+    logDatabaseError("save voice", error);
     return Response.json(
       { error: "Your contribution could not be saved right now. Please try again in a moment." },
       { status: 500 },

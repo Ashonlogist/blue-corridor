@@ -34,7 +34,7 @@ function isThrottled(key: string): boolean {
 export async function POST(request: NextRequest) {
   if (!isPasswordConfigured()) {
     return NextResponse.json(
-      { error: "Admin access is not configured. Set ADMIN_PASSWORD in the environment, then restart." },
+      { error: "Admin sign-in is unavailable. Contact the site administrator." },
       { status: 503 },
     );
   }
@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
   const token = createSessionToken();
   if (!token) {
     return NextResponse.json(
-      { error: "No session secret available. Set SESSION_SECRET or ADMIN_PASSWORD." },
+      { error: "Admin sign-in is unavailable. Contact the site administrator." },
       { status: 503 },
     );
   }

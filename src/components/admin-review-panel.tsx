@@ -63,7 +63,7 @@ export function AdminReviewPanel({
   const pendingCount = items.filter((item) => item.status === "pending").length;
 
   return (
-    <section className="rounded-2xl border border-black/10 bg-white">
+    <section className="min-w-0 rounded-2xl border border-black/10 bg-white">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 bg-cream px-6 py-5">
         <div className="flex items-center gap-3">
           {kind === "voice" ? <Users size={18} className="text-forest" /> : <CalendarDays size={18} className="text-forest" />}
@@ -87,7 +87,7 @@ export function AdminReviewPanel({
             const voice = isVoice ? (item as VoiceRow) : null;
             const event = !isVoice ? (item as EventRow) : null;
             return (
-              <article key={item.id} className="p-6">
+              <article key={item.id} className="p-4 [overflow-wrap:anywhere] sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -101,18 +101,18 @@ export function AdminReviewPanel({
                     </h3>
                     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-ink/40">
                       <span>{formatDate(item.createdAt.toISOString())}</span>
-                      {event && <span className="inline-flex items-center gap-1"><MapPin size={10} /> {event.location}</span>}
+                      {event && <span className="inline-flex min-w-0 items-center gap-1"><MapPin size={10} /> {event.location}</span>}
                       {voice && <span className="uppercase tracking-wider">{voice.topic}</span>}
                       {event && <span>{event.eventType}</span>}
                     </div>
                   </div>
-                  <div className="flex shrink-0 flex-wrap gap-2">
+                  <div className="flex max-w-full flex-wrap gap-2">
                     {item.status !== "approved" && (
                       <button
                         type="button"
                         onClick={() => apply(item.id, "approve")}
                         disabled={busyId === item.id}
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-md bg-forest px-3 py-2 text-[11px] font-bold text-white disabled:opacity-60"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-forest px-3 py-2 text-[11px] font-bold text-white disabled:opacity-60"
                       >
                         <Check size={13} /> {actionLabel("approve", item.status)}
                       </button>
@@ -122,7 +122,7 @@ export function AdminReviewPanel({
                         type="button"
                         onClick={() => apply(item.id, "reject")}
                         disabled={busyId === item.id}
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-clay/40 px-3 py-2 text-[11px] font-bold text-clay disabled:opacity-60"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-clay/40 px-3 py-2 text-[11px] font-bold text-clay disabled:opacity-60"
                       >
                         <X size={13} /> {actionLabel("reject", item.status)}
                       </button>
@@ -132,7 +132,7 @@ export function AdminReviewPanel({
                         type="button"
                         onClick={() => apply(item.id, "reopen")}
                         disabled={busyId === item.id}
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-black/15 px-3 py-2 text-[11px] font-bold text-ink/60 disabled:opacity-60"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-black/15 px-3 py-2 text-[11px] font-bold text-ink/60 disabled:opacity-60"
                       >
                         <RotateCcw size={13} /> {actionLabel("reopen", item.status)}
                       </button>
@@ -145,8 +145,8 @@ export function AdminReviewPanel({
                 </p>
 
                 {event?.contactEmail && (
-                  <p className="mb-0 mt-3 flex items-center gap-1.5 text-[10px] text-ink/35">
-                    <Eye size={11} /> Private moderation contact: <span className="font-mono">{event.contactEmail}</span> — never shown publicly.
+                  <p className="mb-0 mt-3 text-xs leading-5 text-ink/55">
+                    <Eye size={12} className="mr-1 inline" /> Private moderation contact: <span className="break-all font-mono">{event.contactEmail}</span> — never shown publicly.
                   </p>
                 )}
               </article>

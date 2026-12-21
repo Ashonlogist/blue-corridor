@@ -80,12 +80,12 @@ export function EventSubmissionForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-black/10 bg-white p-6 card-shadow sm:p-8">
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-black/10 bg-white p-4 card-shadow sm:p-8">
       <p className="eyebrow m-0 text-clay">Share a seminar or report</p>
       <h3 className="mb-0 mt-3 text-2xl font-extrabold tracking-[-0.03em]">Add an event to the project record.</h3>
       <p className="mb-0 mt-3 text-xs leading-6 text-ink/50">For a planned briefing or a seminar that has already happened. Contact details are used only for moderation and are never published.</p>
 
-      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+      <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor="event-title" className="field-label">Event title <span className="text-clay">*</span></label>
           <input id="event-title" value={form.title} onChange={(event) => update("title", event.target.value)} className="field" minLength={8} maxLength={180} required />
@@ -130,7 +130,7 @@ export function EventSubmissionForm() {
       </div>
 
       <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl bg-cream p-4">
-        <input type="checkbox" checked={form.accuracy} onChange={(event) => update("accuracy", event.target.checked)} required className="mt-1 size-4 accent-[#103d43]" />
+        <input type="checkbox" checked={form.accuracy} onChange={(event) => update("accuracy", event.target.checked)} required className="mt-1 size-4 shrink-0 accent-[#103d43]" />
         <span className="text-[11px] leading-5 text-ink/60">I confirm these details are accurate to the best of my knowledge. I understand that submission does not mean the Blue Corridor project organised, funded or endorsed the event. <span className="text-clay">*</span></span>
       </label>
 

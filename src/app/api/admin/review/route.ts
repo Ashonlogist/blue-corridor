@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "@/db";
+import { logDatabaseError } from "@/db/diagnostics";
 import { adminAudit, events, voices } from "@/db/schema";
 import { isAdminAuthenticated } from "@/lib/admin-session";
 
@@ -67,7 +68,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ ok: true, status });
   } catch (error) {
-    console.error("Unable to apply moderation action", error);
+    logDatabaseError("save moderation action", error);
     return NextResponse.json({ error: "The moderation action could not be saved." }, { status: 500 });
   }
 }
