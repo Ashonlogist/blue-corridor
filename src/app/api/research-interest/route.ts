@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { researchInterests } from "@/db/schema";
 import { REGIONS, RESEARCH_INTERESTS } from "@/lib/project-data";
 
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
 
   const input = parsed.data;
   try {
-    const [row] = await db.insert(researchInterests).values({
+    const [row] = await getDb().insert(researchInterests).values({
       name: input.name,
       email: input.email.toLowerCase(),
       organisation: input.organisation || null,

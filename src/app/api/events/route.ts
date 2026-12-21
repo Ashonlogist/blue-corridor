@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { events } from "@/db/schema";
 import { EVENT_STATUSES, EVENT_TYPES } from "@/lib/events-petitions-data";
 import { getApprovedEvents } from "@/lib/events-petitions";
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   const referenceCode = `EV-${randomBytes(4).toString("hex").toUpperCase()}`;
 
   try {
-    const [row] = await db.insert(events).values({
+    const [row] = await getDb().insert(events).values({
       referenceCode,
       title: input.title,
       eventType: input.eventType,

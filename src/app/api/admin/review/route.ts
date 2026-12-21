@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { adminAudit, events, voices } from "@/db/schema";
 import { isAdminAuthenticated } from "@/lib/admin-session";
 
@@ -43,6 +43,7 @@ export async function POST(request: NextRequest) {
   const table = entityType === "voice" ? voices : events;
 
   try {
+    const db = getDb();
     const updated = await db
       .update(table)
       .set({

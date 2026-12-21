@@ -5,16 +5,18 @@ node_modules/
 
 # Build outputs
 .next/
+.open-next/
 out/
 build/
 dist/
 
 # Environment files (secrets — never commit)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 
 # IDE / OS
 .idea/
@@ -32,6 +34,7 @@ yarn-error.log*
 
 # TypeScript
 *.tsbuildinfo
+next-env.d.ts
 
 # Wrangler local cache
 .wrangler/
