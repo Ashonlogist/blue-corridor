@@ -42,7 +42,7 @@ export function AdminLoginForm({ configured }: { configured: boolean }) {
           <div>
             <p className="m-0 text-sm font-extrabold text-clay">Admin access is not configured</p>
             <p className="mb-0 mt-2 text-xs leading-6 text-ink/60">
-              Set <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px]">ADMIN_PASSWORD</code> in your environment variables (minimum 8 characters), then restart the app. For the Netlify site, add it under Site configuration → Environment variables.
+              Please contact the site administrator.
             </p>
           </div>
         </div>
@@ -63,7 +63,6 @@ export function AdminLoginForm({ configured }: { configured: boolean }) {
           className="field !pl-10"
           autoComplete="current-password"
           required
-          autoFocus
           placeholder="Enter your password"
         />
       </div>
@@ -78,7 +77,7 @@ export function AdminLoginForm({ configured }: { configured: boolean }) {
         {submitting ? <><LoaderCircle size={16} className="animate-spin" /> Signing in…</> : <>Open admin console <ArrowRight size={16} /></>}
       </button>
       <p className="mb-0 mt-4 text-[10px] leading-5 text-ink/40">
-        Session lasts 8 hours. The password is read from the environment, never stored in the code or database.
+        Sessions last 8 hours.
       </p>
     </form>
   );

@@ -2,10 +2,9 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { AlertCircle, ArrowUp, LoaderCircle, Sparkles, WifiOff } from "lucide-react";
+import { MAX_CHAT_MESSAGES, MAX_MESSAGE_CHARS, requestHistory, type ChatMessage } from "@/lib/kinuka-conversation";
 
-type Message = { role: "user" | "assistant"; content: string };
-
-const GREETING: Message = {
+const GREETING: ChatMessage = {
   role: "assistant",
   content:
     "Hello — I'm Kinuka, the project's AI assistant. I can explain the Ankobra Blue Corridor proposal, the Phase 0 research, the jobs and wages question, the financial assumptions, and what to do if you see illegal mining.\n\nI'm an AI, not a person, and I'm not an incident-reporting channel. What would you like to know?",
@@ -19,7 +18,7 @@ const SUGGESTIONS = [
 ];
 
 export function KinukaChat() {
-  const [messages, setMessages] = useState<Message[]>([GREETING]);
+  const [messages, setMessages] = useState<ChatMessage[]>([GREETING]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState<"live" | "offline" | null>(null);
@@ -29,7 +28,10 @@ export function KinukaChat() {
 
   useEffect(() => {
     const node = scrollRef.current;
-    if (node) node.scrollTo({ top: node.scrollHeight, behavior: "smooth" });
+    if (!node || messages.length === 1) return;
+    // Move the log, not the page. Show the beginning of longer replies.
+    const last = node.lastElementChild;
+    if (last) node.scrollBy({ top: last.getBoundingClientRect().top - node.getBoundingClientRect().top - 16 });
   }, [messages, loading]);
 
   async function send(text: string) {
@@ -39,26 +41,36 @@ export function KinukaChat() {
     setLoading(true);
     setInput("");
 
-    const history = [...messages, { role: "user" as const, content: trimmed }].slice(-12);
-    setMessages(history);
+    const thread = [...messages, { role: "user" as const, content: trimmed }].slice(-MAX_CHAT_MESSAGES);
+    setMessages(thread);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 40_000);
 
     try {
       const response = await fetch("/api/kinuka", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.filter((message) => message.role !== "assistant" || message !== GREETING) }),
+        body: JSON.stringify({ messages: requestHistory(thread) }),
+        signal: controller.signal,
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Kinuka could not reply. Please try again.");
-      setMode(data.mode === "live" ? "live" : "offline");
+      const data = response.headers.get("content-type")?.includes("application/json")
+        ? await response.json().catch(() => null) : null;
+      if (!response.ok && typeof data?.error === "string") throw new Error(data.error);
+      if (!response.ok || typeof data?.reply !== "string" || !data.reply.trim() || !["live", "offline"].includes(data.mode)) {
+        throw new Error(`Chat is unavailable at this address (HTTP ${response.status}). Please try again.`);
+      }
+      setMode(data.mode);
       setMessages((current) => [...current, { role: "assistant", content: data.reply }]);
     } catch (submissionError) {
-      setError(submissionError instanceof Error ? submissionError.message : "Something went wrong.");
-      setMessages((current) => current.slice(0, -1));
-      setInput(trimmed);
+      if (controller.signal.aborted) setError("Kinuka took too long to reply. Please try again.");
+      else if (submissionError instanceof TypeError) setError("Couldn’t reach Kinuka. Check your connection and try again.");
+      else setError(submissionError instanceof Error ? submissionError.message : "Couldn’t send this message. Please try again.");
+      setMessages(messages);
+      setInput((draft) => draft || trimmed);
     } finally {
+      window.clearTimeout(timeout);
       setLoading(false);
-      textareaRef.current?.focus();
+      if (window.matchMedia("(pointer: fine)").matches) textareaRef.current?.focus({ preventScroll: true });
     }
   }
 
@@ -68,13 +80,13 @@ export function KinukaChat() {
   }
 
   return (
-    <div className="flex h-[640px] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white card-shadow">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 bg-forest px-5 py-4 text-white">
+    <div className="flex h-[min(40rem,calc(100dvh-7rem))] min-h-[22rem] min-w-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white card-shadow sm:h-[min(40rem,calc(100dvh-8.5rem))]">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 bg-forest px-3.5 py-3 text-white sm:px-5 sm:py-4">
         <div className="flex items-center gap-3">
           <span className="grid size-9 place-items-center rounded-full bg-leaf text-forest"><Sparkles size={17} /></span>
           <div>
             <p className="m-0 text-sm font-extrabold">Kinuka</p>
-            <p className="m-0 text-[10px] text-white/50">AI assistant · project partner</p>
+            <p className="m-0 text-[10px] text-white/70">Project AI assistant</p>
           </div>
         </div>
         {mode && (
@@ -84,11 +96,11 @@ export function KinukaChat() {
         )}
       </header>
 
-      <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-5 py-6">
+      <div ref={scrollRef} role="log" aria-label="Chat with Kinuka" className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain scroll-smooth px-3 py-4 motion-reduce:scroll-auto sm:px-5 sm:py-6">
         {messages.map((message, index) => (
           <div key={`${message.role}-${index}`} className={message.role === "user" ? "flex justify-end" : "flex justify-start"}>
             <div
-              className={`max-w-[88%] whitespace-pre-line rounded-2xl px-4 py-3 text-[13px] leading-6 ${
+              className={`max-w-[92%] whitespace-pre-line [overflow-wrap:anywhere] rounded-2xl px-4 py-3 text-sm leading-6 sm:max-w-[88%] ${
                 message.role === "user"
                   ? "rounded-br-md bg-forest text-white"
                   : "rounded-bl-md bg-cream text-ink/75"
@@ -114,7 +126,7 @@ export function KinukaChat() {
                 key={suggestion}
                 type="button"
                 onClick={() => void send(suggestion)}
-                className="rounded-full border border-forest/25 bg-white px-3.5 py-2 text-[11px] font-bold text-forest transition-colors hover:bg-leaf/40"
+                className="rounded-full border border-forest/25 min-h-11 bg-white px-3.5 py-2 text-xs font-bold text-forest transition-colors hover:bg-leaf/40"
               >
                 {suggestion}
               </button>
@@ -129,22 +141,23 @@ export function KinukaChat() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="border-t border-black/10 bg-cream/60 px-5 py-4">
+      <form onSubmit={handleSubmit} className="border-t border-black/10 bg-cream/60 px-3 py-3 sm:px-5 sm:py-4">
         <div className="flex items-end gap-3">
           <textarea
             ref={textareaRef}
             value={input}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === "Enter" && !event.shiftKey) {
+              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
                 void send(input);
               }
             }}
             rows={2}
-            maxLength={2000}
+            maxLength={MAX_MESSAGE_CHARS}
+            aria-label="Your question for Kinuka"
             placeholder="Ask about the proposal, research, jobs, money or safety…"
-            className="field !min-h-[52px] flex-1 resize-none !py-3"
+            className="field !min-h-[52px] min-w-0 flex-1 resize-none! !py-3"
           />
           <button
             type="submit"
@@ -155,9 +168,9 @@ export function KinukaChat() {
             {loading ? <LoaderCircle size={17} className="animate-spin" /> : <ArrowUp size={17} />}
           </button>
         </div>
-        <p className="mb-0 mt-3 text-[10px] leading-5 text-ink/45">
+        <p className="mb-0 mt-3 text-[11px] leading-5 text-ink/65">
           Not a reporting channel — don’t send personal details or accuse anyone. For active illegal mining call the EPA on 0506 699 466.
-          {mode === "offline" && " Answers come from the project's own pages until an AI provider key is configured."}
+          {mode === "offline" && " This reply uses the project’s own pages."}
         </p>
       </form>
     </div>

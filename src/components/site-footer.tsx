@@ -5,8 +5,8 @@ import { BrandMark } from "@/components/brand-mark";
 export function SiteFooter() {
   return (
     <footer className="bg-[#0b2d32] text-white">
-      <div className="container-shell grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.35fr_.65fr_.75fr_1fr] lg:py-16">
-        <div>
+      <div className="container-shell grid grid-cols-2 gap-x-5 gap-y-8 py-10 sm:gap-12 sm:py-14 lg:grid-cols-[1.35fr_.65fr_.75fr_1fr] lg:py-16">
+        <div className="col-span-full md:col-span-1">
           <Link href="/" className="inline-flex items-center gap-3 text-white no-underline">
             <BrandMark inverse />
             <span>
@@ -22,30 +22,30 @@ export function SiteFooter() {
 
         <div>
           <h2 className="m-0 text-[10px] font-extrabold uppercase tracking-[0.16em] text-leaf">Explore</h2>
-          <div className="mt-5 flex flex-col gap-3">
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/model">The proposed model</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/admin/login">Admin console</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/transition">Work & transition</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/research">Phase 0 research</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/events">Events & seminars</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/petitions">Petitions</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/evidence">Evidence & limits</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/economics">Open financial model</Link>
+          <div className="mt-3 flex flex-col sm:mt-5 sm:gap-3">
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/model">The proposed model</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/admin/login">Admin console</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/transition">Work & transition</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/research">Phase 0 research</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/events">Events & seminars</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/petitions">Petitions</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/evidence">Evidence & limits</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/economics">Open financial model</Link>
           </div>
         </div>
 
         <div>
           <h2 className="m-0 text-[10px] font-extrabold uppercase tracking-[0.16em] text-leaf">Contribute</h2>
-          <div className="mt-5 flex flex-col gap-3">
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/kinuka">Ask Kinuka · AI assistant</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/voices">Share a perspective</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/research#join">Offer research expertise</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/economics#assumptions">Challenge an assumption</Link>
-            <Link className="text-sm text-white/60 no-underline hover:text-white" href="/privacy">Privacy & moderation</Link>
+          <div className="mt-3 flex flex-col sm:mt-5 sm:gap-3">
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/kinuka">Ask Kinuka · AI assistant</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/voices">Share a perspective</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/research#join">Offer research expertise</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/economics#assumptions">Challenge an assumption</Link>
+            <Link className="flex min-h-11 items-center text-sm text-white/75 no-underline hover:text-white sm:min-h-0" href="/privacy">Privacy & moderation</Link>
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+        <div className="col-span-full rounded-xl border border-white/10 bg-white/5 p-5 md:col-span-1">
           <p className="eyebrow m-0 text-leaf"><span className="size-2 rounded-full bg-leaf" /> Current status</p>
           <p className="mb-0 mt-4 text-base font-extrabold">Phase 0: research before pilot</p>
           <p className="mb-0 mt-3 text-xs leading-6 text-white/50">No funding secured, route approved or environmental benefit is claimed on this site.</p>

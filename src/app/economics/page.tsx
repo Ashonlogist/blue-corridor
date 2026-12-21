@@ -108,8 +108,21 @@ export default function EconomicsPage() {
             ))}
           </div>
 
-          <div className="mt-6 overflow-x-auto rounded-xl border border-black/10 bg-white">
-            <table className="w-full min-w-[720px] border-collapse text-left">
+          <div className="mt-6 space-y-3 md:hidden">
+            {OLD_SCENARIOS.map((scenario) => (
+              <article key={scenario.name} className="rounded-xl border border-black/10 bg-white p-4">
+                <h3 className="text-base font-extrabold">{scenario.name}</h3>
+                <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt className="text-xs text-ink/60">Assumption</dt><dd className="mt-1">{scenario.assumption}</dd></div>
+                  <div><dt className="text-xs text-ink/60">Year 5 result</dt><dd className="mt-1 font-extrabold">{scenario.result}</dd></div>
+                </dl>
+                <p className="mt-3 border-t border-black/10 pt-3 text-xs leading-5 text-ink/60">{scenario.note}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-6 hidden overflow-x-auto rounded-xl border border-black/10 bg-white md:block">
+            <table className="w-full border-collapse text-left">
+              <caption className="sr-only">Archived scenarios, assumptions, Year 5 results and limits</caption>
               <thead>
                 <tr className="border-b border-black/10 bg-forest text-white">
                   <th className="p-5 text-[10px] font-extrabold uppercase tracking-wider">Archived scenario</th>

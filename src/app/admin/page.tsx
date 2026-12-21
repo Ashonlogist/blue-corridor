@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { count, desc, inArray } from "drizzle-orm";
+import { count, desc, eq, inArray } from "drizzle-orm";
 import {
   ArrowUpRight,
   CalendarCheck,
@@ -14,10 +14,10 @@ import {
 import { AdminReviewPanel } from "@/components/admin-review-panel";
 import { AdminSignOut } from "@/components/admin-sign-out";
 import { getDb } from "@/db";
-import { adminAudit, events, voices } from "@/db/schema";
+import { logDatabaseError } from "@/db/diagnostics";
+import { adminAudit, events, petitions, petitionSignatures, voices } from "@/db/schema";
 import { isAdminAuthenticated } from "@/lib/admin-session";
 import { DEMO_PETITION } from "@/lib/events-petitions-data";
-import { ensureDemoPetition, getPetitionBySlug, getPetitionStats } from "@/lib/events-petitions";
 import { formatDate } from "@/lib/project-data";
 
 export const metadata: Metadata = {
@@ -30,21 +30,9 @@ export const dynamic = "force-dynamic";
 
 const STATUSES = ["pending", "approved", "rejected"] as const;
 
-export default async function AdminPage() {
-  if (!(await isAdminAuthenticated())) redirect("/admin/login");
-  await ensureDemoPetition();
+async function loadDashboard() {
   const db = getDb();
-
-  const [
-    voiceCounts,
-    eventCounts,
-    pendingVoices,
-    pendingEvents,
-    publishedVoices,
-    publishedEvents,
-    auditRows,
-    petition,
-  ] = await Promise.all([
+  return Promise.all([
     db.select({ status: voices.status, count: count() }).from(voices).where(inArray(voices.status, STATUSES)).groupBy(voices.status),
     db.select({ status: events.status, count: count() }).from(events).where(inArray(events.status, STATUSES)).groupBy(events.status),
     db.select().from(voices).where(inArray(voices.status, STATUSES)).orderBy(desc(voices.createdAt)).limit(12),
@@ -52,11 +40,37 @@ export default async function AdminPage() {
     db.select().from(voices).where(inArray(voices.status, ["pending", "approved"])).orderBy(desc(voices.createdAt)).limit(6),
     db.select().from(events).where(inArray(events.status, ["pending", "approved"])).orderBy(desc(events.createdAt)).limit(6),
     db.select().from(adminAudit).orderBy(desc(adminAudit.createdAt)).limit(8),
-    getPetitionBySlug(DEMO_PETITION.slug),
+    db.select({ total: count() })
+      .from(petitionSignatures)
+      .innerJoin(petitions, eq(petitionSignatures.petitionId, petitions.id))
+      .where(eq(petitions.slug, DEMO_PETITION.slug)),
   ]);
+}
 
-  const signatureTotal = petition ? await getPetitionStats(petition.id) : { signatureCount: 0 };
+export default async function AdminPage() {
+  if (!(await isAdminAuthenticated())) redirect("/admin/login");
 
+  const data = await loadDashboard().catch((error: unknown) => {
+    logDatabaseError("admin dashboard", error);
+    return null;
+  });
+  if (!data) {
+    return (
+      <main className="min-h-[55vh] bg-sand/45 py-10">
+        <section className="container-shell rounded-2xl bg-forest p-6 text-white sm:p-9">
+          <p className="eyebrow m-0 text-leaf"><ShieldCheck size={14} /> Admin console · signed in</p>
+          <h1 className="display-title mt-5 text-3xl sm:text-4xl">Moderation data is unavailable.</h1>
+          <p className="mt-4 max-w-lg text-sm leading-7 text-white/80">Your sign-in worked, but the console couldn’t read its records. Check the Worker’s database connection and schema, then try again.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <form action="/admin" method="get"><button type="submit" className="btn-light">Try again</button></form>
+            <AdminSignOut />
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  const [voiceCounts, eventCounts, pendingVoices, pendingEvents, publishedVoices, publishedEvents, auditRows, signatures] = data;
   const countIn = (rows: typeof voiceCounts, status: string) => rows.find((row) => row.status === status)?.count ?? 0;
 
   const stats = [
@@ -64,7 +78,7 @@ export default async function AdminPage() {
     { label: "Voices published", value: countIn(voiceCounts, "approved"), icon: FileCheck2, tone: "text-forest" },
     { label: "Events pending", value: countIn(eventCounts, "pending"), icon: CalendarCheck, tone: "text-clay" },
     { label: "Events published", value: countIn(eventCounts, "approved"), icon: Handshake, tone: "text-forest" },
-    { label: "Petition signatures", value: signatureTotal.signatureCount, icon: ScrollText, tone: "text-forest" },
+    { label: "Petition signatures", value: signatures[0].total, icon: ScrollText, tone: "text-forest" },
   ];
 
   return (
@@ -79,18 +93,18 @@ export default async function AdminPage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/25 px-4 text-xs font-bold text-white no-underline hover:bg-white/10">
+            <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 px-4 text-xs font-bold text-white no-underline hover:bg-white/10">
               Public site <ArrowUpRight size={14} />
             </Link>
             <AdminSignOut />
           </div>
         </header>
 
-        <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <section className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
           {stats.map((stat) => {
             const Icon = stat.icon;
             return (
-              <article key={stat.label} className="rounded-xl border border-black/10 bg-white p-5">
+              <article key={stat.label} className="min-w-0 rounded-xl border border-black/10 bg-white p-4 last:col-span-2 sm:p-5 lg:last:col-span-1">
                 <Icon size={18} className={stat.tone} />
                 <p className="display-title mb-0 mt-4 text-4xl">{stat.value}</p>
                 <p className="mb-0 mt-1 text-[10px] font-extrabold uppercase tracking-wider text-ink/45">{stat.label}</p>
@@ -99,7 +113,7 @@ export default async function AdminPage() {
           })}
         </section>
 
-        <div className="mt-6 grid items-start gap-6 xl:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
           <AdminReviewPanel
             title="Community voices"
             kind="voice"
@@ -114,7 +128,7 @@ export default async function AdminPage() {
           />
         </div>
 
-        <div className="mt-6 grid items-start gap-6 xl:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
           <section className="rounded-2xl border border-black/10 bg-white">
             <header className="border-b border-black/10 bg-cream px-6 py-5">
               <h2 className="m-0 text-base font-extrabold">Recently active on the public site</h2>
@@ -157,7 +171,7 @@ export default async function AdminPage() {
               ) : (
                 auditRows.map((entry) => (
                   <div key={entry.id} className="flex items-start justify-between gap-4 px-6 py-4">
-                    <div>
+                    <div className="min-w-0 [overflow-wrap:anywhere]">
                       <p className="m-0 text-xs font-extrabold capitalize">
                         {entry.action} {entry.entityType} #{entry.entityId}
                       </p>
@@ -172,7 +186,7 @@ export default async function AdminPage() {
         </div>
 
         <p className="mb-0 mt-6 text-[10px] leading-5 text-ink/40">
-          Session expires after 8 hours. Change the password with the <code className="rounded bg-white px-1.5 py-0.5 font-mono">ADMIN_PASSWORD</code> environment variable and restart; use a separate <code className="rounded bg-white px-1.5 py-0.5 font-mono">SESSION_SECRET</code> to sign cookies. Deleting or editing this variable never deletes stored submissions.
+          Sessions expire after 8 hours. Sign out when you finish moderating.
         </p>
       </div>
     </main>

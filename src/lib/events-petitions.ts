@@ -1,5 +1,6 @@
 import { and, count, desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
+import { logDatabaseError } from "@/db/diagnostics";
 import { events, petitionSignatures, petitions, type EventRow } from "@/db/schema";
 import { DEMO_PETITION } from "@/lib/events-petitions-data";
 
@@ -36,7 +37,7 @@ export async function getApprovedEvents() {
     const rows = await getDb().select().from(events).where(eq(events.status, "approved")).orderBy(desc(events.eventDate), desc(events.createdAt)).limit(100);
     return rows.map(toPublicEvent);
   } catch (error) {
-    console.error("Unable to load approved events", error);
+    logDatabaseError("load approved events", error);
     return [];
   }
 }
@@ -53,7 +54,7 @@ export async function ensureDemoPetition() {
       status: "demo",
     }).onConflictDoNothing({ target: petitions.slug });
   } catch (error) {
-    console.error("Unable to seed demonstration petition", error);
+    logDatabaseError("seed demonstration petition", error);
   }
 }
 
@@ -62,7 +63,7 @@ export async function getPetitionBySlug(slug: string) {
     const [petition] = await getDb().select().from(petitions).where(eq(petitions.slug, slug)).limit(1);
     return petition ?? null;
   } catch (error) {
-    console.error("Unable to load petition", error);
+    logDatabaseError("load petition", error);
     return null;
   }
 }
@@ -72,7 +73,7 @@ export async function getPetitionStats(petitionId: number) {
     const [result] = await getDb().select({ count: count() }).from(petitionSignatures).where(eq(petitionSignatures.petitionId, petitionId));
     return { signatureCount: result?.count ?? 0 };
   } catch (error) {
-    console.error("Unable to count petition signatures", error);
+    logDatabaseError("count petition signatures", error);
     return { signatureCount: 0 };
   }
 }
@@ -92,7 +93,7 @@ export async function getPublicSignatures(petitionId: number) {
       .orderBy(desc(petitionSignatures.createdAt))
       .limit(50);
   } catch (error) {
-    console.error("Unable to load public signatures", error);
+    logDatabaseError("load public signatures", error);
     return [];
   }
 }

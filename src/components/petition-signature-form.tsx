@@ -55,7 +55,7 @@ export function PetitionSignatureForm({ slug, initialCount, targetCount }: { slu
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-black/10 bg-white p-6 card-shadow sm:p-8">
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-black/10 bg-white p-4 card-shadow sm:p-8">
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="eyebrow m-0 text-clay"><PenLine size={14} /> Sign the petition</p>
@@ -64,7 +64,7 @@ export function PetitionSignatureForm({ slug, initialCount, targetCount }: { slu
         <span className="rounded-full bg-leaf/50 px-3 py-2 text-[10px] font-extrabold text-forest">2 minutes</span>
       </div>
 
-      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+      <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor="signer-name" className="field-label">Full name <span className="text-clay">*</span></label>
           <input id="signer-name" value={signerName} onChange={(event) => setSignerName(event.target.value)} className="field" minLength={2} maxLength={140} autoComplete="name" required placeholder="Your full name" />
@@ -88,11 +88,11 @@ export function PetitionSignatureForm({ slug, initialCount, targetCount }: { slu
       </div>
 
       <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl bg-cream p-4">
-        <input type="checkbox" checked={isNamePublic} onChange={(event) => setIsNamePublic(event.target.checked)} className="mt-1 size-4 accent-[#103d43]" />
+        <input type="checkbox" checked={isNamePublic} onChange={(event) => setIsNamePublic(event.target.checked)} className="mt-1 size-4 shrink-0 accent-[#103d43]" />
         <span className="text-[11px] leading-5 text-ink/60">Show my shortened name, broad location and signing date on the public signature list. My email and full name will not be displayed.</span>
       </label>
       <label className="mt-4 flex cursor-pointer items-start gap-3">
-        <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required className="mt-1 size-4 accent-[#103d43]" />
+        <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required className="mt-1 size-4 shrink-0 accent-[#103d43]" />
         <span className="text-[11px] leading-5 text-ink/60">I have read and support the petition statement. I understand this is a demonstration petition and has not been submitted to a public authority. <span className="text-clay">*</span></span>
       </label>
 

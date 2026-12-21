@@ -30,14 +30,15 @@ export default function KinukaPage() {
     <main>
       <section className="relative overflow-hidden bg-forest text-white">
         <div className="grid-pattern absolute inset-0" />
-        <div className="container-shell relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_.95fr] lg:py-16">
+        <div className="container-shell relative grid grid-cols-1 items-center gap-6 py-8 sm:gap-12 sm:py-14 lg:grid-cols-[1.05fr_.95fr] lg:py-16">
           <div>
             <p className="eyebrow m-0 text-leaf"><Sparkles size={14} /> AI assistant · project partner</p>
             <h1 className="display-title mb-0 mt-6 text-5xl leading-[1.02] sm:text-6xl">Meet Kinuka.</h1>
             <p className="mb-0 mt-6 max-w-xl text-[15px] leading-8 text-white/60">
               Kinuka is the project’s AI assistant. The concept comes from the <strong className="text-white">Galamsey Talk</strong> pitch by <strong className="text-white">Kinuka Jimbo</strong>, who is a partner in this project and gave permission for her name and ideas to be used here.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#chat" className="btn-light mt-5 lg:hidden!">Start a chat <ArrowRight size={16} /></a>
+            <div className="mt-5 flex flex-wrap gap-3 sm:mt-7">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[11px] font-bold text-white/70"><Handshake size={14} /> Partner contribution, used with permission</span>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[11px] font-bold text-white/70"><BookOpenCheck size={14} /> Grounded in the project’s own sources</span>
             </div>
@@ -52,9 +53,12 @@ export default function KinukaPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-12 lg:py-16">
-        <div className="container-shell grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
-          <div className="space-y-6">
+      <section className="bg-cream py-6 sm:py-12 lg:py-16">
+        <div className="container-shell grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+          <div id="chat" className="scroll-mt-24 sm:scroll-mt-32 lg:sticky lg:top-32 lg:col-start-2 lg:row-start-1">
+            <KinukaChat />
+          </div>
+          <div className="space-y-6 lg:col-start-1 lg:row-start-1">
             <article className="rounded-2xl border border-black/10 bg-white p-6 sm:p-7">
               <div className="flex items-center gap-3">
                 <span className="grid size-10 place-items-center rounded-full bg-leaf text-forest"><Check size={18} /></span>
@@ -104,10 +108,6 @@ export default function KinukaPage() {
               <Link href="/privacy" className="mt-5 inline-flex items-center gap-2 text-[11px] font-extrabold text-leaf no-underline">Read the privacy page <ArrowRight size={13} /></Link>
             </article>
           </div>
-
-          <div className="lg:sticky lg:top-32">
-            <KinukaChat />
-          </div>
         </div>
       </section>
 
@@ -130,5 +130,3 @@ export default function KinukaPage() {
     </main>
   );
 }
-
-

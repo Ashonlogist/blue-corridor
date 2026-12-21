@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { MAX_CHAT_MESSAGES, MAX_MESSAGE_CHARS, type ChatMessage } from "@/lib/kinuka-conversation";
 import { KINUKA_SYSTEM_PROMPT, answerOffline } from "@/lib/kinuka";
 
 export const runtime = "nodejs";
@@ -10,11 +11,11 @@ const chatSchema = z.object({
     .array(
       z.object({
         role: z.enum(["user", "assistant"]),
-        content: z.string().trim().min(1, "Message cannot be empty.").max(2000, "Keep messages under 2,000 characters."),
+        content: z.string().trim().min(1, "Message cannot be empty.").max(MAX_MESSAGE_CHARS, "Keep messages under 2,000 characters."),
       }),
     )
     .min(1, "Send at least one message.")
-    .max(12, "Keep the conversation to the last 12 messages."),
+    .max(MAX_CHAT_MESSAGES, "Keep the conversation to the last 12 messages."),
 });
 
 // Light per-IP throttle so the endpoint cannot be hammered.
@@ -34,81 +35,77 @@ function throttled(key: string): boolean {
 }
 
 function detectProvider(): "openai" | "anthropic" | null {
-  if (process.env.OPENAI_API_KEY) return "openai";
-  if (process.env.ANTHROPIC_API_KEY) return "anthropic";
+  if (process.env.OPENAI_API_KEY?.trim()) return "openai";
+  if (process.env.ANTHROPIC_API_KEY?.trim()) return "anthropic";
   return null;
 }
 
-async function fetchWithTimeout(url: string, init: RequestInit, ms = 30_000): Promise<Response> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), ms);
-  try {
-    return await fetch(url, { ...init, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
+class ProviderHttpError extends Error {
+  constructor(readonly status: number) { super("Provider request failed"); }
 }
 
-async function callOpenAI(messages: Array<{ role: string; content: string }>): Promise<string> {
-  const key = process.env.OPENAI_API_KEY as string;
+async function callOpenAI(messages: ChatMessage[]): Promise<string> {
+  const key = process.env.OPENAI_API_KEY!.trim();
   // Arena.ai is OpenAI-compatible: set OPENAI_BASE_URL to its endpoint (e.g. https://api.arena.ai/v1)
   // to route Kinuka through Arena instead of OpenAI.
-  const baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
-  const response = await fetchWithTimeout(`${baseUrl}/chat/completions`, {
+  const baseUrl = process.env.OPENAI_BASE_URL?.trim().replace(/\/+$/, "") || "https://api.openai.com/v1";
+  const response = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
+    signal: AbortSignal.timeout(30_000),
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: process.env.KINUKA_MODEL || "gpt-4o-mini",
+      model: process.env.KINUKA_MODEL?.trim() || "gpt-4o-mini",
       messages: [{ role: "system", content: KINUKA_SYSTEM_PROMPT }, ...messages],
       temperature: 0.3,
       max_tokens: 700,
     }),
   });
-  if (!response.ok) throw new Error(`OpenAI responded ${response.status}`);
+  if (!response.ok) throw new ProviderHttpError(response.status);
   const data = await response.json();
   const reply = data?.choices?.[0]?.message?.content;
   if (typeof reply !== "string" || !reply.trim()) throw new Error("OpenAI returned an empty reply");
   return reply.trim();
 }
 
-async function callAnthropic(messages: Array<{ role: string; content: string }>): Promise<string> {
-  const key = process.env.ANTHROPIC_API_KEY as string;
-  const response = await fetchWithTimeout("https://api.anthropic.com/v1/messages", {
+async function callAnthropic(messages: ChatMessage[]): Promise<string> {
+  const key = process.env.ANTHROPIC_API_KEY!.trim();
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
+    signal: AbortSignal.timeout(30_000),
     headers: {
       "x-api-key": key,
       "anthropic-version": "2023-06-01",
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: process.env.KINUKA_MODEL || "claude-3-5-haiku-latest",
+      model: process.env.KINUKA_MODEL?.trim() || "claude-3-5-haiku-latest",
       system: KINUKA_SYSTEM_PROMPT,
       messages,
       temperature: 0.3,
       max_tokens: 700,
     }),
   });
-  if (!response.ok) throw new Error(`Anthropic responded ${response.status}`);
+  if (!response.ok) throw new ProviderHttpError(response.status);
   const data = await response.json();
   const reply = data?.content?.[0]?.text;
   if (typeof reply !== "string" || !reply.trim()) throw new Error("Anthropic returned an empty reply");
   return reply.trim();
 }
 
-function offlineReply(messages: Array<{ role: string; content: string }>): string {
+function offlineReply(messages: ChatMessage[]): string {
   const lastUser = [...messages].reverse().find((message) => message.role === "user");
   const found = lastUser ? answerOffline(lastUser.content) : null;
   if (!found) {
     return (
       "I don't have that in my offline knowledge base. I can explain the Blue Corridor proposal, Phase 0 research, the worker transition and jobs question, the financial assumptions, the evidence behind the claims, events and petitions, and the safety guidance.\n\n" +
-      "No AI provider key is configured yet, so I'm answering from the project's own pages rather than a live model. Ask me about one of those topics, or read /research, /economics, /transition and /evidence directly."
+      "This answer uses the project's own pages rather than a live model. Ask me about one of those topics, or read /research, /economics, /transition and /evidence directly."
     );
   }
   return `${found.answer}\n\n— Source: ${found.source}`;
 }
 
 export async function POST(request: NextRequest) {
-  const clientKey = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
+  const clientKey = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
   if (throttled(clientKey)) {
     return NextResponse.json({ error: "Too many messages. Wait a moment and try again." }, { status: 429 });
   }
@@ -133,11 +130,13 @@ export async function POST(request: NextRequest) {
       const reply = provider === "openai" ? await callOpenAI(messages) : await callAnthropic(messages);
       return NextResponse.json({ reply, mode: "live", provider });
     } catch (error) {
-      // Never log message content — only the failure itself.
-      console.error(`Kinuka live provider failed (${provider}):`, error instanceof Error ? error.message : error);
+      // A provider body or fetch error can contain private text or a configured URL.
+      const reason = error instanceof ProviderHttpError ? `HTTP_${error.status}`
+        : error instanceof Error && error.name === "TimeoutError" ? "TIMEOUT" : "REQUEST_OR_RESPONSE_ERROR";
+      console.error("Kinuka live provider failed", { provider, reason });
       const fallback = offlineReply(messages);
       return NextResponse.json({
-        reply: `${fallback}\n\n(The live AI provider could not be reached, so this answer came from the offline knowledge base.)`,
+        reply: `${fallback}\n\n(Live AI is unavailable, so this answer comes from the project’s own pages.)`,
         mode: "offline",
         provider,
       });

@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { getDb } from "@/db";
+import { logDatabaseError } from "@/db/diagnostics";
 import { events } from "@/db/schema";
 import { EVENT_STATUSES, EVENT_TYPES } from "@/lib/events-petitions-data";
 import { getApprovedEvents } from "@/lib/events-petitions";
@@ -66,7 +67,7 @@ export async function POST(request: Request) {
 
     return Response.json({ event: { referenceCode: row.referenceCode, title: row.title }, status: "pending" }, { status: 201 });
   } catch (error) {
-    console.error("Unable to save event", error);
+    logDatabaseError("save event", error);
     return Response.json({ error: "The event could not be saved right now. Please try again." }, { status: 500 });
   }
 }

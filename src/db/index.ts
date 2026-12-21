@@ -2,13 +2,14 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { after } from "next/server";
 import { Pool } from "pg";
+import { DatabaseUrlError, logDatabaseError } from "./diagnostics";
 
 function createDb(connectionString: string, max?: number) {
-  const pool = new Pool({ connectionString, max });
+  const pool = new Pool({ connectionString, max, connectionTimeoutMillis: 10_000 });
   pool.on("error", (error) => {
     // pg-cloudflare can report the close of an idle socket while pool.end() drains it.
     // Active query failures are delivered to the query's caller.
-    if (!pool.ending) console.error("Idle PostgreSQL connection error:", error.message);
+    if (!pool.ending) logDatabaseError("idle connection", error);
   });
   return drizzle(pool);
 }
@@ -19,8 +20,11 @@ const globalForDb = globalThis as typeof globalThis & { __blueCorridorDb?: Datab
 
 export function getDb() {
   // Next imports route modules during build. Read the secret only during a request.
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL is required");
+  const url = process.env.DATABASE_URL?.trim();
+  if (!url) throw new DatabaseUrlError("DATABASE_URL_MISSING");
+  if (!/^postgres(?:ql)?:\/\//i.test(url) || !URL.canParse(url)) {
+    throw new DatabaseUrlError("DATABASE_URL_INVALID");
+  }
 
   if (globalThis.navigator?.userAgent !== "Cloudflare-Workers") {
     return (globalForDb.__blueCorridorDb ??= createDb(url));
