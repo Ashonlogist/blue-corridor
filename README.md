@@ -22,6 +22,20 @@ A successful Pages upload of `.next/` still gives a 404 at `/`: that directory i
    - Optional: `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` for live Kinuka replies. Without either key, it answers from the project's offline content.
 4. Deploy and open the **Worker URL** shown by Cloudflare (normally `https://blue-corridor.<account-subdomain>.workers.dev`), or its custom domain. The old hashed `*.pages.dev` URL is a different deployment and won't change. If the dashboard asks for a Pages output directory, you're in the wrong project type.
 
+### Kinuka with OpenRouter
+
+Kinuka uses its OpenAI-compatible client for OpenRouter. On the **production `blue-corridor` Worker → Settings → Variables and Secrets** (not the build environment), set these three runtime bindings together:
+
+| Name | Type | Value |
+| --- | --- | --- |
+| `OPENAI_BASE_URL` | Text | `https://openrouter.ai/api/v1` — Kinuka appends `/chat/completions`. |
+| `KINUKA_MODEL` | Text | The exact OpenRouter model ID from your successful test, including its publisher prefix and any variant suffix. |
+| `OPENAI_API_KEY` | Secret | The raw API key issued by OpenRouter, without quotes or a `Bearer ` prefix. |
+
+Save and deploy the settings, then send a fresh question on `/kinuka`. **Live AI** means the provider actually answered; HTTP 200 alone can also mean an offline fallback. The log label `openai` names the client, not the upstream host. If the base URL is absent, the client defaults to `https://api.openai.com/v1`, which does not accept OpenRouter keys. If the base URL is correct but the upstream still returns `HTTP_401`, verify the key is active in OpenRouter or replace the Worker secret with a newly issued key. Never commit the key.
+
+`keep_vars: true` in `wrangler.jsonc` preserves dashboard-managed text settings such as the base URL and model across Wrangler deployments. It does not restore previously missing values or repair revoked keys.
+
 ## Check before publishing
 
 From a clean checkout with the Node version above:
