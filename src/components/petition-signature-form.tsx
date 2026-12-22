@@ -46,10 +46,10 @@ export function PetitionSignatureForm({ slug, initialCount, targetCount }: { slu
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-leaf text-forest"><Check size={26} /></span>
         <p className="eyebrow mx-auto mt-6 text-forest">Signature recorded</p>
         <h3 className="display-title mb-0 mt-4 text-3xl">Thank you, {displayName}.</h3>
-        <p className="mb-0 mt-4 text-sm leading-7 text-ink/55">This demonstration petition now has <strong>{signatureCount.toLocaleString()}</strong> {signatureCount === 1 ? "signature" : "signatures"}. It has not been submitted to a public authority.</p>
+        <p className="mb-0 mt-4 text-sm leading-7 text-ink/55">The petition now has <strong>{signatureCount.toLocaleString()}</strong> {signatureCount === 1 ? "signature" : "signatures"}.</p>
         <div className="data-bar mt-6"><span style={{ width: `${Math.min(100, (signatureCount / targetCount) * 100)}%` }} /></div>
-        <p className="mb-0 mt-2 text-[10px] font-bold uppercase tracking-wider text-ink/40">{signatureCount.toLocaleString()} of {targetCount.toLocaleString()} demonstration target</p>
-        <button type="button" onClick={() => { setSignerName(""); setEmail(""); setRegion(""); setLocality(""); setConsent(false); setDisplayName(""); }} className="btn-secondary mt-7">Sign with another name</button>
+        <p className="mb-0 mt-2 text-[10px] font-bold uppercase tracking-wider text-ink/40">{signatureCount.toLocaleString()} of {targetCount.toLocaleString()} signatures</p>
+        <button type="button" onClick={() => { setSignerName(""); setEmail(""); setRegion(""); setLocality(""); setConsent(false); setDisplayName(""); }} className="btn-secondary mt-7">Return to the signing form</button>
       </div>
     );
   }
@@ -59,7 +59,7 @@ export function PetitionSignatureForm({ slug, initialCount, targetCount }: { slu
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="eyebrow m-0 text-clay"><PenLine size={14} /> Sign the petition</p>
-          <h3 className="mb-0 mt-3 text-2xl font-extrabold">Write your name. Add your voice.</h3>
+          <h3 className="mb-0 mt-3 text-2xl font-extrabold">Add your signature.</h3>
         </div>
         <span className="rounded-full bg-leaf/50 px-3 py-2 text-[10px] font-extrabold text-forest">2 minutes</span>
       </div>
@@ -68,7 +68,7 @@ export function PetitionSignatureForm({ slug, initialCount, targetCount }: { slu
         <div className="sm:col-span-2">
           <label htmlFor="signer-name" className="field-label">Full name <span className="text-clay">*</span></label>
           <input id="signer-name" value={signerName} onChange={(event) => setSignerName(event.target.value)} className="field" minLength={2} maxLength={140} autoComplete="name" required placeholder="Your full name" />
-          <p className="mb-0 mt-2 text-[10px] leading-5 text-ink/40">Only your first name and last initial are shown publicly, unless you choose to hide your name.</p>
+          <p className="mb-0 mt-2 text-[10px] leading-5 text-ink/40">If you choose a public signature, we show your first name and, for a multi-part name, your last initial.</p>
         </div>
         <div>
           <label htmlFor="signer-region" className="field-label">Broad location <span className="text-clay">*</span></label>
@@ -89,11 +89,11 @@ export function PetitionSignatureForm({ slug, initialCount, targetCount }: { slu
 
       <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl bg-cream p-4">
         <input type="checkbox" checked={isNamePublic} onChange={(event) => setIsNamePublic(event.target.checked)} className="mt-1 size-4 shrink-0 accent-[#103d43]" />
-        <span className="text-[11px] leading-5 text-ink/60">Show my shortened name, broad location and signing date on the public signature list. My email and full name will not be displayed.</span>
+        <span className="text-[11px] leading-5 text-ink/60">Show my public name, broad location and signing date on the signature list. Leave this unchecked to be counted without appearing on the list.</span>
       </label>
       <label className="mt-4 flex cursor-pointer items-start gap-3">
         <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required className="mt-1 size-4 shrink-0 accent-[#103d43]" />
-        <span className="text-[11px] leading-5 text-ink/60">I have read and support the petition statement. I understand this is a demonstration petition and has not been submitted to a public authority. <span className="text-clay">*</span></span>
+        <span className="text-[11px] leading-5 text-ink/60">I support this demonstration petition and understand it has not been submitted to a public authority. <span className="text-clay">*</span></span>
       </label>
 
       {error && <div role="alert" className="mt-5 rounded-lg border border-clay/25 bg-clay/8 p-4 text-xs leading-6 text-clay">{error}</div>}
@@ -101,7 +101,7 @@ export function PetitionSignatureForm({ slug, initialCount, targetCount }: { slu
       <button type="submit" disabled={submitting} className="btn-primary mt-7 w-full">
         {submitting ? <><LoaderCircle size={17} className="animate-spin" /> Signing…</> : <>Sign this petition <ArrowRight size={17} /></>}
       </button>
-      <p className="mb-0 mt-4 flex items-center justify-center gap-2 text-[10px] text-ink/35"><ShieldCheck size={12} /> Email stays private · Public name is shortened · No ID number collected</p>
+      <p className="mb-0 mt-4 flex items-center justify-center gap-2 text-[10px] text-ink/35"><ShieldCheck size={12} /> Your email stays private. No ID number is needed.</p>
     </form>
   );
 }

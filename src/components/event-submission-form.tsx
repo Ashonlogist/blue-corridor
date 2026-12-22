@@ -64,7 +64,7 @@ export function EventSubmissionForm() {
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-leaf text-forest"><Check size={26} /></span>
         <p className="eyebrow mx-auto mt-6 text-forest">Submitted for moderation</p>
         <h3 className="display-title mb-0 mt-4 text-3xl">Thank you for sharing the event.</h3>
-        <p className="mx-auto mb-0 mt-4 max-w-md text-sm leading-7 text-ink/55">It will stay hidden until approved. Approval only confirms that it is suitable for publication; it does not mean the project organised or endorses the event.</p>
+        <p className="mx-auto mb-0 mt-4 max-w-md text-sm leading-7 text-ink/55">A moderator will review the listing before publication. Keep the reference below for your records.</p>
         <div className="mx-auto mt-6 flex max-w-sm items-center justify-between gap-3 rounded-lg border border-dashed border-forest/30 bg-cream px-5 py-4">
           <div className="text-left">
             <p className="m-0 text-[9px] font-extrabold uppercase tracking-wider text-ink/40">Reference</p>
@@ -131,7 +131,7 @@ export function EventSubmissionForm() {
 
       <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl bg-cream p-4">
         <input type="checkbox" checked={form.accuracy} onChange={(event) => update("accuracy", event.target.checked)} required className="mt-1 size-4 shrink-0 accent-[#103d43]" />
-        <span className="text-[11px] leading-5 text-ink/60">I confirm these details are accurate to the best of my knowledge. I understand that submission does not mean the Blue Corridor project organised, funded or endorsed the event. <span className="text-clay">*</span></span>
+        <span className="text-[11px] leading-5 text-ink/60">I confirm that the details are accurate to the best of my knowledge and may be published after review. A listing does not imply project sponsorship or endorsement. <span className="text-clay">*</span></span>
       </label>
 
       {error && <div role="alert" className="mt-5 rounded-lg border border-clay/25 bg-clay/8 p-4 text-xs leading-6 text-clay">{error}</div>}
@@ -139,7 +139,7 @@ export function EventSubmissionForm() {
       <button type="submit" disabled={submitting} className="btn-primary mt-7 w-full sm:w-auto">
         {submitting ? <><LoaderCircle size={16} className="animate-spin" /> Submitting…</> : <>Submit for moderation <ArrowRight size={16} /></>}
       </button>
-      <p className="mb-0 mt-4 flex items-center gap-2 text-[10px] text-ink/35"><CalendarCheck size={12} /> Pending by default · Contact email never displayed</p>
+      <p className="mb-0 mt-4 flex items-center gap-2 text-[10px] text-ink/35"><CalendarCheck size={12} /> Your contact email stays private</p>
     </form>
   );
 }

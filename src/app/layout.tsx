@@ -29,11 +29,11 @@ export const metadata: Metadata = {
     apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
   },
   title: {
-    default: "Ankobra Blue Corridor — Research before promises",
+    default: "Ankobra Blue Corridor — River transport and restoration",
     template: "%s — Ankobra Blue Corridor",
   },
   description:
-    "A research-first proposal to test whether a licensed, GPS-tracked cargo corridor on Ghana’s Ankobra River could support river protection, restoration and decent work.",
+    "Explore the plan for cargo transport on Ghana’s Ankobra River, riverbank restoration and local employment.",
   keywords: ["Ankobra", "Blue Corridor", "galamsey", "Ghana", "river transport", "restoration", "cocoa"],
 };
 

@@ -37,7 +37,7 @@ export default async function PetitionDetailPage({ params }: { params: Promise<{
             <span className="rounded-full bg-leaf px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-wider text-forest">Open for signatures</span>
           </div>
           <h1 className="display-title mb-0 mt-5 max-w-4xl text-4xl leading-[1.08] sm:text-5xl">{petition.title}</h1>
-          <p className="mb-0 mt-5 text-xs font-bold uppercase tracking-wider text-ink/40">Addressed for the exercise to {petition.recipient}</p>
+          <p className="mb-0 mt-5 text-xs font-bold uppercase tracking-wider text-ink/40">Intended audience: {petition.recipient}</p>
         </div>
       </section>
 
@@ -48,7 +48,7 @@ export default async function PetitionDetailPage({ params }: { params: Promise<{
             <p className="mb-0 mt-5 text-lg leading-9 text-ink/75">“{petition.statement}”</p>
             {asks.length > 0 && (
               <div className="mt-8 border-t border-black/10 pt-7">
-                <h2 className="m-0 text-lg font-extrabold">The four asks</h2>
+                <h2 className="m-0 text-lg font-extrabold">What signers support</h2>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {asks.map((ask, index) => (
                     <div key={ask} className="flex items-start gap-3 rounded-xl bg-cream p-4">
@@ -70,7 +70,7 @@ export default async function PetitionDetailPage({ params }: { params: Promise<{
               <p className="mb-1 text-xs font-bold text-white/50">Target {petition.targetCount.toLocaleString()}</p>
             </div>
             <div className="mt-6 h-2 overflow-hidden rounded-full bg-white/15"><span className="block h-full rounded-full bg-leaf" style={{ width: `${Math.min(100, (signatureCount / petition.targetCount) * 100)}%` }} /></div>
-            <p className="mb-0 mt-5 text-xs leading-6 text-white/55">The count includes signatures whose names are hidden. No email address, full signature or exact home address is public.</p>
+            <p className="mb-0 mt-5 text-xs leading-6 text-white/55">The total includes signers who choose to keep their names private.</p>
           </article>
 
           <section>
@@ -94,7 +94,7 @@ export default async function PetitionDetailPage({ params }: { params: Promise<{
               <div className="mt-5 rounded-xl border border-dashed border-black/20 bg-white px-6 py-10 text-center">
                 <CheckCircle2 size={27} className="mx-auto text-forest/35" />
                 <p className="mb-0 mt-4 text-sm font-extrabold">No public names yet</p>
-                <p className="mx-auto mb-0 mt-2 max-w-sm text-xs leading-6 text-ink/45">Be the first to sign. You can keep your name off the public list while still adding to the count.</p>
+                <p className="mx-auto mb-0 mt-2 max-w-sm text-xs leading-6 text-ink/45">Only signers who choose to appear publicly are listed here.</p>
               </div>
             )}
           </section>

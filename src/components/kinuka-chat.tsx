@@ -7,13 +7,13 @@ import { MAX_CHAT_MESSAGES, MAX_MESSAGE_CHARS, requestHistory, type ChatMessage 
 const GREETING: ChatMessage = {
   role: "assistant",
   content:
-    "Hello — I'm Kinuka, the project's AI assistant. I can explain the Ankobra Blue Corridor proposal, the Phase 0 research, the jobs and wages question, the financial assumptions, and what to do if you see illegal mining.\n\nI'm an AI, not a person, and I'm not an incident-reporting channel. What would you like to know?",
+    "Hello, I’m Kinuka. Ask me about the route, the cost of moving cocoa, the plan for workers or a question you’d like the research team to explore.",
 };
 
 const SUGGESTIONS = [
   "What is the Blue Corridor?",
-  "What must Phase 0 prove?",
-  "How many jobs are realistic?",
+  "What does Phase 0 cover?",
+  "What is the jobs target?",
   "What should I do if I see illegal mining?",
 ];
 
@@ -169,8 +169,7 @@ export function KinukaChat() {
           </button>
         </div>
         <p className="mb-0 mt-3 text-[11px] leading-5 text-ink/65">
-          Not a reporting channel — don’t send personal details or accuse anyone. For active illegal mining call the EPA on 0506 699 466.
-          {mode === "offline" && " This reply uses the project’s own pages."}
+          Keep names, contact details and accusations out of chat. Report active illegal mining directly to the EPA on 0506 699 466.
         </p>
       </form>
     </div>

@@ -5,42 +5,27 @@ import {
   ArrowRight,
   ArrowUpRight,
   Boxes,
-  BriefcaseBusiness,
-  Check,
   CircleDollarSign,
-  Factory,
   FileSearch,
   FlaskConical,
   GraduationCap,
   Landmark,
-  Leaf,
   LifeBuoy,
-  Map,
   PackageCheck,
   PenLine,
   Route,
   Scale,
   ShieldCheck,
-  Ship,
   Sprout,
-  Users,
   Waves,
-  X,
 } from "lucide-react";
 import { MODEL_ALLOCATIONS, TIMELINE } from "@/lib/project-data";
 
 const FLOW = [
-  { icon: PackageCheck, title: "Useful cargo", text: "Cocoa and food move only where real demand and safe navigation are proven." },
-  { icon: Route, title: "Tracked corridor", text: "Licensed boats, factory-fitted GPS and shared dock infrastructure create an auditable operation." },
-  { icon: CircleDollarSign, title: "River revenue", text: "A published share of operating revenue is assigned to clearing, reclamation and a community fund." },
-  { icon: Sprout, title: "Recovery & work", text: "Private operators hire and pay their teams under labour and local-hiring standards; the corridor regulates and checks outcomes." },
-];
-
-const NOT_CLAIMS = [
-  "Not a claim that the Ankobra is currently navigable",
-  "Not a substitute for licensing, education or law enforcement",
-  "Not a promise of jobs, wages, grants or investment returns",
-  "Not permission to transport mining equipment or hazardous cargo",
+  { icon: PackageCheck, title: "Useful cargo", text: "Match cocoa and food shipments to safe river reaches and the volumes that growers and traders need to move." },
+  { icon: Route, title: "Tracked corridor", text: "Pair a cargo manifest with the GPS track for each trip between shared docks." },
+  { icon: CircleDollarSign, title: "River revenue", text: "Set aside part of freight revenue for channel maintenance, land reclamation and a community fund." },
+  { icon: Sprout, title: "Recovery & work", text: "Link private hiring to paid training, written terms and local employment standards." },
 ];
 
 export default function HomePage() {
@@ -51,26 +36,25 @@ export default function HomePage() {
         <div className="pointer-events-none absolute -right-20 -top-20 size-[340px] rounded-full border border-forest/10" />
         <div className="container-shell grid grid-cols-1 items-center gap-8 py-9 sm:gap-12 sm:py-14 md:py-20 lg:grid-cols-[1.03fr_.97fr] lg:gap-16 lg:py-24">
           <div className="relative z-10">
-            <p className="eyebrow m-0 text-forest"><span className="size-2 shrink-0 rounded-full bg-clay" /> <span className="sm:hidden">Ankobra basin · Research proposal</span><span className="hidden sm:inline">A research-stage proposal for the Ankobra basin</span></p>
+            <p className="eyebrow m-0 text-forest"><span className="size-2 shrink-0 rounded-full bg-clay" /> Phase 0 · Research planning</p>
             <h1 className="display-title mb-0 mt-5 max-w-[700px] sm:mt-7 text-[clamp(2.75rem,11vw,3.5rem)] leading-[0.98] text-ink sm:text-[clamp(3.5rem,6.4vw,6.1rem)] sm:leading-[0.94]">
               Keep the river alive. <span className="text-forest">Make the corridor work.</span>
             </h1>
             <p className="mb-0 mt-5 max-w-[610px] text-base leading-7 text-ink/70 sm:mt-7 sm:leading-8">
-              <span className="sm:hidden">Could carrying cocoa and food on the Ankobra help pay for river restoration and decent work? Year 1 tests the idea. A pilot only follows if the evidence supports it.</span>
-              <span className="hidden sm:inline">The Ankobra Blue Corridor is a proposal to test a licensed, GPS-tracked cargo route for cocoa and food, regulated by the corridor but operated and staffed by private businesses. Year 1 starts with research and worker transition; a conditional pilot follows in Year 2.</span>
+              The Blue Corridor plan connects cocoa and food transport with riverbank restoration and local jobs along Ghana’s Ankobra River. The first phase focuses on the route, the cargo and the people who depend on the river.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2 text-[11px] font-bold text-forest">
-              <span className="rounded-full border border-forest/20 px-3 py-1.5">Modern vessel concepts</span>
+              <span className="rounded-full border border-forest/20 px-3 py-1.5">Cargo vessel design</span>
               <span className="rounded-full border border-forest/20 px-3 py-1.5">Climate-responsive docks</span>
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/model" className="btn-primary">Explore the proposal <ArrowRight size={17} /></Link>
-              <Link href="/voices" className="btn-secondary">Question the idea <ArrowUpRight size={16} /></Link>
+              <Link href="/model" className="btn-primary">Explore the corridor <ArrowRight size={17} /></Link>
+              <Link href="/voices" className="btn-secondary">Share your perspective <ArrowUpRight size={16} /></Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[11px] font-semibold text-ink/50">
               <span className="inline-flex items-center gap-2"><FileSearch size={14} className="text-forest" /> Nine research packages</span>
-              <span className="inline-flex items-center gap-2"><Scale size={14} className="text-forest" /> Open assumptions</span>
-              <span className="inline-flex items-center gap-2"><ShieldCheck size={14} className="text-forest" /> Scale or stop gates</span>
+              <span className="inline-flex items-center gap-2"><Scale size={14} className="text-forest" /> Cost estimates</span>
+              <span className="inline-flex items-center gap-2"><ShieldCheck size={14} className="text-forest" /> Pilot criteria</span>
             </div>
           </div>
 
@@ -79,17 +63,12 @@ export default function HomePage() {
             <ConceptFigure
               src="/images/ankobra-cargo-concept.jpg"
               alt="Teal-and-silver river freighter with a two-level deckhouse above a forward cargo deck"
-              subject="Vessel study"
-              title="A modern working river should not have to be a sacrificed river."
-              caption="A design to test, not an operating service. Cargo, conservation and community value must be tested together."
+              subject="Cargo vessel design"
+              title="A raised bridge above an open cargo deck."
+              caption="An exterior stair gives the crew access to the wheelhouse while leaving the forward deck clear for freight."
               sizes="(min-width: 600px) 560px, 100vw"
               priority
             />
-            <div className="relative mt-3 rounded-xl bg-white px-5 py-4 text-forest card-shadow">
-              <p className="eyebrow m-0 text-clay">Current phase</p>
-              <p className="mb-0 mt-1 text-base font-extrabold">Research before pilot</p>
-              <p className="mb-0 mt-2 text-[11px] leading-5 text-ink/50">No route approval, funding or environmental benefit is being claimed.</p>
-            </div>
           </div>
         </div>
       </section>
@@ -98,12 +77,12 @@ export default function HomePage() {
         <div className="container-shell grid divide-y divide-white/15 md:grid-cols-3 md:divide-x md:divide-y-0">
           <article className="py-8 md:pr-8 lg:py-10">
             <p className="display-title m-0 text-5xl text-leaf">114–1,000+</p>
-            <p className="mb-0 mt-3 text-sm leading-6 text-white/65">NTU turbidity range reported across sampled Ankobra basin locations in a 2026 satellite and field study. Conditions vary by location.</p>
+            <p className="mb-0 mt-3 text-sm leading-6 text-white/65">Turbidity in NTU, a measure of how cloudy the water is. A 2026 study recorded this range at sampled sites in the Ankobra basin.</p>
             <Link href="/evidence" className="mt-3 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-white/45 no-underline hover:text-leaf">Read the study <ArrowUpRight size={11} /></Link>
           </article>
           <article className="py-8 md:px-8 lg:py-10">
             <p className="display-title m-0 text-5xl text-leaf">At least 16%</p>
-            <p className="mb-0 mt-3 text-sm leading-6 text-white/65">COCOBOD’s projected fall in 2026/27 cocoa output, with illegal mining among several pressures—not the only cause.</p>
+            <p className="mb-0 mt-3 text-sm leading-6 text-white/65">COCOBOD’s projected fall in 2026/27 cocoa output. Weather, disease and illegal mining are among the pressures it cites.</p>
             <Link href="/evidence" className="mt-3 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-white/45 no-underline hover:text-leaf">See the context <ArrowUpRight size={11} /></Link>
           </article>
           <article className="py-8 md:pl-8 lg:py-10">
@@ -118,12 +97,11 @@ export default function HomePage() {
         <div className="container-shell">
           <div className="grid gap-8 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
             <div>
-              <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> The working idea</p>
-              <h2 className="display-title mb-0 mt-5 text-4xl leading-[1.06] sm:text-5xl">Give the living river an economic job.</h2>
+              <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> How the corridor works</p>
+              <h2 className="display-title mb-0 mt-5 text-4xl leading-[1.06] sm:text-5xl">From the cocoa farm to the river dock.</h2>
             </div>
             <div>
-              <p className="m-0 text-[17px] leading-9 text-ink/70">If cargo can move reliably and safely, part of the value it creates could stay with the river and its communities. That is the hypothesis—not a conclusion.</p>
-              <p className="mb-0 mt-5 text-sm leading-8 text-ink/55">The corridor would move food and cocoa, not mining equipment. Former miners could be considered for crew, dock and guard roles, but only with fair pay, training and safe conditions. Tourism is a later possibility, not the foundation.</p>
+              <p className="m-0 text-[17px] leading-9 text-ink/70">In the corridor model, growers pool their cargo at shared docks. Licensed private operators carry the goods and pay their crews. A published share of freight revenue goes back into the river and its banks.</p>
               <Link href="/model" className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-forest no-underline hover:gap-3">See how the system fits together <ArrowRight size={16} /></Link>
             </div>
           </div>
@@ -148,10 +126,10 @@ export default function HomePage() {
         <div className="container-shell">
           <div className="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:items-end lg:gap-20">
             <div>
-              <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> Revised delivery sequence</p>
+              <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> Delivery plan</p>
               <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">Transition first. Boats second.</h2>
             </div>
-            <p className="m-0 max-w-xl text-sm leading-8 text-ink/60">The route starts with people and evidence. Private employers, not the corridor itself, build the operating workforce—but only after Year 1 tests what workers need and what cargo customers will pay.</p>
+            <p className="m-0 max-w-xl text-sm leading-8 text-ink/60">Year 1 pairs route and cargo studies with interviews about earnings, skills and training. Those findings shape the pilot and the jobs that private operators would need to fill.</p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {TIMELINE.map((step, index) => (
@@ -172,14 +150,14 @@ export default function HomePage() {
           <ConceptFigure
             src="/images/community-restoration.jpg"
             alt="One worker settles a seedling into riverbank soil while another prepares the next plant"
-            subject="Restoration study"
-            caption="Restoration must be measured after planting—not just photographed on planting day. This scene illustrates proposed work."
+            subject="Riverbank restoration"
+            caption="The restoration plan pairs planting with follow-up surveys to track seedling survival and the condition of the bank."
           />
 
           <div>
-            <p className="eyebrow m-0 text-forest"><span className="h-px w-8 bg-forest" /> A working allocation to retest</p>
+            <p className="eyebrow m-0 text-forest"><span className="h-px w-8 bg-forest" /> Proposed revenue split</p>
             <h2 className="display-title mb-0 mt-5 text-4xl leading-[1.05] sm:text-5xl">Make the river’s share visible.</h2>
-            <p className="mb-0 mt-6 max-w-lg text-sm leading-8 text-ink/60">The earlier concept assigned <strong className="text-ink">15% of operating revenue</strong>—not profit—to three public purposes. Under private operation, the fee base and shares must be renegotiated and legally approved; no money has been collected or promised.</p>
+            <p className="mb-0 mt-6 max-w-lg text-sm leading-8 text-ink/60">The proposed split sets aside <strong className="text-ink">15% of operating revenue</strong> for three purposes. Communities and regulators would review the shares before adoption.</p>
             <div className="mt-8 space-y-6">
               {MODEL_ALLOCATIONS.map((item) => (
                 <div key={item.label}>
@@ -194,51 +172,8 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <div className="note-strip mt-8">Upkeep and guards also need funding. Phase 0 must test whether the remaining revenue can cover operations, maintenance and safety without hiding a permanent subsidy.</div>
-            <Link href="/economics" className="btn-secondary mt-7">Open the financial assumptions <ArrowRight size={16} /></Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-20 lg:py-28">
-        <div className="container-shell">
-          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
-            <div>
-              <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> Honesty is part of the design</p>
-              <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">What this proposal is not.</h2>
-              <p className="mb-0 mt-5 max-w-lg text-sm leading-8 text-ink/55">A corridor may create one alternative and one funding stream. It cannot, by itself, remove the incentives and governance failures behind illegal mining.</p>
-              <div className="mt-8 space-y-3">
-                {NOT_CLAIMS.map((claim) => (
-                  <div key={claim} className="flex items-start gap-3 rounded-lg bg-cream p-4">
-                    <X size={16} className="mt-0.5 shrink-0 text-clay" />
-                    <p className="m-0 text-xs leading-6 text-ink/65">{claim}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-2xl bg-forest p-7 text-white sm:p-9">
-              <span className="status-pill"><span className="size-1.5 rounded-full bg-leaf" /> Archived model warning</span>
-              <h3 className="display-title mb-0 mt-6 text-4xl">The old economics do not close.</h3>
-              <p className="mb-0 mt-5 text-sm leading-8 text-white/60">The previous owner-operator spreadsheet remains EBITDA-negative before grants in Years 1, 3 and 5. The private-operator model now needs to be rebuilt; these old results are a warning, not a revised forecast.</p>
-              <div className="mt-7 grid grid-cols-3 gap-3 border-y border-white/15 py-6">
-                {[
-                  ["Year 1", "−GHS 696k"],
-                  ["Year 3", "−GHS 799k"],
-                  ["Year 5", "−GHS 373k"],
-                ].map(([year, value]) => (
-                  <div key={year}>
-                    <p className="m-0 text-[9px] font-bold uppercase tracking-wider text-white/40">{year} · EBITDA</p>
-                    <p className="mb-0 mt-2 text-sm font-extrabold text-leaf sm:text-base">{value}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="mb-0 mt-4 text-[10px] leading-5 text-white/40">Legacy spreadsheet outputs, not forecasts. The revised model must price the private-operator and worker-transition design separately.</p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link href="/economics" className="btn-light">Inspect the model reset <ArrowRight size={16} /></Link>
-                <Link href="/transition" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/25 px-5 text-sm font-bold text-white no-underline hover:bg-white/10"><BriefcaseBusiness size={15} /> See the jobs plan</Link>
-              </div>
-            </div>
+            <div className="note-strip mt-8">The operating budget also covers crew pay, maintenance and safety. The financial model shows how these costs affect the freight tariff.</div>
+            <Link href="/economics" className="btn-secondary mt-7">Explore costs and tariffs <ArrowRight size={16} /></Link>
           </div>
         </div>
       </section>
@@ -248,19 +183,19 @@ export default function HomePage() {
         <div className="container-shell relative">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow m-0 text-leaf"><span className="h-px w-8 bg-leaf" /> Research before promises</p>
+              <p className="eyebrow m-0 text-leaf"><span className="h-px w-8 bg-leaf" /> Phase 0 research</p>
               <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">Nine questions before two boats.</h2>
             </div>
-            <p className="m-0 max-w-md text-sm leading-7 text-white/50">A proposed pilot would use 2 docks and 2 boats for 6–12 months, but only if the evidence supports it.</p>
+            <p className="m-0 max-w-md text-sm leading-7 text-white/50">The pilot design calls for two docks and two boats over 6–12 months. The Phase 0 review guides the launch decision.</p>
           </div>
           <div className="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { icon: Waves, title: "Can the river carry it?", text: "Hydrology, navigability and environmental constraints." },
-              { icon: Boxes, title: "Will cargo owners use it?", text: "Demand, reliability, insurance and total logistics cost." },
-              { icon: Landmark, title: "Can it be governed?", text: "Permits, security, accountability and community consent." },
-              { icon: LifeBuoy, title: "Can it be safe?", text: "Boat design, crew competence, rescue and maintenance." },
-              { icon: GraduationCap, title: "Can workers move first?", text: "Year 1 bridge work, earnings evidence, private hiring and measurable retention." },
-              { icon: FlaskConical, title: "Can recovery be measured?", text: "Baselines for water, habitat, livelihoods and restoration." },
+              { icon: Waves, title: "Seasonal navigation", text: "Hydrology, navigability and environmental constraints." },
+              { icon: Boxes, title: "Freight demand", text: "Demand, reliability, insurance and total logistics cost." },
+              { icon: Landmark, title: "Local oversight", text: "Permits, security, accountability and community consent." },
+              { icon: LifeBuoy, title: "Vessel safety", text: "Boat design, crew competence, rescue and maintenance." },
+              { icon: GraduationCap, title: "Worker transition", text: "Year 1 bridge work, earnings evidence, private hiring and measurable retention." },
+              { icon: FlaskConical, title: "River health", text: "Baselines for water, habitat, livelihoods and restoration." },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -283,7 +218,7 @@ export default function HomePage() {
         <div className="container-shell">
           <div className="text-center">
             <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> Join the public process <span className="h-px w-8 bg-clay" /></p>
-            <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">Meet, question and sign.</h2>
+            <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">Take part in the planning.</h2>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             <article className="overflow-hidden rounded-2xl border border-black/10 bg-cream">
@@ -291,9 +226,9 @@ export default function HomePage() {
                 <Image src="/images/modern-river-event.jpg" alt="Participants gather around a river model in a tall, timber-screened hall" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-[50%_65%]" />
               </div>
               <div className="p-7">
-                <p className="eyebrow m-0 text-forest">Seminar study · AI-generated concept</p>
-                <h3 className="mb-0 mt-3 text-2xl font-extrabold">Come with a hard question.</h3>
-                <p className="mb-0 mt-3 text-sm leading-7 text-ink/55">Explore proposed seminars on worker transition, dry-season navigation, safe dialogue and modern boat and dock design. Share an event or report for moderation.</p>
+                <p className="eyebrow m-0 text-forest">Community workshops</p>
+                <h3 className="mb-0 mt-3 text-2xl font-extrabold">Join the discussion.</h3>
+                <p className="mb-0 mt-3 text-sm leading-7 text-ink/55">Explore workshop topics, browse the community calendar or submit a report from a local meeting.</p>
                 <Link href="/events" className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-forest no-underline">Open events <ArrowRight size={15} /></Link>
               </div>
             </article>
@@ -307,7 +242,7 @@ export default function HomePage() {
               </div>
               <div className="p-7">
                 <h3 className="mb-0 text-2xl font-extrabold">Put your name behind the safeguards.</h3>
-                <p className="mb-0 mt-3 text-sm leading-7 text-white/55">Sign the demonstration petition for independent research, voluntary worker transition and community oversight. Your email stays private.</p>
+                <p className="mb-0 mt-3 text-sm leading-7 text-white/55">Read the statement on independent research, paid transition work and community oversight. You choose whether your name appears on the list.</p>
                 <Link href="/petitions" className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-leaf no-underline">Read & sign <ArrowRight size={15} /></Link>
               </div>
             </article>
@@ -318,9 +253,9 @@ export default function HomePage() {
       <section className="bg-leaf py-16">
         <div className="container-shell flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="eyebrow m-0 text-forest"><span className="size-2 rounded-full bg-forest" /> Challenge the proposal</p>
-            <h2 className="display-title mb-0 mt-4 text-3xl sm:text-4xl">What would make this useful—or make it fail?</h2>
-            <p className="mb-0 mt-3 max-w-2xl text-sm leading-7 text-forest/65">Share a perspective without publishing your name, phone number or accusations. Contributions are moderated before anything appears.</p>
+            <p className="eyebrow m-0 text-forest"><span className="size-2 rounded-full bg-forest" /> Community voices</p>
+            <h2 className="display-title mb-0 mt-4 text-3xl sm:text-4xl">What matters to your community?</h2>
+            <p className="mb-0 mt-3 max-w-2xl text-sm leading-7 text-forest/65">Tell us about the river, your work or the cost of moving goods. Moderators review each contribution before publication.</p>
           </div>
           <Link href="/voices" className="btn-primary shrink-0">Add your voice <ArrowRight size={17} /></Link>
         </div>

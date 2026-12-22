@@ -55,9 +55,9 @@ export const RESEARCH_PACKAGES = [
   {
     number: "02",
     title: "Sediment, mercury & health",
-    question: "What is already in the water, sediment and food web—and what would a credible baseline look like?",
+    question: "How do turbidity and mercury exposure vary across the river, its sediment and its food web?",
     work: "Independent turbidity, sediment and fish-tissue mercury sampling, including estuary and tributary hotspots where justified. Health research needs ethics approval and informed consent.",
-    output: "Baseline protocol, utility-risk map and public evidence gaps",
+    output: "Sampling protocol and a map of risks to water utilities",
   },
   {
     number: "03",
@@ -77,7 +77,7 @@ export const RESEARCH_PACKAGES = [
     number: "05",
     title: "Cargo & cost economics",
     question: "Would cooperatives and food traders choose this service over road at a price that covers its full cost?",
-    work: "Origin-destination interviews, cocoa-price and road-cost comparisons, loading trials, insurance, backhaul, transition payroll and any COCOBOD incentive concept.",
+    work: "Origin-destination interviews, cocoa-price and road-cost comparisons, loading trials, insurance, backhaul, transition payroll and options for a COCOBOD retention incentive.",
     output: "Demand evidence, tariff formula and an open cost model",
   },
   {
@@ -90,21 +90,21 @@ export const RESEARCH_PACKAGES = [
   {
     number: "07",
     title: "Livelihoods & trust",
-    question: "What do miners, farmers, boat crews and young people actually earn, need and want?",
+    question: "How do earnings, skills and working conditions shape people’s choice of work?",
     work: "Measure daily earnings, seasonality and worker expectations with entry-level miners. Pair trusted local interviewers and journalists with an independent NGO; use confidential interviews, paper forms, suggestion boxes and separate stakeholder dialogues.",
-    output: "Verified earnings baseline, transition offers and safe-dialogue protocol",
+    output: "Earnings baseline, costed employment options and a confidential interview protocol",
   },
   {
     number: "08",
     title: "Boat & safety engineering",
     question: "Can a standard Ghanaian-built boat meet the route’s load, stability, tracking and emergency requirements?",
     work: "Naval architecture, load tests, life-saving equipment, communications, maintenance, crew competence and rescue planning.",
-    output: "Concept design and safety case for approval",
+    output: "Vessel design and safety case for approval",
   },
   {
     number: "09",
     title: "Mercury-free processing trials",
-    question: "Could a separate processing concept recover gold safely without shifting pollution elsewhere?",
+    question: "What recovery, exposure and waste controls would a mercury-free processing trial require?",
     work: "Independent review of gravity concentration and borax smelting, exposure controls, tailings, energy, economics and regulation.",
     output: "Trial protocol—or a decision not to proceed",
   },
@@ -117,7 +117,7 @@ export const DELIVERY_MODEL = [
   },
   {
     actor: "Corridor authority",
-    role: "Set service rules, license participation, monitor outcomes and publish compliance. It does not promise to employ everyone itself.",
+    role: "Set service rules, oversee licensing, monitor safety and labour standards, and publish compliance reports.",
   },
   {
     actor: "Community co-management board",
@@ -125,7 +125,7 @@ export const DELIVERY_MODEL = [
   },
   {
     actor: "Navy & Blue Water Guards",
-    role: "Handle lawful enforcement and security within their mandates; they do not run community development or labour relations.",
+    role: "Coordinate security under an approved agreement, within each agency’s lawful mandate. Community and labour decisions remain with civilian representatives.",
   },
 ] as const;
 
@@ -133,17 +133,17 @@ export const TIMELINE = [
   {
     period: "Year 1 · Phase 0",
     title: "Research, relationships and bridge work",
-    text: "Complete the nine research packages; test earnings and cargo demand; form worker and community structures; and, if funded, offer paid restoration, water-steward and pre-apprenticeship places before boats arrive.",
+    text: "Survey the river, compare river and road freight costs, and document worker earnings. Seek funding for paid restoration work, water monitoring and pre-apprenticeship placements.",
   },
   {
     period: "Year 2 · Conditional pilot",
     title: "Two docks and two boats",
-    text: "Only after the decision gates, test private operation with 2 docks and 2 boats for 6–12 months. Track cargo, safety, wages, retention and river outcomes.",
+    text: "Subject to the research review, run a 6–12 month pilot. Record cargo volumes, safety incidents, wages, worker retention and changes along the river.",
   },
   {
-    period: "Years 3–5 · Conditional scale",
+    period: "Years 3–5 · Expansion review",
     title: "Build a local support economy",
-    text: "Test more operators, mechanics, cargo services, processing and energy services. A planning target of 100–200+ jobs across the ecosystem must be costed before it becomes a forecast.",
+    text: "Use the pilot results to size the fleets, workshops and restoration teams. The Year 5 planning target is 100–200+ roles across these and related services.",
   },
 ] as const;
 
@@ -192,16 +192,16 @@ export const WORKFORCE_ECOSYSTEM = [
 
 export const MODEL_ALLOCATIONS = [
   { label: "Channel clearing", value: 6, note: "Only where research shows it is needed and environmentally acceptable." },
-  { label: "Land reclamation", value: 5, note: "For measured restoration work, not cosmetic planting." },
+  { label: "Land reclamation", value: 5, note: "Restore damaged land and monitor its recovery after planting." },
   { label: "Community fund", value: 4, note: "Priorities and oversight to be agreed with participating communities." },
 ] as const;
 
 export const ECONOMIC_INPUTS = [
-  { label: "Illustrative route", value: "40 km", note: "One-way model assumption; no operating route has been approved." },
-  { label: "Boat capacity", value: "12 tonnes", note: "Design assumption to be tested with builders and regulators." },
-  { label: "Diesel use", value: "6 L/hour", note: "Placeholder pending vessel and route trials." },
-  { label: "Base tariff", value: "GHS 3.50/t-km", note: "Working assumption, not a quoted price." },
-  { label: "Road benchmark", value: "GHS 4.00/t-km", note: "Placeholder to be replaced by cooperative and trader quotes." },
+  { label: "Illustrative route", value: "40 km", note: "One-way distance used to estimate fuel use and trip costs." },
+  { label: "Boat capacity", value: "12 tonnes", note: "Estimated payload for vessel design and load tests." },
+  { label: "Diesel use", value: "6 L/hour", note: "Estimated consumption for a diesel vessel underway." },
+  { label: "Base tariff", value: "GHS 3.50/t-km", note: "Estimated freight charge per tonne carried one kilometre." },
+  { label: "Road benchmark", value: "GHS 4.00/t-km", note: "Estimated road rate for comparison with quotes from traders and cooperatives." },
 ] as const;
 
 export const EBITDA_CASES = [
@@ -214,7 +214,7 @@ export const EVIDENCE_SOURCES = [
   {
     title: "Satellite-based assessment of mining-related sediment influence on water quality in an extractive river basin",
     publisher: "Adjei et al. · Environmental Research · 2026",
-    finding: "Across sampled locations in the Ankobra basin, the study reported turbidity from approximately 114 to more than 1,000 NTU. Values were spatially clustered, not uniform along the whole river.",
+    finding: "Across sampled locations in the Ankobra basin, the study reported turbidity from approximately 114 to more than 1,000 NTU. The readings clustered by location.",
     href: "https://doi.org/10.1016/j.envres.2026.124376",
   },
   {
@@ -226,25 +226,25 @@ export const EVIDENCE_SOURCES = [
   {
     title: "Ghana opens 2026/27 Cocoa Season with producer price of Ghc 42,400 per tonne",
     publisher: "Ghana News Agency · 26 September 2026",
-    finding: "The announced producer price was GHS 42,400 per tonne. A producer price alone does not prove that a cargo service has a viable anchor customer.",
+    finding: "The announced 2026/27 producer price was GHS 42,400 per tonne of cocoa. The price is a reference point for comparing freight costs with crop value.",
     href: "https://gna.org.gh/2026/09/ghana-opens-2026-27-cocoa-season-with-producer-price-of-ghc-42400-per-tonne/",
   },
   {
     title: "Ghana Denies Illegal Mining Fight Has Failed",
     publisher: "Rio Times · reporting a Ghana Chamber of Mines statement · 2026",
-    finding: "Artisanal and small-scale miners produced about 52% of Ghana’s gold in 2025. This includes licensed and unlicensed activity; it is not a measure of galamsey alone.",
+    finding: "Artisanal and small-scale miners produced about 52% of Ghana’s gold in 2025. That total includes both licensed and unlicensed activity.",
     href: "https://www.riotimesonline.com/ghana-denies-illegal-mining-fight-has-failed/",
   },
   {
     title: "Profile of Volta Lake Transport Ltd",
     publisher: "Volta Lake Transport Ltd · official company profile",
-    finding: "VLTL was incorporated in 1970 and describes a 415 km Akosombo–Buipe operation. It is evidence that inland water freight is possible in Ghana—not evidence that the Ankobra is navigable.",
+    finding: "Incorporated in 1970, Volta Lake Transport describes its 415 km Akosombo–Buipe freight operation, a Ghanaian example of moving goods by inland waterway.",
     href: "http://vltcgh.com/about_us/profile.php",
   },
   {
     title: "Ghana Maritime Authority insists life jackets are mandatory for water transport",
     publisher: "Graphic Online · 11 April 2026",
-    finding: "National reporting describes mandatory life-jacket use and approved load limits under a Code of Operation. The report concerns national inland-water safety, not an Ankobra-specific approval.",
+    finding: "The report describes Ghana’s inland-water Code of Operation, including mandatory life jackets and approved load limits.",
     href: "https://www.graphic.com.gh/news/general-news/ghana-news-3-co-wives-5-children-perish-in-canoe-disaster-maritime-authority-insists-life-jackets-use-mandatory-for-all-water-transport.html",
   },
 ] as const;
