@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ConceptFigure } from "@/components/concept-figure";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -75,27 +76,18 @@ export default function HomePage() {
 
           <div className="relative mx-auto w-full max-w-[560px] lg:mx-0">
             <div className="absolute -right-5 -top-5 size-28 rounded-full bg-leaf sm:size-36" />
-            <div className="relative h-[clamp(20rem,100vw,28rem)] overflow-hidden rounded-[20px_60px_20px_20px] bg-forest sm:h-[550px] sm:rounded-[20px_100px_20px_20px]">
-              <Image
-                src="/images/ankobra-cargo-concept.jpg"
-                alt="Concept visualisation of a modern aluminium-hybrid cargo vessel on a tropical river"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#082b30]/85 via-transparent to-black/10" />
-              <div className="absolute left-6 top-6 rounded-full border border-white/25 bg-black/20 px-4 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
-                Illustrative concept · Not an operating service
-              </div>
-              <div className="absolute inset-x-6 bottom-6 text-white sm:inset-x-8 sm:bottom-8 lg:bottom-32">
-                <p className="display-title m-0 max-w-md text-3xl leading-tight sm:text-4xl">A modern working river should not have to be a sacrificed river.</p>
-                <p className="mb-0 mt-3 max-w-sm text-xs leading-6 text-white/60">Cargo, conservation and community value must be tested together—not traded off in silence.</p>
-              </div>
-            </div>
-            <div className="relative mt-3 rounded-xl bg-white p-5 text-forest card-shadow lg:absolute lg:-bottom-8 lg:-left-8 lg:mt-0 lg:w-[250px]">
+            <ConceptFigure
+              src="/images/ankobra-cargo-concept.jpg"
+              alt="Teal-and-silver river freighter with a two-level deckhouse above a forward cargo deck"
+              subject="Vessel study"
+              title="A modern working river should not have to be a sacrificed river."
+              caption="A design to test, not an operating service. Cargo, conservation and community value must be tested together."
+              sizes="(min-width: 600px) 560px, 100vw"
+              priority
+            />
+            <div className="relative mt-3 rounded-xl bg-white px-5 py-4 text-forest card-shadow">
               <p className="eyebrow m-0 text-clay">Current phase</p>
-              <p className="mb-0 mt-3 text-base font-extrabold">Research before pilot</p>
+              <p className="mb-0 mt-1 text-base font-extrabold">Research before pilot</p>
               <p className="mb-0 mt-2 text-[11px] leading-5 text-ink/50">No route approval, funding or environmental benefit is being claimed.</p>
             </div>
           </div>
@@ -177,16 +169,12 @@ export default function HomePage() {
 
       <section className="bg-white py-20 lg:py-28">
         <div className="container-shell grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <div className="relative">
-            <div className="relative h-[430px] overflow-hidden rounded-[100px_20px_20px_20px] sm:h-[520px]">
-              <Image src="/images/community-restoration.jpg" alt="Illustrative image of community members planting along a restored riverbank" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent" />
-            </div>
-            <div className="absolute -bottom-7 right-4 rounded-xl bg-leaf p-5 text-forest card-shadow sm:right-7">
-              <Sprout size={22} />
-              <p className="mb-0 mt-2 max-w-[220px] text-xs font-extrabold leading-5">Restoration must be measured after planting—not just photographed on planting day.</p>
-            </div>
-          </div>
+          <ConceptFigure
+            src="/images/community-restoration.jpg"
+            alt="One worker settles a seedling into riverbank soil while another prepares the next plant"
+            subject="Restoration study"
+            caption="Restoration must be measured after planting—not just photographed on planting day. This scene illustrates proposed work."
+          />
 
           <div>
             <p className="eyebrow m-0 text-forest"><span className="h-px w-8 bg-forest" /> A working allocation to retest</p>
@@ -299,12 +287,12 @@ export default function HomePage() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             <article className="overflow-hidden rounded-2xl border border-black/10 bg-cream">
-              <div className="relative h-56">
-                <Image src="/images/modern-river-event.jpg" alt="Modern open-air river research seminar concept" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-                <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-wider text-forest">Events & seminars</span>
+              <div className="relative aspect-[16/9]">
+                <Image src="/images/modern-river-event.jpg" alt="Participants gather around a river model in a tall, timber-screened hall" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-[50%_65%]" />
               </div>
               <div className="p-7">
-                <h3 className="mb-0 text-2xl font-extrabold">Come with a hard question.</h3>
+                <p className="eyebrow m-0 text-forest">Seminar study · AI-generated concept</p>
+                <h3 className="mb-0 mt-3 text-2xl font-extrabold">Come with a hard question.</h3>
                 <p className="mb-0 mt-3 text-sm leading-7 text-ink/55">Explore proposed seminars on worker transition, dry-season navigation, safe dialogue and modern boat and dock design. Share an event or report for moderation.</p>
                 <Link href="/events" className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-forest no-underline">Open events <ArrowRight size={15} /></Link>
               </div>

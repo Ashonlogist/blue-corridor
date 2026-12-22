@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ConceptFigure } from "@/components/concept-figure";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, CheckCircle2, Clock3, ExternalLink, MapPin, Presentation, Users } from "lucide-react";
 import { EventSubmissionForm } from "@/components/event-submission-form";
@@ -33,14 +33,14 @@ export default async function EventsPage() {
               <a href="#share-event" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/25 px-5 text-sm font-bold text-white no-underline hover:bg-white/10">Share an event</a>
             </div>
           </div>
-          <div className="relative h-[390px] overflow-hidden rounded-[90px_20px_20px_20px] sm:h-[450px]">
-            <Image src="/images/modern-river-event.jpg" alt="Concept visualisation of a modern open-air river research seminar in Ghana" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-forest/80 via-transparent to-transparent" />
-            <div className="absolute inset-x-6 bottom-6">
-              <p className="m-0 text-lg font-extrabold">Modern spaces for serious local conversations.</p>
-              <p className="mb-0 mt-2 text-xs leading-6 text-white/60">Concept image · No event venue, date or partner is being announced.</p>
-            </div>
-          </div>
+          <ConceptFigure
+            src="/images/modern-river-event.jpg"
+            alt="A facilitator discusses a scale model with participants beneath a high roof overlooking the river"
+            subject="Seminar study"
+            title="Space to question the design."
+            caption="This is a proposed workshop setting, not a record of an event or an announced venue."
+            priority
+          />
         </div>
       </section>
 

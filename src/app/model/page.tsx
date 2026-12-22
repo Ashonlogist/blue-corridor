@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ConceptFigure } from "@/components/concept-figure";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -82,13 +82,13 @@ export default function ModelPage() {
               <Link href="/voices" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/25 px-5 text-sm font-bold text-white no-underline hover:bg-white/10">Challenge the design</Link>
             </div>
           </div>
-          <div className="relative h-[390px] overflow-hidden rounded-[20px_80px_20px_20px] sm:h-[450px]">
-            <Image src="/images/ankobra-cargo-concept.jpg" alt="Illustrative concept of a tracked cargo vessel on the Ankobra" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-            <div className="absolute inset-x-5 bottom-5 rounded-lg bg-[#0b2d32]/85 p-4 backdrop-blur-md">
-              <p className="m-0 text-[10px] font-bold uppercase tracking-wider text-leaf">Concept image</p>
-              <p className="mb-0 mt-1 text-xs leading-5 text-white/65">A vision to test—not a photograph of an existing Blue Corridor vessel or dock.</p>
-            </div>
-          </div>
+          <ConceptFigure
+            src="/images/ankobra-cargo-concept.jpg"
+            alt="Raised pilot bridge and exterior stair above the freighter’s enclosed lower deckhouse"
+            subject="Proposed cargo vessel"
+            caption="A design study, not a vessel in service. Dimensions, loading and stability would need independent review."
+            priority
+          />
         </div>
       </section>
 
@@ -207,14 +207,13 @@ export default function ModelPage() {
 
       <section className="bg-white py-20 lg:py-28">
         <div className="container-shell grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div className="relative order-2 lg:order-1">
-            <div className="relative h-[400px] overflow-hidden rounded-[20px_80px_20px_20px]">
-              <Image src="/images/modern-dock-hub.jpg" alt="Concept visualisation of a modern shaded modular river dock and logistics hub" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-            </div>
-            <div className="absolute -bottom-6 left-5 right-5 rounded-xl bg-white p-5 card-shadow sm:left-auto sm:right-7 sm:max-w-xs">
-              <p className="eyebrow m-0 text-clay">Modern infrastructure concept</p>
-              <p className="mb-0 mt-2 text-xs leading-6 text-ink/60">Modular, shaded and locally maintainable—not a glass showcase dropped beside the river.</p>
-            </div>
+          <div className="order-2 lg:order-1">
+            <ConceptFigure
+              src="/images/modern-dock-hub.jpg"
+              alt="Two-storey timber-screened terminal with a shaded quay and a gangway to the floating berth"
+              subject="Proposed river terminal"
+              caption="The upper gallery shades the cargo apron. A gangway connects the quay to a floating berth. Neither the site nor the design is approved."
+            />
           </div>
           <div className="order-1 lg:order-2">
             <p className="eyebrow m-0 text-forest"><span className="h-px w-8 bg-forest" /> Supporting ideas, not hidden assumptions</p>

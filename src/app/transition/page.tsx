@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ConceptFigure } from "@/components/concept-figure";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -69,16 +69,14 @@ export default function TransitionPage() {
               <a href="#target" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/25 px-5 text-sm font-bold text-white no-underline hover:bg-white/10">Test the jobs target</a>
             </div>
           </div>
-          <div className="relative">
-            <div className="relative h-[390px] overflow-hidden rounded-[90px_20px_20px_20px] sm:h-[450px]">
-              <Image src="/images/community-restoration.jpg" alt="Illustrative community restoration work" fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest/80 via-transparent to-transparent" />
-              <div className="absolute inset-x-6 bottom-6">
-                <p className="m-0 text-lg font-extrabold">Private employers hire. The corridor sets and checks the deal.</p>
-                <p className="mb-0 mt-2 text-xs leading-6 text-white/60">Concept image · Bridge work and jobs are proposals, not current vacancies.</p>
-              </div>
-            </div>
-          </div>
+          <ConceptFigure
+            src="/images/community-restoration.jpg"
+            alt="A gloved worker plants a riverbank seedling while a colleague holds a nursery plant"
+            subject="Possible bridge work"
+            title="Private employers hire. The corridor sets and checks the deal."
+            caption="Riverbank planting is one proposal to test, not a current vacancy."
+            priority
+          />
         </div>
       </section>
 

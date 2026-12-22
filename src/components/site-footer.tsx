@@ -57,7 +57,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-shell flex flex-col gap-3 py-5 text-[10px] leading-5 text-white/35 sm:flex-row sm:items-center sm:justify-between">
           <p className="m-0">© {new Date().getFullYear()} Ankobra Blue Corridor · A concept for research and discussion</p>
-          <p className="m-0">Concept images are illustrative · Financial figures are assumptions, not forecasts</p>
+          <p className="m-0">Site imagery is AI-generated, not a record of fieldwork or operations · Financial figures are assumptions, not forecasts</p>
         </div>
       </div>
     </footer>
