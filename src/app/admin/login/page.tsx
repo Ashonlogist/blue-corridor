@@ -25,7 +25,7 @@ export default async function AdminLoginPage() {
         <section className="relative hidden overflow-hidden rounded-l-2xl lg:block">
           <Image
             src="/images/modern-dock-hub.jpg"
-            alt="Concept visualisation of a modern modular river logistics hub"
+            alt="AI-generated concept of a two-storey timber-screened cargo hall overlooking a river berth"
             fill
             priority
             sizes="50vw"

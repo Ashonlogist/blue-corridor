@@ -51,7 +51,7 @@ In another terminal, run `npm run check:deploy` against the local preview (defau
 
 `GET /api/health` is a **database** check: `200 {"ok":true}` means the Worker can query PostgreSQL; `500 {"ok":false}` means to check `DATABASE_URL` and connectivity, not the static routing. For local Worker testing put test secrets in an untracked `.dev.vars`. Don't put production credentials in build-time `.env*` files or commit them. To deploy from your own authenticated CLI instead of Git integration, run `npm run deploy` after `npm run build:worker`.
 
-**Site images:** The five JPEGs in `public/images/` are AI-generated concept illustrations, not photographs documenting an operating project. OpenNext copies them to `.open-next/assets/images/` for the Worker's `ASSETS` binding; no image-host credentials are needed. To replace an illustration, keep its exact filename, rebuild and deploy. For an image-only 404, first check the public file (for example, `/images/ankobra-cargo-concept.jpg`) on the same Worker URL.
+**Site images:** The five JPEGs in `public/images/` are photorealistic, AI-generated concept images. The cargo vessel has a raised two-level deckhouse; the terminal and workshop share a tall, timber-screened steel structure. The map discussion and riverbank planting scenes are illustrative too: none of these images documents a built facility, real meeting or completed fieldwork. OpenNext copies them to `.open-next/assets/images/` for the Worker's `ASSETS` binding; no image-host credentials are needed. To replace an illustration, keep its exact filename, rebuild and deploy. For an image-only 404, first check the public file (for example, `/images/ankobra-cargo-concept.jpg`) on the same Worker URL.
 
 ## When admin or Kinuka fails on a custom domain
 
