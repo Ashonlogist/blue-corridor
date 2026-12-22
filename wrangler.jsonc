@@ -5,6 +5,10 @@
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "keep_vars": true,
+  "vars": {
+    "KINUKA_MODEL": "openai/gpt-4o-mini",
+    "OPENAI_BASE_URL": "https://openrouter.ai/api/v1"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

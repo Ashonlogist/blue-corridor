@@ -19,22 +19,22 @@ A successful Pages upload of `.next/` still gives a 404 at `/`: that directory i
 3. Set **runtime secrets** on the Worker (Settings → Variables and Secrets). They are not copied from a Pages project, and the build does not need them:
    - `DATABASE_URL`: a Workers-reachable PostgreSQL connection string, with TLS as required by your provider. Use the existing database with the tables from `src/db/schema.ts`. For a new empty database, apply that schema **separately** before accepting submissions; `drizzle.config.json` targets local development, not production.
    - `ADMIN_PASSWORD` and a separate `SESSION_SECRET`: use long, random values for the moderation console.
-   - Optional: `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` for live Kinuka replies. Without either key, it answers from the project's offline content.
+   - Optional: `OPENAI_API_KEY` for live Kinuka replies. For the checked-in Worker configuration, use a key issued by **OpenRouter** (see below). Without a provider key, Kinuka answers from the project's offline content.
 4. Deploy and open the **Worker URL** shown by Cloudflare (normally `https://blue-corridor.<account-subdomain>.workers.dev`), or its custom domain. The old hashed `*.pages.dev` URL is a different deployment and won't change. If the dashboard asks for a Pages output directory, you're in the wrong project type.
 
 ### Kinuka with OpenRouter
 
-Kinuka uses its OpenAI-compatible client for OpenRouter. On the **production `blue-corridor` Worker → Settings → Variables and Secrets** (not the build environment), set these three runtime bindings together:
+Kinuka calls OpenRouter over HTTPS using its OpenAI-compatible client. No Workers AI binding is required.
 
-| Name | Type | Value |
+| Runtime name | Where to set it | Value for this Worker |
 | --- | --- | --- |
-| `OPENAI_BASE_URL` | Text | `https://openrouter.ai/api/v1` — Kinuka appends `/chat/completions`. |
-| `KINUKA_MODEL` | Text | The exact OpenRouter model ID from your successful test, including its publisher prefix and any variant suffix. |
-| `OPENAI_API_KEY` | Secret | The raw API key issued by OpenRouter, without quotes or a `Bearer ` prefix. |
+| `OPENAI_BASE_URL` | `vars` in `wrangler.jsonc` (text) | `https://openrouter.ai/api/v1` — Kinuka appends `/chat/completions`. |
+| `KINUKA_MODEL` | `vars` in `wrangler.jsonc` (text) | `openai/gpt-4o-mini` |
+| `OPENAI_API_KEY` | **Production Worker → Settings → Variables and Secrets** (secret, not a build variable) | An active OpenRouter API key. Paste only the key, without quotes or a `Bearer ` prefix. Never commit it. |
 
-Save and deploy the settings, then send a fresh question on `/kinuka`. **Live AI** means the provider actually answered; HTTP 200 alone can also mean an offline fallback. The log label `openai` names the client, not the upstream host. If the base URL is absent, the client defaults to `https://api.openai.com/v1`, which does not accept OpenRouter keys. If the base URL is correct but the upstream still returns `HTTP_401`, verify the key is active in OpenRouter or replace the Worker secret with a newly issued key. Never commit the key.
+Git deployments supply the first two values. To switch providers, change the API base and model in the config before supplying the new provider’s credential. `keep_vars: true` preserves other dashboard-managed variables; it cannot validate or replace an encrypted secret.
 
-`keep_vars: true` in `wrangler.jsonc` preserves dashboard-managed text settings such as the base URL and model across Wrangler deployments. It does not restore previously missing values or repair revoked keys.
+After deploying a settings change, send a new question on `/kinuka`. **Live AI** means the provider answered; HTTP 200 alone can be an offline fallback. If the active version has the base URL above and a fresh log shows `openai` / `HTTP_401`, check or replace **only** the production `OPENAI_API_KEY` secret with an active OpenRouter key. The `openai` label names the client, not the upstream host.
 
 ## Check before publishing
 
@@ -70,7 +70,7 @@ First check **Workers & Pages → blue-corridor → Settings → Domains & Route
   | --- | --- |
   | `200`, `mode: live` | The live provider answered. |
   | `200`, `mode: offline`, `provider: null` | The Worker answered from its project notes. No provider key was detected at runtime. |
-  | `200`, `mode: offline`, named provider | A configured provider failed; the Worker still answered. Check `Kinuka live provider failed` in the logs. For `HTTP_401` check the key; for `HTTP_404` check the endpoint/model; for `HTTP_429` check provider limits. `OPENAI_BASE_URL` is the **provider's** API base (e.g. `https://api.openai.com/v1`), not the site's custom domain. `KINUKA_MODEL` must be available to the selected provider. |
+  | `200`, `mode: offline`, named provider | A configured provider failed; the Worker still answered. Check `Kinuka live provider failed` in the logs. For `HTTP_401` check the key; for `HTTP_404` check the endpoint/model; for `HTTP_429` check provider limits. `OPENAI_BASE_URL` is the **provider's** API base (`https://openrouter.ai/api/v1` for this Worker), not the site's custom domain. `KINUKA_MODEL` must be available to the selected provider. |
   | `429` from `/api/kinuka` | The site's chat limit was reached; wait a minute and retry. |
   | Non-JSON, a redirect, or `404` on just one host | Check that host's Worker routing and whether an access rule is intercepting `/api/kinuka`. Opening the endpoint directly in a browser sends a GET, not the required POST. |
 
