@@ -67,7 +67,7 @@ export function VoiceForm() {
         <span className="mx-auto grid size-15 place-items-center rounded-full bg-leaf text-forest"><Check size={28} /></span>
         <p className="eyebrow mx-auto mt-6 text-forest">Contribution pending moderation</p>
         <h3 className="display-title mb-0 mt-4 text-3xl sm:text-4xl">Thank you for adding a perspective.</h3>
-        <p className="mx-auto mb-0 mt-4 max-w-md text-sm leading-7 text-ink/55">Your contribution has been saved, but it is <strong>not public yet</strong>. It will only appear if a moderator approves it. Approval does not verify the claim as fact.</p>
+        <p className="mx-auto mb-0 mt-4 max-w-md text-sm leading-7 text-ink/55">A moderator will review your contribution for relevance and privacy before publication. Keep the reference below for your records.</p>
         <div className="mx-auto mt-7 flex max-w-sm items-center justify-between gap-3 rounded-lg border border-dashed border-forest/30 bg-cream px-5 py-4">
           <div className="text-left">
             <p className="m-0 text-[9px] font-extrabold uppercase tracking-[0.15em] text-ink/40">Submission reference</p>
@@ -88,7 +88,7 @@ export function VoiceForm() {
         <LockKeyhole size={18} className="mt-0.5 shrink-0 text-forest" />
         <div>
           <p className="m-0 text-xs font-extrabold">No names, phone numbers or accusations</p>
-          <p className="m-0 mt-1 text-[11px] leading-5 text-ink/50">We do not ask for your name or contact details. Do not include them in your message.</p>
+          <p className="m-0 mt-1 text-[11px] leading-5 text-ink/50">Write about the issue and leave out anything that could identify you or another person.</p>
         </div>
       </div>
 
@@ -139,7 +139,7 @@ export function VoiceForm() {
         </button>
       </div>
 
-      <p className="mb-0 mt-5 flex items-center justify-center gap-2 text-[10px] text-ink/35"><ShieldCheck size={12} /> Pending by default · No public submission without approval</p>
+      <p className="mb-0 mt-5 flex items-center justify-center gap-2 text-[10px] text-ink/35"><ShieldCheck size={12} /> Reviewed before publication</p>
     </form>
   );
 }

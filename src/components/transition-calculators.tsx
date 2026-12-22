@@ -42,12 +42,12 @@ export function TransitionWageCalculator() {
         <span className="grid size-11 shrink-0 place-items-center rounded-full bg-leaf text-forest"><Calculator size={20} /></span>
         <div>
           <p className="eyebrow m-0 text-clay">Research worksheet</p>
-          <h3 className="mb-0 mt-2 text-xl font-extrabold">Test the earnings gap before setting a wage.</h3>
+          <h3 className="mb-0 mt-2 text-xl font-extrabold">Compare monthly earnings.</h3>
         </div>
       </div>
       <div className="mt-5 flex items-start gap-3 rounded-lg bg-gold/10 p-4">
         <Info size={16} className="mt-0.5 shrink-0 text-[#80601c]" />
-        <p className="m-0 text-[11px] leading-6 text-ink/60">GHS 250–500 per day is the project’s rough starting estimate for some entry-level mining roles. It is <strong>not field-verified</strong>. Enter the other assumptions yourself; nothing here is a wage offer.</p>
+        <p className="m-0 text-[11px] leading-6 text-ink/60">The worksheet starts at an estimated <strong>GHS 250–500 per day</strong> for some mining roles. Adjust the range and paid days to reflect the work you want to compare.</p>
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -64,7 +64,7 @@ export function TransitionWageCalculator() {
           <input id="paid-days" type="number" min="1" max="31" value={days} onChange={(event) => setDays(event.target.value)} className="field" placeholder="Enter days" />
         </div>
         <div>
-          <label htmlFor="monthly-offer" className="field-label">Illustrative formal monthly gross · GHS</label>
+          <label htmlFor="monthly-offer" className="field-label">Proposed gross monthly pay · GHS</label>
           <input id="monthly-offer" type="number" min="0" value={offer} onChange={(event) => setOffer(event.target.value)} className="field" placeholder="Enter gross pay" />
         </div>
         <div className="sm:col-span-2">
@@ -75,18 +75,18 @@ export function TransitionWageCalculator() {
 
       {result ? (
         <div className="mt-7 rounded-xl bg-forest p-6 text-white">
-          <p className="eyebrow m-0 text-leaf">Illustrative comparison</p>
+          <p className="eyebrow m-0 text-leaf">Your wage comparison</p>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <div>
-              <p className="m-0 text-[10px] font-bold uppercase tracking-wider text-white/45">Estimated mining monthly range</p>
+              <p className="m-0 text-[10px] font-bold uppercase tracking-wider text-white/45">Estimated monthly mining income</p>
               <p className="display-title mb-0 mt-2 text-3xl text-leaf">{money(result.miningLow)}–{money(result.miningHigh)}</p>
             </div>
             <div>
-              <p className="m-0 text-[10px] font-bold uppercase tracking-wider text-white/45">Formal offer replaces</p>
+              <p className="m-0 text-[10px] font-bold uppercase tracking-wider text-white/45">Share of mining income replaced</p>
               <p className="display-title mb-0 mt-2 text-3xl">{Math.round(result.replacementLow)}–{Math.round(result.replacementHigh)}%</p>
             </div>
             <div>
-              <p className="m-0 text-[10px] font-bold uppercase tracking-wider text-white/45">Offer minus mining low / high</p>
+              <p className="m-0 text-[10px] font-bold uppercase tracking-wider text-white/45">Gross pay minus low / high mining income</p>
               <p className={`mb-0 mt-2 text-lg font-extrabold ${result.gapLow < 0 || result.gapHigh < 0 ? "text-[#ffc1a8]" : "text-leaf"}`}>{money(result.gapLow)} / {money(result.gapHigh)}</p>
             </div>
             <div>
@@ -94,11 +94,11 @@ export function TransitionWageCalculator() {
               <p className="mb-0 mt-2 text-lg font-extrabold">{result.annualPayroll === null ? "Add worker count" : money(result.annualPayroll)}</p>
             </div>
           </div>
-          <p className="mb-0 mt-5 border-t border-white/15 pt-4 text-[10px] leading-5 text-white/45">Gross pay is not take-home pay. Payroll excludes employer statutory costs, recruitment, training, PPE, supervision and support. Retention depends on more than cash.</p>
+          <p className="mb-0 mt-5 border-t border-white/15 pt-4 text-[10px] leading-5 text-white/45">Gross pay is before deductions. For a full employer budget, add statutory contributions, recruitment, training, protective equipment and supervision.</p>
         </div>
       ) : (
         <div className="mt-7 rounded-xl border border-dashed border-black/15 bg-cream p-6 text-center text-xs leading-6 text-ink/45">
-          Enter paid mining days and a formal monthly gross to calculate the comparison.
+          Enter paid days and proposed gross monthly pay to compare incomes.
         </div>
       )}
     </div>
@@ -135,9 +135,9 @@ export function TariffWorksheet() {
 
   return (
     <div className="rounded-2xl border border-black/10 bg-white p-6 card-shadow sm:p-8">
-      <p className="eyebrow m-0 text-clay">Tariff research worksheet</p>
-      <h3 className="mb-0 mt-3 text-xl font-extrabold">What tariff would the operating model require?</h3>
-      <p className="mb-0 mt-3 text-xs leading-6 text-ink/55">Enter annual figures from your own cost and demand research. The second result only counts an incentive if it is legally committed and genuinely additional.</p>
+      <p className="eyebrow m-0 text-clay">Freight rate worksheet</p>
+      <h3 className="mb-0 mt-3 text-xl font-extrabold">Estimate a cost-recovery tariff.</h3>
+      <p className="mb-0 mt-3 text-xs leading-6 text-ink/55">Enter annual costs and paid tonne-kilometres. Include only agreed revenue. Count each transition incentive once, separately from other income.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="annual-cost" className="field-label">Annual eligible cost · GHS</label>
@@ -170,7 +170,7 @@ export function TariffWorksheet() {
       ) : (
         <div className="mt-7 rounded-xl border border-dashed border-black/15 bg-cream p-6 text-center text-xs leading-6 text-ink/45">Enter annual eligible cost and paid tonne-km to calculate a required tariff.</div>
       )}
-      <p className="mb-0 mt-5 text-[10px] leading-5 text-ink/40">This is cost recovery arithmetic, not a market price. Compare the result with road quotes, cargo-owner willingness to pay, cocoa economics and the cost of empty return trips.</p>
+      <p className="mb-0 mt-5 text-[10px] leading-5 text-ink/40">The result is a cost estimate per paid tonne-kilometre. Ask cargo owners how it compares with the rates they pay today.</p>
     </div>
   );
 }
@@ -185,11 +185,11 @@ export function WorkforceTargetWorksheet() {
       <div className="flex items-start gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-full bg-leaf text-forest"><Users size={20} /></span>
         <div>
-          <p className="eyebrow m-0 text-clay">Target-building worksheet</p>
-          <h3 className="mb-0 mt-2 text-xl font-extrabold">What would 100–200+ jobs actually require?</h3>
+          <p className="eyebrow m-0 text-clay">Staffing worksheet</p>
+          <h3 className="mb-0 mt-2 text-xl font-extrabold">Build a staffing scenario.</h3>
         </div>
       </div>
-      <p className="mb-0 mt-4 text-xs leading-6 text-ink/55">Enter your own operating assumptions. This worksheet calculates a total; it does not validate the business case or guarantee that every role can go to a former miner.</p>
+      <p className="mb-0 mt-4 text-xs leading-6 text-ink/55">Enter a headcount for each service to compare the total with the Year 5 employment target.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {ROLE_FIELDS.map((role) => (
           <div key={role.key} className={role.key === "other" ? "sm:col-span-2" : ""}>
@@ -207,13 +207,13 @@ export function WorkforceTargetWorksheet() {
         ))}
       </div>
       <div className={`mt-7 rounded-xl p-6 ${status === "within" ? "bg-leaf text-forest" : "bg-cream text-ink"}`}>
-        <p className="m-0 text-[10px] font-extrabold uppercase tracking-wider opacity-60">Calculated ecosystem roles</p>
+        <p className="m-0 text-[10px] font-extrabold uppercase tracking-wider opacity-60">Total roles in your scenario</p>
         <p className="display-title mb-0 mt-2 text-5xl">{total}</p>
         <p className="mb-0 mt-3 text-xs font-bold leading-6">
-          {status === "empty" && "Add role assumptions to test the target."}
-          {status === "below" && "Below the 100-role planning threshold. Identify more real roles or revise the target."}
-          {status === "within" && "Within the 100–200 planning range. Payroll, funding and demand still need proof."}
-          {status === "above" && "Above 200 roles. The operating case and evidence burden become even larger."}
+          {status === "empty" && "Enter a headcount to see the total."}
+          {status === "below" && "Below the 100-role planning threshold."}
+          {status === "within" && "Within the 100–200 planning range."}
+          {status === "above" && "Above 200 roles. Use this headcount to estimate payroll and training costs."}
         </p>
       </div>
     </div>

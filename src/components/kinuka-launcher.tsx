@@ -16,7 +16,7 @@ export function KinukaLauncher() {
     <Link
       href="/kinuka#chat"
       className="fixed bottom-5 right-5 z-40 hidden items-center sm:inline-flex gap-2 rounded-full bg-forest px-4 py-3 text-xs font-extrabold text-white shadow-[0_12px_30px_rgba(11,45,50,0.35)] transition-transform hover:-translate-y-0.5"
-      aria-label="Ask Kinuka, the project AI assistant"
+      aria-label="Ask Kinuka about the project"
     >
       <span className="grid size-6 place-items-center rounded-full bg-leaf text-forest">
         <Sparkles size={13} />

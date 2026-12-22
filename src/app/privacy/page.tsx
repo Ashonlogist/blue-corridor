@@ -4,7 +4,7 @@ import { ArrowLeft, CalendarDays, Database, Eye, FileText, LockKeyhole, MessageS
 
 export const metadata: Metadata = {
   title: "Privacy, moderation & research ethics",
-  description: "How the Ankobra Blue Corridor demonstration handles community contributions and research-interest information.",
+  description: "What the Blue Corridor site stores, what appears in public, and how moderation, chat and research consent work.",
 };
 
 export default function PrivacyPage() {
@@ -14,8 +14,8 @@ export default function PrivacyPage() {
         <div className="container-shell max-w-4xl py-14 lg:py-20">
           <Link href="/" className="inline-flex items-center gap-2 text-xs font-bold text-forest no-underline"><ArrowLeft size={14} /> Back home</Link>
           <p className="eyebrow m-0 mt-8 text-clay"><LockKeyhole size={14} /> Privacy, moderation & research ethics</p>
-          <h1 className="display-title mb-0 mt-5 text-5xl sm:text-6xl">Do not ask people to trade safety for participation.</h1>
-          <p className="mb-0 mt-6 max-w-2xl text-[15px] leading-8 text-ink/55">This page explains what the demonstration collects, what can become public and what still needs to be put in place before a real research or public-engagement launch.</p>
+          <h1 className="display-title mb-0 mt-5 text-5xl sm:text-6xl">Your information on this site.</h1>
+          <p className="mb-0 mt-6 max-w-2xl text-[15px] leading-8 text-ink/55">A community comment, a petition signature and a research enquiry each use different information. Here’s what happens when you take part.</p>
         </div>
       </section>
 
@@ -23,11 +23,11 @@ export default function PrivacyPage() {
         <div className="grid gap-5 sm:grid-cols-2">
           {[
             { icon: UserRoundX, title: "Voices without contact details", text: "The voice form does not ask for your name, email or phone number. It stores a broad region, stakeholder perspective, topic, message, reference code and moderation status." },
-            { icon: Eye, title: "Pending until approved", text: "Only contributions with an approved status are returned to the public voices page. Pending or rejected contributions are not published. Approval is not fact-checking or endorsement." },
-            { icon: Database, title: "Research contact kept separate", text: "Research-interest submissions store the contact and organisation details you choose to provide so the project can follow up. They are not displayed publicly or added to a marketing list." },
-            { icon: ShieldCheck, title: "No advertising trackers", text: "This demonstration does not add advertising trackers, public analytics dashboards or social-media tracking pixels. Do not include sensitive information in free-text fields." },
-            { icon: CalendarDays, title: "Event contacts are moderated privately", text: "Event submissions store a contact email for follow-up. Only approved event details are published; the contact email is never returned by the public events API." },
-            { icon: PenLine, title: "Petition names are shortened", text: "The full signature and optional email stay in the database. Public lists show a first name and last initial, broad location and date unless the signer hides their name. Signatures remain counted either way." },
+            { icon: Eye, title: "Pending until approved", text: "Moderators review comments and event listings. Only approved submissions appear on the public pages." },
+            { icon: Database, title: "Private research enquiries", text: "The research form stores your contact details, role and area of interest for follow-up. These details stay off the public site and marketing lists." },
+            { icon: ShieldCheck, title: "No advertising trackers", text: "The site uses no advertising trackers or social-media tracking pixels. Keep sensitive information out of free-text fields." },
+            { icon: CalendarDays, title: "Event contact details", text: "The moderation team uses the contact email to follow up on a submission. Public event listings show the organiser and event details, never that email address." },
+            { icon: PenLine, title: "Petition names are shortened", text: "The site stores the name you sign with and your optional email. You choose whether to show your first name, last initial if supplied, broad location and signing date. Your signature counts either way." },
           ].map((item) => {
             const Icon = item.icon;
             return (
@@ -42,13 +42,12 @@ export default function PrivacyPage() {
 
         <div className="mt-10 rounded-2xl bg-forest p-8 text-white sm:p-10">
           <p className="eyebrow m-0 text-leaf"><MessageSquareText size={14} /> Community voice moderation</p>
-          <h2 className="display-title mb-0 mt-5 text-3xl sm:text-4xl">Publication is a human decision, not an automatic feed.</h2>
+          <h2 className="display-title mb-0 mt-5 text-3xl sm:text-4xl">How moderators review submissions.</h2>
           <div className="mt-7 space-y-5">
             {[
-              "Contributions are stored as pending by default. There is no automatic publication or automated fact-checking.",
-              "Moderators should remove personal identifiers, allegations against identifiable people, harassment, threats, spam and information that could enable harm.",
-              "An approved contribution remains a community perspective. It should not be cited as independent evidence of illegality, environmental damage or public opinion.",
-              "The demonstration has no public moderation interface. A production version needs secure role-based access, an audit log, retention rules and a monitored contact for corrections or deletion.",
+              "Submissions enter a private review queue. Keep the reference code shown after you submit a comment or event.",
+              "Moderators check for identifying details, allegations, harassment, threats, spam and information that could put people or habitats at risk.",
+              "Approval means a contribution meets the publication rules. Comments are the writer’s perspective; moderators do not independently verify their claims.",
             ].map((text, index) => (
               <div key={text} className="flex gap-4">
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-leaf text-[10px] font-extrabold text-forest">{index + 1}</span>
@@ -60,33 +59,37 @@ export default function PrivacyPage() {
 
         <div className="mt-10 space-y-9">
           <section>
-            <h2 className="m-0 flex items-center gap-2 text-xl font-extrabold"><FileText size={19} className="text-forest" /> Demonstration limits</h2>
-            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">This is a student-led project website, not a government portal, secure whistleblowing service, emergency hotline or funded research programme. Do not submit high-risk allegations, health records, exact home addresses or sensitive security information. A monitored privacy contact, retention schedule, deletion process and safeguarding protocol must be established before a public launch.</p>
+            <h2 className="m-0 flex items-center gap-2 text-xl font-extrabold"><FileText size={19} className="text-forest" /> Information to keep off the site</h2>
+            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">Use these forms for project feedback and participation. Leave out health records, ID numbers, exact addresses, allegations against identifiable people and sensitive security information. The forms do not send alerts to authorities.</p>
           </section>
           <section>
-            <h2 className="m-0 text-xl font-extrabold">Research ethics are a separate gate</h2>
-            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">Registering interest does not enrol anyone in research. Field interviews, health research, environmental sampling and work involving children or vulnerable groups require appropriate institutional approval, informed consent, safeguarding and local partnership. No personal health data should be collected through this website.</p>
+            <h2 className="m-0 text-xl font-extrabold">Chat with Kinuka</h2>
+            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">The site uses your messages to answer your question and does not save them to the project database. For live replies, it sends recent messages to an AI provider. If a live reply is unavailable, Kinuka uses the project’s own pages. Keep names, contact details and exact locations out of chat.</p>
           </section>
           <section>
-            <h2 className="m-0 text-xl font-extrabold">Safe dialogue is more than an anonymous form</h2>
+            <h2 className="m-0 text-xl font-extrabold">Consent for field research</h2>
+            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">Registering interest allows follow-up only. Field interviews, health studies and environmental sampling require the appropriate approvals and local arrangements. Participation in research requires separate, informed consent and safeguards for children and vulnerable groups.</p>
+          </section>
+          <section>
+            <h2 className="m-0 text-xl font-extrabold">Confidential interviews and community discussions</h2>
             <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">Phase 0 would combine trusted local interviewers, journalists experienced in sensitive topics and an independent NGO. Confidential interviews, paper questionnaires and suggestion boxes can sit alongside digital tools. Separate stakeholder discussions may be safer before joint dialogue. People may be identifiable to an interviewer while remaining de-identified in shared outputs.</p>
             <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">Protocols should follow Ghana’s Data Protection Act, 2012 (Act 843), local consent and safety norms, and review by an appropriate Ghanaian university ethics board and vetted local partners. Joint review may be needed where a foreign institution formally co-hosts or funds the work. Confidentiality rules must also protect interviewers, with a clear right to decline unsafe work.</p>
           </section>
           <section>
-            <h2 className="m-0 text-xl font-extrabold">Petition signatures are not official votes</h2>
-            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">The current petition is a demonstration and has not been delivered to a public authority. The project stores the full name, optional email, broad region, optional general locality, display preference and timestamp. An email unique to each petition reduces accidental duplicate signatures, but does not verify identity, citizenship, residence or eligibility to vote. Never enter a Ghana Card number, home address or other sensitive identifier.</p>
-            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">Before a real campaign, the organiser must publish a named recipient, delivery plan, retention period and correction or withdrawal contact. A production signature service also needs rate limiting, abuse controls and a secure moderation interface.</p>
+            <h2 className="m-0 text-xl font-extrabold">Signing the demonstration petition</h2>
+            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">The petition records support on this site and has not been sent to a public authority. The site stores your name, region, optional town and email, display preference and signing date. If you give an email, it helps prevent a second signature with the same address. Signatures are expressions of support, not verified votes.</p>
+            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">Review your details and display preference before signing. There is no self-service withdrawal form on this site.</p>
           </section>
           <section>
-            <h2 className="m-0 text-xl font-extrabold">Event listing is not endorsement</h2>
-            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">Events are pending until approved, and a public listing does not mean that the Blue Corridor organised, funded or endorses the event. Submitters provide a private moderation email and a public source where available. Do not include the personal contact details of speakers or attendees without their consent.</p>
+            <h2 className="m-0 text-xl font-extrabold">Event listings</h2>
+            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">Organisers are responsible for their events; a listing does not imply project sponsorship or endorsement. Include a public source where available. Leave speakers’ and attendees’ private contact details out of the listing.</p>
           </section>
           <section>
-            <h2 className="m-0 text-xl font-extrabold">Open data has boundaries</h2>
-            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">The research proposal favours open methods and aggregated findings where lawful and safe. It does not support publishing interviewee identities, sensitive habitats, security arrangements, private land information or data that could help illegal operators avoid enforcement. Data ownership and community access should be agreed before fieldwork begins.</p>
+            <h2 className="m-0 text-xl font-extrabold">Sharing research findings</h2>
+            <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">The research plan favours open methods and aggregate findings where lawful and safe. Interviewee identities, sensitive habitats, security arrangements and private land information need protection. Agree with communities on data ownership and access before fieldwork begins.</p>
           </section>
           <section>
-            <h2 className="m-0 text-xl font-extrabold">Incident reporting belongs with the authorities</h2>
+            <h2 className="m-0 text-xl font-extrabold">Where to report danger</h2>
             <p className="mb-0 mt-3 text-sm leading-8 text-ink/60">For active illegal mining, contact the Environmental Protection Authority on <strong>0506 699 466</strong> or <strong>0506 694 760</strong>. Do not approach a site or confront anyone to gather information. The voices form is for feedback on the proposal, not incident response.</p>
           </section>
         </div>

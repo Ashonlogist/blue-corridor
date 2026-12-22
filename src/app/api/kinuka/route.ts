@@ -96,10 +96,7 @@ function offlineReply(messages: ChatMessage[]): string {
   const lastUser = [...messages].reverse().find((message) => message.role === "user");
   const found = lastUser ? answerOffline(lastUser.content) : null;
   if (!found) {
-    return (
-      "I don't have that in my offline knowledge base. I can explain the Blue Corridor proposal, Phase 0 research, the worker transition and jobs question, the financial assumptions, the evidence behind the claims, events and petitions, and the safety guidance.\n\n" +
-      "This answer uses the project's own pages rather than a live model. Ask me about one of those topics, or read /research, /economics, /transition and /evidence directly."
-    );
+    return "That topic isn’t covered in the project guide. Try a question about the route, research, jobs or costs, or browse the studies at /research.";
   }
   return `${found.answer}\n\n— Source: ${found.source}`;
 }
@@ -134,9 +131,8 @@ export async function POST(request: NextRequest) {
       const reason = error instanceof ProviderHttpError ? `HTTP_${error.status}`
         : error instanceof Error && error.name === "TimeoutError" ? "TIMEOUT" : "REQUEST_OR_RESPONSE_ERROR";
       console.error("Kinuka live provider failed", { provider, reason });
-      const fallback = offlineReply(messages);
       return NextResponse.json({
-        reply: `${fallback}\n\n(Live AI is unavailable, so this answer comes from the project’s own pages.)`,
+        reply: offlineReply(messages),
         mode: "offline",
         provider,
       });

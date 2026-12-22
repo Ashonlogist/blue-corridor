@@ -7,7 +7,6 @@ import {
   Boxes,
   CircleAlert,
   ClipboardCheck,
-  Factory,
   FileCheck2,
   Gavel,
   Landmark,
@@ -21,43 +20,42 @@ import {
   Sprout,
   Store,
   Users,
-  Waves,
 } from "lucide-react";
 import { DELIVERY_MODEL } from "@/lib/project-data";
 
 export const metadata: Metadata = {
-  title: "The proposed model",
-  description: "How a licensed, GPS-tracked cargo corridor could connect cocoa and food transport with river protection, restoration and local work on the Ankobra.",
+  title: "The corridor model",
+  description: "The vessel, dock, staffing and revenue plans for carrying cocoa and food on Ghana’s Ankobra River.",
 };
 
 const DESIGN_PARTS = [
   {
     icon: Ship,
     eyebrow: "Vessel",
-    title: "A modern standard boat, built and tested in Ghana",
-    text: "Private operators would buy or lease a standard Ghanaian-built design, with aluminium, efficient diesel and hybrid options compared. Capacity is still to be engineered. Approved drawings, GPS, manifests and maintenance records would be conditions of participation.",
-    foot: "Propulsion, capacity, battery safety and maintenance must suit local skills, routes and regulation.",
+    title: "A standard cargo boat for Ghanaian builders",
+    text: "Private operators would buy or lease vessels built to a common design. The engineering plan calls for comparing aluminium hulls and diesel or hybrid propulsion against seasonal depth, payload and local repair skills.",
+    foot: "Before licensing: approve the drawings, test load and stability, and specify tracking, battery safety and maintenance checks.",
   },
   {
     icon: MapPinned,
     eyebrow: "Docks",
-    title: "Climate-responsive docks with shared protection",
-    text: "A modular timber-and-aluminium dock concept would combine shade, safe gangways, cargo handling and public fee displays. Navy or guard facilities could co-locate where lawful and agreed—this is not an existing security partnership.",
-    foot: "Detailed design must respond to flood levels, ecology, accessibility, heat, maintenance and cargo demand.",
+    title: "Shaded loading areas and accessible gangways",
+    text: "The terminal design pairs a timber-and-aluminium structure with sheltered cargo space, accessible gangways and a public fee board. Sharing space with a Navy or guard facility would require a site agreement and legal approval.",
+    foot: "Site selection takes account of flood levels, habitats, heat, maintenance access and cargo volumes.",
   },
   {
     icon: Radar,
     eyebrow: "Accountability",
-    title: "Track the boat, not just the promise",
-    text: "GPS tracks, cargo manifests, dock receipts and restoration spending could be reconciled into a public operating report. Access controls must protect commercial and security information.",
-    foot: "Tracking is a safeguard, not a substitute for independent inspection or enforcement.",
+    title: "Match each trip to its cargo and fees",
+    text: "The reporting plan links each vessel’s GPS track to its manifest and dock receipts. Public accounts would show how much freight revenue went to river works.",
+    foot: "Independent inspectors would check the records, with restricted access to commercial and security details.",
   },
   {
     icon: Users,
     eyebrow: "Livelihoods",
-    title: "Create decent work without exaggerating it",
-    text: "Private operators and facilities would hire entry-level mining workers through transparent local agreements. Training, pay, SSNIT where applicable, safety and retention would be checked against real alternatives.",
-    foot: "The model’s jobs are limited. Education, licensing and other livelihoods remain essential.",
+    title: "Set hiring and pay standards",
+    text: "Private employers would recruit locally under published agreements and offer training for entry-level roles. The proposed standards cover pay, safety and SSNIT contributions where applicable.",
+    foot: "Follow up with workers on earnings and job retention at six and twelve months.",
   },
 ];
 
@@ -65,7 +63,7 @@ const CARGO_RULES = [
   { icon: Boxes, title: "Priority cargo", text: "Cocoa, food and other lawful, low-risk goods with demonstrated demand." },
   { icon: PackageX, title: "Excluded cargo", text: "Mining equipment, hazardous materials and cargo linked to illegal activity." },
   { icon: FileCheck2, title: "Manifest for every trip", text: "Origin, destination, owner, weight and fee recorded before departure." },
-  { icon: LifeBuoy, title: "No departure without safety", text: "Approved load, life jackets, competent crew, communications and rescue readiness." },
+  { icon: LifeBuoy, title: "Pre-departure checks", text: "Approved load, life jackets, competent crew, communications and rescue readiness." },
 ];
 
 export default function ModelPage() {
@@ -74,19 +72,19 @@ export default function ModelPage() {
       <section className="bg-forest text-white">
         <div className="container-shell grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-20">
           <div>
-            <p className="eyebrow m-0 text-leaf"><ShipWheel size={14} /> The proposed model</p>
+            <p className="eyebrow m-0 text-leaf"><ShipWheel size={14} /> The corridor model</p>
             <h1 className="display-title mb-0 mt-6 text-5xl leading-[1.02] sm:text-6xl">A cargo corridor with a river account.</h1>
-            <p className="mb-0 mt-6 max-w-xl text-[15px] leading-8 text-white/60">Move useful goods. Track every vessel. Publish the river’s share. Test whether the system can protect more value than it consumes.</p>
+            <p className="mb-0 mt-6 max-w-xl text-[15px] leading-8 text-white/60">The plan gives licensed operators responsibility for freight and crews, and gives river communities a role in deciding how the fees are spent.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/economics" className="btn-light">Inspect the economics <ArrowRight size={16} /></Link>
-              <Link href="/voices" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/25 px-5 text-sm font-bold text-white no-underline hover:bg-white/10">Challenge the design</Link>
+              <Link href="/economics" className="btn-light">Explore costs and tariffs <ArrowRight size={16} /></Link>
+              <Link href="/voices" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/25 px-5 text-sm font-bold text-white no-underline hover:bg-white/10">Comment on the design</Link>
             </div>
           </div>
           <ConceptFigure
             src="/images/ankobra-cargo-concept.jpg"
             alt="Raised pilot bridge and exterior stair above the freighter’s enclosed lower deckhouse"
             subject="Proposed cargo vessel"
-            caption="A design study, not a vessel in service. Dimensions, loading and stability would need independent review."
+            caption="The raised wheelhouse gives the skipper a view over the forward cargo deck. An exterior stair connects the two levels."
             priority
           />
         </div>
@@ -96,16 +94,16 @@ export default function ModelPage() {
         <div className="container-shell">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> One system, four linked parts <span className="h-px w-8 bg-clay" /></p>
-            <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">The value loop must close.</h2>
-            <p className="mb-0 mt-5 text-sm leading-7 text-ink/55">A boat without cargo is a cost. A fee without published accounts is a risk. Restoration without maintenance is a photo opportunity.</p>
+            <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">Follow a shipment from dock to dock.</h2>
+            <p className="mb-0 mt-5 text-sm leading-7 text-ink/55">The operating plan follows both the goods and the money, from a cooperative’s booking to the community’s share of a freight payment.</p>
           </div>
 
           <div className="mt-12 grid gap-4 md:grid-cols-4">
             {[
-              { icon: Store, title: "1 · Aggregate", text: "Cooperatives and food traders bring lawful cargo to a scheduled dock." },
-              { icon: Ship, title: "2 · Move", text: "A private licensed operator carries a documented load on an assessed route and pays its crew." },
-              { icon: ClipboardCheck, title: "3 · Account", text: "Fees, operating costs and incidents are recorded and independently checked." },
-              { icon: Sprout, title: "4 · Restore", text: "Published allocations support agreed clearing, reclamation and community priorities." },
+              { icon: Store, title: "1 · Pool the cargo", text: "Pool growers’ produce and record the load at the departure dock." },
+              { icon: Ship, title: "2 · Carry the load", text: "Assign the shipment to a licensed operator and crew on an approved route." },
+              { icon: ClipboardCheck, title: "3 · Account", text: "Record fees, operating costs and incidents for independent review." },
+              { icon: Sprout, title: "4 · Restore", text: "Apply the agreed shares to clearing, reclamation and community priorities." },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -119,7 +117,7 @@ export default function ModelPage() {
           </div>
           <div className="mt-7 flex items-start gap-3 rounded-xl border border-gold/35 bg-gold/10 p-5">
             <CircleAlert size={18} className="mt-0.5 shrink-0 text-[#8a6721]" />
-            <p className="m-0 text-xs leading-6 text-ink/65"><strong>The critical test:</strong> the service must be useful enough for cargo owners to pay for, while leaving enough revenue for safety, maintenance, protection and restoration. The present model does not yet demonstrate this.</p>
+            <p className="m-0 text-xs leading-6 text-ink/65"><strong>Setting the tariff:</strong> compare the price a trader pays by road with a river rate that covers crew, safety, upkeep and restoration.</p>
           </div>
         </div>
       </section>
@@ -129,8 +127,8 @@ export default function ModelPage() {
           <div className="grid gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
             <div>
               <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> Who does what</p>
-              <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">The corridor should not become the boss of everything.</h2>
-              <p className="mb-0 mt-5 text-sm leading-8 text-ink/55">The revised model separates private employment, public regulation, community oversight and lawful enforcement. That separation reduces conflicts of interest and makes each actor answerable for a defined job.</p>
+              <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">Operators carry freight. Communities oversee fees.</h2>
+              <p className="mb-0 mt-5 text-sm leading-8 text-ink/55">The model separates the people who collect freight payments from those who set the rules, inspect the service and review spending.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {DELIVERY_MODEL.map((item) => (
@@ -144,9 +142,9 @@ export default function ModelPage() {
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {[
-              { title: "CREMA-informed, not assumed", text: "Assess whether a Community Resource Management Area approach can inform local rules and benefit sharing. Do not claim CREMA status or legal authority before approval." },
+              { title: "Community resource management", text: "Review Ghana’s Community Resource Management Area (CREMA) approach with communities to decide how to set local rules and share benefits." },
               { title: "Public fee boards", text: "Publish dock fees, balances and maintenance spending at each dock in accessible language, with an independent check and a route for questions." },
-              { title: "Worker and community seats", text: "Chiefs, women, youth, fishers, farmers and worker representatives need defined seats and safeguards against elite capture—not only an invitation to a meeting." },
+              { title: "Worker and community seats", text: "Reserve seats for chiefs, women, youth, fishers, farmers and workers. Publish how representatives are chosen and how residents can raise a grievance." },
             ].map((item) => (
               <article key={item.title} className="rounded-xl bg-white/70 p-6">
                 <h3 className="mb-0 text-sm font-extrabold">{item.title}</h3>
@@ -160,8 +158,8 @@ export default function ModelPage() {
       <section className="bg-white py-20 lg:py-28">
         <div className="container-shell">
           <div className="max-w-2xl">
-            <p className="eyebrow m-0 text-forest"><span className="h-px w-8 bg-forest" /> Design choices to interrogate</p>
-            <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">Specific enough to question.</h2>
+            <p className="eyebrow m-0 text-forest"><span className="h-px w-8 bg-forest" /> Vessel, dock and crew</p>
+            <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">Design requirements.</h2>
           </div>
           <div className="mt-11 grid gap-5 md:grid-cols-2">
             {DESIGN_PARTS.map((part) => {
@@ -186,8 +184,8 @@ export default function ModelPage() {
         <div className="container-shell grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <div>
             <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> Cargo integrity</p>
-            <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">No grey cargo. No blind trips.</h2>
-            <p className="mb-0 mt-5 text-sm leading-8 text-ink/55">The corridor must not become a new logistics route for the activity it claims to reduce. Cargo acceptance and vessel tracking need enforceable rules from day one.</p>
+            <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">What a vessel can carry.</h2>
+            <p className="mb-0 mt-5 text-sm leading-8 text-ink/55">The proposed loading rules specify which goods a crew can accept, what to record and when a departure must be stopped.</p>
             <Link href="/research" className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-forest no-underline">See the legal and safety research <ArrowRight size={15} /></Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -212,19 +210,19 @@ export default function ModelPage() {
               src="/images/modern-dock-hub.jpg"
               alt="Two-storey timber-screened terminal with a shaded quay and a gangway to the floating berth"
               subject="Proposed river terminal"
-              caption="The upper gallery shades the cargo apron. A gangway connects the quay to a floating berth. Neither the site nor the design is approved."
+              caption="The upper gallery shades the loading area. A gangway links the fixed quay to a berth that floats with the river level."
             />
           </div>
           <div className="order-1 lg:order-2">
-            <p className="eyebrow m-0 text-forest"><span className="h-px w-8 bg-forest" /> Supporting ideas, not hidden assumptions</p>
-            <h2 className="display-title mb-0 mt-5 text-4xl leading-[1.05] sm:text-5xl">Processing is a trial. Tourism can wait.</h2>
-            <p className="mb-0 mt-6 text-sm leading-8 text-ink/60">Cocoa processing and mercury-free gold processing are separate research questions. The cocoa workstream will assess existing capacity and whether up to about three points—or one new facility—could be viable. Neither concept is proven or needed to justify the cargo corridor.</p>
+            <p className="eyebrow m-0 text-forest"><span className="h-px w-8 bg-forest" /> Processing and future uses</p>
+            <h2 className="display-title mb-0 mt-5 text-4xl leading-[1.05] sm:text-5xl">Where processing fits in.</h2>
+            <p className="mb-0 mt-6 text-sm leading-8 text-ink/60">The cocoa study compares existing processing capacity with options for up to three processing points, including a single new facility where supply warrants it. Mercury-free gold processing has a separate trial and approval process. The freight plan gives cocoa and food priority over tourism.</p>
             <Link href="/transition" className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest no-underline">See the workforce and processing tests <ArrowRight size={15} /></Link>
             <div className="mt-7 space-y-4">
               {[
                 [Recycle, "Test the whole system", "Recovery rate, worker exposure, tailings, energy, cost and safe waste handling."],
                 [Gavel, "Secure permission first", "Technical, environmental and mining approvals before any trial with ore."],
-                [BadgeCheck, "Publish the stop rule", "If exposure, waste or economics fail review, the processing concept stops."],
+                [BadgeCheck, "Publish the stop rule", "Stop the trial if exposure, waste handling or cost falls outside the agreed limits."],
               ].map(([Icon, title, text]) => {
                 const ItemIcon = Icon as typeof Recycle;
                 return (
@@ -245,8 +243,8 @@ export default function ModelPage() {
       <section className="bg-clay py-14 text-white">
         <div className="container-shell flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="eyebrow m-0 text-white/70">A proposal earns trust by surviving scrutiny</p>
-            <h2 className="display-title mb-0 mt-4 text-3xl sm:text-4xl">What is the weakest part of this model?</h2>
+            <p className="eyebrow m-0 text-white/70">Community input</p>
+            <h2 className="display-title mb-0 mt-4 text-3xl sm:text-4xl">What should the dock and vessel teams take into account?</h2>
           </div>
           <Link href="/voices" className="btn-light shrink-0">Tell us what to test <ArrowRight size={17} /></Link>
         </div>

@@ -27,7 +27,7 @@ export function ConceptFigure({
         <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className="object-cover" />
       </div>
       <figcaption className="border-t border-white/10 px-5 py-4 sm:px-6">
-        <p className="m-0 text-[10px] font-extrabold uppercase tracking-[0.12em] text-leaf">{subject} · AI-generated concept</p>
+        <p className="m-0 text-[10px] font-extrabold uppercase tracking-[0.12em] text-leaf">{subject}</p>
         {title && <p className="mb-0 mt-2 text-lg font-bold leading-snug">{title}</p>}
         <p className="mb-0 mt-1.5 text-xs leading-5 text-white/75">{caption}</p>
       </figcaption>

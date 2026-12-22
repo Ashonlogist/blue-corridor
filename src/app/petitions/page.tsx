@@ -22,14 +22,14 @@ export default async function PetitionsPage() {
         <div className="container-shell py-16 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
             <div>
-              <p className="eyebrow m-0 text-leaf"><PenLine size={14} /> Petitions & public commitments</p>
+              <p className="eyebrow m-0 text-leaf"><PenLine size={14} /> Public petitions</p>
               <h1 className="display-title mb-0 mt-6 text-5xl leading-[1.02] sm:text-6xl">Put your name behind the safeguards.</h1>
-              <p className="mb-0 mt-6 max-w-2xl text-[15px] leading-8 text-white/60">Support a clear public ask, not a vague promise. Petition signatures are stored in the project database and shown only as shortened public names unless the signer chooses otherwise.</p>
+              <p className="mb-0 mt-6 max-w-2xl text-[15px] leading-8 text-white/60">Read the statement on worker transition, research and community oversight. You can support it publicly with a shortened name or keep your name off the list.</p>
             </div>
             <div className="rounded-xl border border-white/15 bg-white/5 p-6">
               <ShieldCheck size={22} className="text-leaf" />
-              <h2 className="mb-0 mt-4 text-lg font-extrabold">Demonstration, not government submission</h2>
-              <p className="mb-0 mt-3 text-xs leading-6 text-white/55">The current petition demonstrates the workflow. It has not been sent to a government, company or traditional authority, and signing does not create a legal obligation.</p>
+              <h2 className="mb-0 mt-4 text-lg font-extrabold">About this petition</h2>
+              <p className="mb-0 mt-3 text-xs leading-6 text-white/55">This demonstration records support on this site. It has not been delivered to a government, company or traditional authority. Signing creates no legal obligation.</p>
             </div>
           </div>
         </div>
@@ -39,10 +39,9 @@ export default async function PetitionsPage() {
         <div className="container-shell">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> Open demonstration petition</p>
-              <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">One clear ask. Four safeguards.</h2>
+              <p className="eyebrow m-0 text-clay"><span className="h-px w-8 bg-clay" /> Research before a pilot</p>
+              <h2 className="display-title mb-0 mt-5 text-4xl sm:text-5xl">Four safeguards for a pilot.</h2>
             </div>
-            <p className="m-0 max-w-md text-xs leading-6 text-ink/45">A real campaign should only be launched with a confirmed recipient, a named organiser and a delivery plan.</p>
           </div>
 
           <article className="mt-10 grid overflow-hidden rounded-2xl border border-black/10 bg-white card-shadow lg:grid-cols-[1.1fr_.9fr]">
@@ -52,7 +51,6 @@ export default async function PetitionsPage() {
                 <span className="rounded-full bg-leaf px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-wider text-forest">Open for signatures</span>
               </div>
               <h3 className="display-title mb-0 mt-6 text-4xl leading-tight">{DEMO_PETITION.title}</h3>
-              <p className="mb-0 mt-5 text-sm leading-8 text-ink/60">{DEMO_PETITION.summary}</p>
               <div className="mt-7 space-y-3">
                 {DEMO_PETITION.asks.map((ask) => (
                   <div key={ask} className="flex items-start gap-3">
@@ -69,8 +67,8 @@ export default async function PetitionsPage() {
               <p className="display-title mb-0 mt-7 text-6xl text-leaf">{signatureCount.toLocaleString()}</p>
               <p className="mb-0 mt-2 text-sm font-bold">{signatureCount === 1 ? "person has signed" : "people have signed"}</p>
               <div className="mt-7 h-2 overflow-hidden rounded-full bg-white/15"><span className="block h-full rounded-full bg-leaf" style={{ width: `${Math.min(100, (signatureCount / DEMO_PETITION.targetCount) * 100)}%` }} /></div>
-              <p className="mb-0 mt-3 text-[10px] font-bold uppercase tracking-wider text-white/45">Target · {DEMO_PETITION.targetCount.toLocaleString()} demonstration signatures</p>
-              <p className="mb-0 mt-7 border-t border-white/15 pt-5 text-xs leading-6 text-white/55">Recipient named for the exercise: <strong className="text-white">{DEMO_PETITION.recipient}</strong>. No delivery has been scheduled.</p>
+              <p className="mb-0 mt-3 text-[10px] font-bold uppercase tracking-wider text-white/45">Target · {DEMO_PETITION.targetCount.toLocaleString()} signatures</p>
+              <p className="mb-0 mt-7 border-t border-white/15 pt-5 text-xs leading-6 text-white/55">Intended audience: <strong className="text-white">{DEMO_PETITION.recipient}</strong>.</p>
             </div>
           </article>
         </div>

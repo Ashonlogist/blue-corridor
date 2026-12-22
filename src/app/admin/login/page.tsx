@@ -25,7 +25,7 @@ export default async function AdminLoginPage() {
         <section className="relative hidden overflow-hidden rounded-l-2xl lg:block">
           <Image
             src="/images/modern-dock-hub.jpg"
-            alt="AI-generated concept of a two-storey timber-screened cargo hall overlooking a river berth"
+            alt="Two-storey, timber-screened terminal design overlooking a river berth"
             fill
             priority
             sizes="50vw"
@@ -34,7 +34,7 @@ export default async function AdminLoginPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b2d32]/90 via-[#0b2d32]/35 to-transparent" />
           <div className="absolute inset-x-8 bottom-8 text-white">
             <p className="eyebrow m-0 text-leaf"><ShieldCheck size={14} /> Moderation console</p>
-            <p className="display-title mb-0 mt-5 text-4xl leading-tight">Approve what is safe to publish.</p>
+            <p className="display-title mb-0 mt-5 text-4xl leading-tight">Review community submissions.</p>
             <p className="mb-0 mt-4 max-w-md text-sm leading-7 text-white/65">
               Community voices and event reports stay hidden until someone reviews them here. Every decision is written to an audit log.
             </p>
@@ -49,7 +49,7 @@ export default async function AdminLoginPage() {
             <span className="grid size-12 place-items-center rounded-full bg-leaf text-forest"><ShieldCheck size={23} /></span>
             <h1 className="display-title mb-0 mt-6 text-3xl sm:text-4xl">Admin sign in</h1>
             <p className="mb-0 mt-4 text-sm leading-7 text-ink/55">
-              This console manages pending community voices and event submissions. It is not a public registration page.
+              Sign in to review community voices and event submissions before publication.
             </p>
           </div>
           <div className="mt-8">
